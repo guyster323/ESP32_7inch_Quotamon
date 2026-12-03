@@ -104,8 +104,11 @@ Aktualisieren und Einstellungen sind 36px hoch und liegen mindestens 16px über 
 
 [Ticketzahl, Ablaufzeiten und Reset-Balken](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/de/quotamon-demo.mp4) · [PNG](assets/readme/de/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Änderungen
 
+- **2026-12-03:** Die Gesamtzahl der Codex-Reset-Tickets, die scrollbare Ablaufliste auf dem LCD und die Reset-Balken wurden veröffentlicht. README-Dateien, Screenshots, GIFs und MP4-Videos wurden in allen 16 Sprachen aktualisiert.
 - **2026-11-18:** Home-Buttons enger gesetzt und 16 Sprachen direkt auf dem Startbildschirm gespeichert.
 - **2026-11-17:** Codex-Reset-Guthaben, farbige Plan-Restzeit und der Windows-Installationspfad der Copilot-CLI.
 - **2026-10-20:** Getrennte authentifizierte PC- und Telefonverbindung steuert das Display.

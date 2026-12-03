@@ -104,8 +104,11 @@ Actualiser et Réglages font 36px de haut et restent à au moins 16px de la prem
 
 [Nombre de tickets, liste des expirations et barres de réinitialisation](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/fr/quotamon-demo.mp4) · [PNG](assets/readme/fr/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Historique
 
+- **2026-12-03 :** Publication du nombre total de tickets Codex, de la liste des expirations que l’on peut faire défiler sur le LCD et des barres de réinitialisation. Les README, captures, GIF et MP4 ont été mis à jour dans les 16 langues.
 - **2026-11-18 :** boutons d’accueil resserrés et 16 langues enregistrées depuis l’écran d’accueil.
 - **2026-11-17 :** crédits Codex, couleur du plan et détection de la CLI Copilot pour Windows.
 - **2026-10-20 :** liaisons authentifiées séparées pour le PC et le téléphone.

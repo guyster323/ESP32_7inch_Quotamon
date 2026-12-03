@@ -104,8 +104,11 @@ Segarkan dan Pengaturan setinggi 36px dan berjarak sedikitnya 16px dari kartu pe
 
 [Jumlah tiket, daftar kedaluwarsa, dan bilah reset](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/id/quotamon-demo.mp4) · [PNG](assets/readme/id/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Perubahan
 
+- **2026-12-03:** Pembaruan menampilkan jumlah tiket reset Codex, daftar kedaluwarsa yang bisa digulir di LCD, dan bilah reset paket. README, tangkapan layar, GIF, dan MP4 diperbarui dalam 16 bahasa.
 - **2026-11-18:** tombol beranda lebih rapat dan 16 bahasa disimpan dari layar pertama.
 - **2026-11-17:** kredit reset Codex, warna paket, dan pengenalan CLI Copilot Windows.
 - **2026-10-20:** sambungan terautentikasi PC dan ponsel dipisah untuk mengontrol layar.

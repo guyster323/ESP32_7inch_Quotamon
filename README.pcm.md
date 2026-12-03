@@ -104,8 +104,11 @@ Refresh and Settings na 36px tall and dem dey at least 16px above di first card.
 
 [Ticket count, expiry list and reset bars](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pcm/quotamon-demo.mp4) · [PNG](assets/readme/pcm/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Changes
 
+- **2026-12-03:** We publish total number of Codex reset tickets, expiry list wey you fit scroll for LCD, and plan reset bars. We update README, screenshots, GIF and MP4 for all 16 languages.
 - **2026-11-18:** Home buttons smaller and 16 languages dey save from di first screen.
 - **2026-11-17:** Codex reset credits, plan color, and Windows Copilot CLI path.
 - **2026-10-20:** PC and phone authenticated links separate and dey control di screen.

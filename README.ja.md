@@ -104,8 +104,11 @@ Windows 10 2004 以降 / 11、x64、Bluetooth LE が必要です。フォルダ�
 
 [リセット券の総数・有効期限一覧・リセットバー](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ja/quotamon-demo.mp4) · [PNG](assets/readme/ja/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## 変更履歴
 
+- **2026-12-03：** Codexのリセット券の総数、LCDでスクロールできる有効期限一覧、プランのリセットバーを公開しました。16言語のREADME、スクリーンショット、GIF、MP4を更新しました。
 - **2026-11-18：** ホームボタンの間隔を詰め、16言語を最初の画面で保存できるようにしました。
 - **2026-11-17：** Codex のリセット券と色つきプラン表示を追加し、Windows 版 Copilot CLI のインストール先も認識します。
 - **2026-10-20：** PC と携帯電話の認証接続を分け、在席で画面を制御します。

@@ -222,6 +222,11 @@ These frames use illustrative data in the real LVGL renderer and web UI. Only th
 
 ## Changelog
 
+### 2026-12-03 — Codex reset tickets and localized demos
+
+- Published the Codex reset ticket total and the two nearest expiries on LCD home cards and the PC dashboard. LCD detail has a scrollable expiry list, and plan bars show the time remaining in each reset window. [Display rules](docs/UI_CONSISTENCY.md)
+- Updated the README, screenshots, GIF and MP4 demos in all 16 display languages. [Media details](docs/README_MEDIA.md)
+
 ### 2026-11-18 — Home control spacing and 16 languages
 
 - Home Refresh and Settings buttons are 36px tall, with at least 16px before the first card. The PC dashboard language selector and refresh button match that height. [What's New](#whats-new)

@@ -104,8 +104,11 @@ Actualizar y Ajustes miden 36px de alto y quedan al menos a 16px de la primera t
 
 [Total de tickets, caducidades y barras de reinicio](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/es/quotamon-demo.mp4) · [PNG](assets/readme/es/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Cambios
 
+- **2026-12-03:** Se publicaron el total de tickets de reinicio de Codex, la lista desplazable de caducidades en el LCD y las barras del plan. Se actualizaron los README, las capturas, los GIF y los MP4 en los 16 idiomas.
 - **2026-11-18:** Botones del inicio más compactos y 16 idiomas guardados desde la primera pantalla.
 - **2026-11-17:** Créditos de reinicio de Codex, color del plan y detección de la CLI de Copilot para Windows.
 - **2026-10-20:** Conexiones autenticadas separadas de PC y teléfono para controlar la pantalla.

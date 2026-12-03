@@ -104,8 +104,11 @@ ESP32 负责画面和触摸。附近正在运行 Orca 与便携中继的电脑�
 
 [重置券总数、到期列表和计划重置进度条](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [PNG](assets/readme/zh-CN/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## 更新记录
 
+- **2026-12-03：** 发布 Codex 重置券总数、LCD 可滚动的到期列表和计划重置进度条，并更新全部 16 种语言的 README、截图、GIF 和 MP4。
 - **2026-11-18：** 缩小首页按钮间距，并在首页直接保存 16 种语言。阿拉伯语和乌尔都语从右向左阅读。
 - **2026-11-17：** 加入 Codex 重置券和彩色计划倒计时，并识别 Windows 版 Copilot CLI 的安装路径。
 - **2026-10-20：** 电脑与手机分开进行已认证连接，并用手机在场状态控制屏幕。

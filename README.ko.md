@@ -220,7 +220,14 @@ Codex 홈 카드와 PC 대시보드에 리셋권 총개수를 표시합니다. �
 
 예시 데이터로 실제 LVGL과 웹 UI를 렌더한 화면입니다. 앱 영역만 업로드했고 부트로더·파티션·페어링 NVS는 유지했습니다. [표시 규칙](docs/UI_CONSISTENCY.md) · [실물 업로드 기록](docs/ui-no-credit-badge-build.json)
 
+<a name="changelog"></a>
+
 ## 변경 기록
+
+### 2026-12-03 — Codex 리셋권 현황과 16개 언어 시연
+
+- LCD 홈과 PC 웹에 리셋권 총개수와 가까운 만료 두 건을 표시합니다. LCD 상세에서는 전체 만료 목록을 스크롤할 수 있고, 플랜 막대는 리셋까지 남은 시간을 보여 줍니다. [표시 규칙](docs/UI_CONSISTENCY.md)
+- 16개 언어 README와 스크린샷, GIF, MP4를 갱신했습니다. [미디어 안내](docs/README_MEDIA.md)
 
 ### 2026-11-18 — 홈 버튼 간격 · 16개 언어
 

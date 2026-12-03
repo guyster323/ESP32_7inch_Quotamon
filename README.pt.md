@@ -104,8 +104,11 @@ Atualizar e Configurações têm 36px de altura e ficam a pelo menos 16px do pri
 
 [Total de tickets, vencimentos e barras de redefinição](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pt/quotamon-demo.mp4) · [PNG](assets/readme/pt/quotamon-display.png)
 
+<a name="changelog"></a>
+
 ## Mudanças
 
+- **2026-12-03:** Foram publicados o total de tickets de redefinição do Codex, a lista de vencimentos com rolagem no LCD e as barras de redefinição. Os README, as capturas de tela, os GIFs e os MP4 foram atualizados nos 16 idiomas.
 - **2026-11-18:** botões iniciais mais compactos e 16 idiomas salvos na primeira tela.
 - **2026-11-17:** créditos do Codex, cor do plano e deteção da CLI do Copilot para Windows.
 - **2026-10-20:** ligações autenticadas separadas do PC e do telefone.
