@@ -94,13 +94,13 @@ Piscam, respiram e mudam o gesto conforme o restante e o estado da fonte. Vária
 | Grok | Grupos de uso fornecidos pelo Orca | Conta ativa |
 | Copilot | SDK de cota da CLI do Copilot para Windows, no npm global ou no caminho do GitHub Copilot CLI | Conta CLI atual · experimental |
 
+<a name="whats-new"></a>
+
 ## Novidades
 
-### 2026-11-18 — Botões iniciais e 16 idiomas
+### 2026-12-03 — Total de tickets, vencimentos e barras de redefinição
 
-Atualizar e Configurações têm 36px de altura e ficam a pelo menos 16px do primeiro cartão. O idioma escolhido na tela inicial é salvo na hora. Esta página é o guia em português.
-
-### 2026-11-18 — Total de tickets, vencimentos e barras de redefinição
+A tela inicial e o painel web mostram o total de tickets de redefinição do Codex e os dois vencimentos mais próximos. Abra o cartão Codex no LCD para rolar a lista completa. As barras 5H, W e M mostram o tempo até cada redefinição. As capturas, os GIFs e os MP4 foram atualizados nos 16 idiomas.
 
 [Total de tickets, vencimentos e barras de redefinição](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pt/quotamon-demo.mp4) · [PNG](assets/readme/pt/quotamon-display.png)
 

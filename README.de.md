@@ -94,13 +94,13 @@ Die Figuren blinzeln, atmen und ändern ihre Bewegung nach Restmenge und Erfassu
 | Grok | Von Orca gelieferte Kontingente | Aktives Konto |
 | Copilot | Quota-SDK der Windows-Copilot-CLI, inklusive npm-Globalinstallation und GitHub-Copilot-CLI-Pfad | Aktuelles CLI-Konto · experimentell |
 
+<a name="whats-new"></a>
+
 ## Neu
 
-### 2026-11-18 — Home-Buttons und 16 Sprachen
+### 2026-12-03 — Ticketzahl, Ablaufzeiten und Reset-Balken
 
-Aktualisieren und Einstellungen sind 36px hoch und liegen mindestens 16px über der ersten Karte. Die Sprache wird auf dem Startbildschirm sofort gespeichert. Diese Seite ist die deutsche Anleitung.
-
-### 2026-11-18 — Ticketzahl, Ablaufzeiten und Reset-Balken
+Die Startseite und das Web-Dashboard zeigen die Gesamtzahl der Codex-Reset-Tickets und die beiden nächsten Ablaufzeiten. Auf dem LCD lässt sich die vollständige Liste in der Codex-Detailansicht durchscrollen. Die Balken 5H, W und M zeigen die Restzeit bis zum nächsten Reset. Screenshots, GIFs und MP4-Videos sind in allen 16 Sprachen aktualisiert.
 
 [Ticketzahl, Ablaufzeiten und Reset-Balken](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/de/quotamon-demo.mp4) · [PNG](assets/readme/de/quotamon-display.png)
 

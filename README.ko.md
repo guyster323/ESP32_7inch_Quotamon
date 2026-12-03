@@ -188,37 +188,17 @@ Fold7 기본 설정 등록·입력 정상·잠금 연결 30분·실제 거리 �
 
 ## What's New
 
-### 2026-11-18 — 홈 버튼과 16개 언어
+### 2026-12-03 — Codex 리셋권 현황과 플랜 리셋 막대
 
-홈 상단의 **새로고침**과 **설정**은 높이 36px로 줄였고, 첫 카드와 **16px 이상** 떨어뜨렸습니다. 같은 줄에 언어 선택이 들어갑니다. PC 대시보드의 언어 선택과 새로고침도 높이 36px, 글자 13px로 맞췄습니다.
+LCD 홈과 PC 대시보드에서 **Codex 리셋권 총개수와 만료가 가까운 두 건**을 바로 확인할 수 있습니다. LCD에서 Codex 카드를 누르면 전체 리셋권 목록을 스크롤하며 각 리셋권의 남은 일·시간·분을 볼 수 있습니다.
 
-포터블 웹과 ESP32 **첫 화면**에서 언어를 고르면 바로 저장됩니다. 한국어에 더해 영어, 중국어 간체, 일본어, 힌디어, 스페인어, 아랍어, 프랑스어, 벵골어, 포르투갈어, 인도네시아어, 우르두어, 러시아어, 독일어, 나이지리아 피진어, 이집트 아랍어를 지원합니다. 아랍어·우르두어는 오른쪽에서 왼쪽으로 읽고, 힌디어·벵골어·아랍 문자는 LCD에서 글자를 결합해 그립니다. [언어·글꼴](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
+`5H`·`W`·`M` 막대는 플랜 리셋까지 남은 시간의 비율만큼 채워집니다. LCD 하단에 연결 상태와 최근 갱신 시각을 한 줄로 표시합니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 
-| 한국어 홈 | 아랍어 홈 |
+| LCD 리셋권 상세 | PC 대시보드 |
 |:---:|:---:|
-| [![언어 선택과 줄어든 새로고침·설정 버튼이 있는 한국어 홈](visuals/locales/lcd-ko-home.png)](visuals/locales/lcd-ko-home.png) | [![오른쪽에서 왼쪽으로 읽는 아랍어 홈](visuals/locales/lcd-ar-home.png)](visuals/locales/lcd-ar-home.png) |
+| [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) | [![리셋권 총개수와 플랜 막대가 보이는 PC 대시보드](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
 
-| 힌디어 홈 |
-|:---:|
-| [![결합 글자로 그린 힌디어 홈](visuals/locales/lcd-hi-home.png)](visuals/locales/lcd-hi-home.png) |
-
-예시 데이터로 실제 LVGL을 렌더한 화면입니다.
-
-### 2026-11-18 — Codex 리셋권 현황과 플랜 막대
-
-Codex 홈 카드와 PC 대시보드에 리셋권 총개수를 표시합니다. 데이터 원천에서 0개로 알려 주면 화면에도 0개가 뜹니다. 만료까지 0분이면 빨간색, 14일 이상이면 초록색입니다. LCD 상세 화면에는 모든 리셋권을 볼 수 있는 스크롤 목록이 있습니다.
-
-플랜 막대는 남은 시간만큼 흰색으로 채워지며, 흰 구간의 글자는 검게 보입니다. 홈 하단에는 연결 상태와 최근 갱신 시각이 한 줄에 표시됩니다.
-
-| 5계정 홈 | Codex 상세 |
-|:---:|:---:|
-| [![리셋권과 플랜 남은 시간이 있는 5계정 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
-
-| Codex 3계정 | PC 대시보드 |
-|:---:|:---:|
-| [![Codex 세 계정의 서로 다른 리셋권](visuals/ui-consistency/home-three-accounts.png)](visuals/ui-consistency/home-three-accounts.png) | [![LCD와 같은 리셋권 줄을 보여주는 PC 대시보드](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
-
-예시 데이터로 실제 LVGL과 웹 UI를 렌더한 화면입니다. 앱 영역만 업로드했고 부트로더·파티션·페어링 NVS는 유지했습니다. [표시 규칙](docs/UI_CONSISTENCY.md) · [실물 업로드 기록](docs/ui-no-credit-badge-build.json)
+16개 언어의 최신 화면을 스크린샷, GIF, MP4로 볼 수 있습니다. [한국어 시연 영상](assets/readme/quotamon-demo.mp4) · [미디어 안내](docs/README_MEDIA.md)
 
 <a name="changelog"></a>
 
@@ -231,7 +211,7 @@ Codex 홈 카드와 PC 대시보드에 리셋권 총개수를 표시합니다. �
 
 ### 2026-11-18 — 홈 버튼 간격 · 16개 언어
 
-- 홈의 새로고침·설정 버튼을 36px로 줄이고 첫 카드와 16px 이상 띄웠습니다. PC 대시보드의 언어 선택과 새로고침도 같은 높이입니다. [What's New](#whats-new)
+- 홈의 새로고침·설정 버튼을 36px로 줄이고 첫 카드와 16px 이상 띄웠습니다. PC 대시보드의 언어 선택과 새로고침도 같은 높이입니다.
 - 첫 화면에서 16개 언어를 바로 저장합니다. 아랍어·우르두어는 오른쪽에서 왼쪽, 힌디어·벵골어·아랍 문자는 결합 글꼴로 표시합니다. [언어와 화면 끄기 예약](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
 - 리셋권 총개수, LCD 상세의 만료 목록 스크롤, 플랜 리셋 막대를 추가했습니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 

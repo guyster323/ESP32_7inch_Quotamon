@@ -188,37 +188,17 @@ Refresh timestamps and compact reset layouts were checked in the native renderer
 
 ## What's New
 
-### 2026-11-18 — Home controls and 16 languages
+### 2026-12-03 — Codex reset tickets and plan bars
 
-The home **Refresh** and **Settings** buttons are 36px tall and sit at least **16px** above the first card. A language selector shares that row. On the PC dashboard, the language selector and refresh button use the same 36px height and 13px type.
+LCD home cards and the PC dashboard show the **total number of Codex reset tickets** and the two nearest expiries. Tap a Codex card on the LCD to scroll through every ticket and see its remaining days, hours and minutes.
 
-Choosing a language on the portable web or ESP32 **home screen** saves it immediately. Alongside Korean, the display supports English, Simplified Chinese, Japanese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian, Urdu, Russian, German, Nigerian Pidgin and Egyptian Arabic. Arabic and Urdu read right to left. Hindi, Bengali and Arabic script are shaped for the LCD. [Languages and fonts](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
+The `5H`, `W` and `M` bars fill in proportion to the time left in each reset window. The LCD footer shows the connection and last refresh on one line. [Display rules](docs/UI_CONSISTENCY.md)
 
-| Korean home | Arabic home |
+| LCD ticket list | PC dashboard |
 |:---:|:---:|
-| [![Korean home with the language selector and compact refresh and settings buttons](visuals/locales/lcd-ko-home.png)](visuals/locales/lcd-ko-home.png) | [![Arabic home reading right to left](visuals/locales/lcd-ar-home.png)](visuals/locales/lcd-ar-home.png) |
+| [![Scrollable Codex reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) | [![Reset ticket totals and plan bars on the PC dashboard](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
 
-| Hindi home |
-|:---:|
-| [![Hindi home with shaped text](visuals/locales/lcd-hi-home.png)](visuals/locales/lcd-hi-home.png) |
-
-These frames use illustrative data in the real LVGL renderer.
-
-### 2026-11-18 — Codex reset tickets and plan bars
-
-Codex now shows the ticket count on LCD home cards and the PC dashboard, including a count of zero when the source reports it. Expiry text runs from red at zero minutes to green at 14 days. LCD detail shows the full ticket list in its own scroll area.
-
-Plan reset bars fill in proportion to the remaining time and use dark lettering over the white fill. The home footer shows the connection and last refresh on one line.
-
-| Five-account home | Codex detail |
-|:---:|:---:|
-| [![Five-account home with reset credits and plan time](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with a scrollable reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
-
-| Three Codex accounts | PC dashboard |
-|:---:|:---:|
-| [![Three Codex accounts with distinct reset credits](visuals/ui-consistency/home-three-accounts.png)](visuals/ui-consistency/home-three-accounts.png) | [![PC dashboard showing the same reset-credit lines as the LCD](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
-
-These frames use illustrative data in the real LVGL renderer and web UI. Only the application partition was uploaded; the bootloader, partitions and pairing NVS were left in place. [Display rules](docs/UI_CONSISTENCY.md) · [Hardware upload record](docs/ui-no-credit-badge-build.json)
+The refreshed screenshots, GIFs and MP4s cover all 16 display languages. [English demo](assets/readme/en/quotamon-demo.mp4) · [Media details](docs/README_MEDIA.md)
 
 ## Changelog
 
@@ -229,7 +209,7 @@ These frames use illustrative data in the real LVGL renderer and web UI. Only th
 
 ### 2026-11-18 — Home control spacing and 16 languages
 
-- Home Refresh and Settings buttons are 36px tall, with at least 16px before the first card. The PC dashboard language selector and refresh button match that height. [What's New](#whats-new)
+- Home Refresh and Settings buttons are 36px tall, with at least 16px before the first card. The PC dashboard language selector and refresh button match that height.
 - The home screen saves any of 16 languages immediately. Arabic and Urdu run right to left; Hindi, Bengali and Arabic script are shaped on the LCD. [Languages and screen schedule](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
 - Added the reset ticket total, scrollable LCD expiry list and progress bars for the plan reset windows. [Display rules](docs/UI_CONSISTENCY.md)
 

@@ -94,13 +94,13 @@ ESP32 负责画面和触摸。附近正在运行 Orca 与便携中继的电脑�
 | Grok | Orca 提供的用量池 | 当前活动账户 |
 | Copilot | Windows Copilot CLI 的 quota SDK。会查找 npm 全局安装和 GitHub Copilot CLI 路径 | 当前 CLI 账户 · 实验性 |
 
+<a name="whats-new"></a>
+
 ## 新变化
 
-### 2026-11-18 — 首页按钮与 16 种语言
+### 2026-12-03 — 重置券总数、到期列表和计划重置进度条
 
-首页的刷新和设置按钮高度为 36px，与第一张卡片至少相距 16px。同一行可以选择语言。便携网页和 ESP32 首页选择语言后立即保存。本页是简体中文说明。
-
-### 2026-11-18 — 重置券总数、到期列表和计划重置进度条
+LCD 首页和网页仪表盘显示 Codex 重置券总数和最早到期的两张券。在 LCD 上点开 Codex 卡片，即可滚动查看所有重置券的剩余时间。5H、W 和 M 进度条显示离计划重置还有多久。截图、GIF 和 MP4 已按全部 16 种语言更新。
 
 [重置券总数、到期列表和计划重置进度条](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [PNG](assets/readme/zh-CN/quotamon-display.png)
 

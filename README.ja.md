@@ -94,13 +94,13 @@ Windows 10 2004 以降 / 11、x64、Bluetooth LE が必要です。フォルダ�
 | Grok | Orca が提供する使用量プール | 現在のアクティブアカウント |
 | Copilot | Windows Copilot CLI の quota SDK。npm 全体インストールと GitHub Copilot CLI のパスを探します | 現在の CLI アカウント · 実験的 |
 
+<a name="whats-new"></a>
+
 ## 新着
 
-### 2026-11-18 — ホームのボタンと16言語
+### 2026-12-03 — リセット券の総数・有効期限一覧・リセットバー
 
-ホームの更新と設定ボタンは高さ36pxで、最初のカードから16px以上離れています。同じ行で言語を選べます。このページは日本語の説明です。
-
-### 2026-11-18 — リセット券の総数・有効期限一覧・リセットバー
+ホーム画面とWebダッシュボードに、Codexのリセット券の総数と期限が近い2件を表示します。LCDでCodexカードを開くと、一覧をスクロールして全件の残り時間を確認できます。5H・W・Mのバーはリセットまでの残り時間を示します。16言語のスクリーンショット、GIF、MP4を更新しました。
 
 [リセット券の総数・有効期限一覧・リセットバー](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ja/quotamon-demo.mp4) · [PNG](assets/readme/ja/quotamon-display.png)
 

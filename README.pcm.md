@@ -94,13 +94,13 @@ Dem dey blink, breathe, and change movement based on wetin remain and source sta
 | Grok | Usage pools wey Orca provide | Di account wey dey active |
 | Copilot | Windows Copilot CLI quota SDK, from global npm or GitHub Copilot CLI path | Current CLI account · experiment |
 
+<a name="whats-new"></a>
+
 ## Wetin new
 
-### 2026-11-18 — Home buttons and 16 languages
+### 2026-12-03 — Ticket count, expiry list and reset bars
 
-Refresh and Settings na 36px tall and dem dey at least 16px above di first card. Language wey you pick for di first screen save now now. Dis page na Naijá guide.
-
-### 2026-11-18 — Ticket count, expiry list and reset bars
+Home screen and web dashboard show how many Codex reset ticket you get and di two wey go expire first. Open di Codex card for LCD and scroll to see all di tickets. Di 5H, W and M bars show how long remain before reset. New screenshots, GIF and MP4 dey for all 16 languages.
 
 [Ticket count, expiry list and reset bars](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pcm/quotamon-demo.mp4) · [PNG](assets/readme/pcm/quotamon-display.png)
 

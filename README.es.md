@@ -94,13 +94,13 @@ Parpadean, respiran y cambian el gesto según el restante y el estado de la fuen
 | Grok | Grupos de uso que entrega Orca | Cuenta activa |
 | Copilot | SDK de cuota de la CLI de Copilot para Windows, en npm global o en la ruta de GitHub Copilot CLI | Cuenta CLI actual · experimental |
 
+<a name="whats-new"></a>
+
 ## Novedades
 
-### 2026-11-18 — Botones de inicio y 16 idiomas
+### 2026-12-03 — Total de tickets, caducidades y barras de reinicio
 
-Actualizar y Ajustes miden 36px de alto y quedan al menos a 16px de la primera tarjeta. El idioma elegido en la pantalla inicial se guarda al momento. Esta página es la guía en español.
-
-### 2026-11-18 — Total de tickets, caducidades y barras de reinicio
+La pantalla de inicio y el panel web muestran el total de tickets de reinicio de Codex y los dos que caducan primero. Toca la tarjeta de Codex en el LCD para recorrer toda la lista. Las barras 5H, W y M indican cuánto falta para cada reinicio. Las capturas, GIF y MP4 se han actualizado en los 16 idiomas.
 
 [Total de tickets, caducidades y barras de reinicio](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/es/quotamon-demo.mp4) · [PNG](assets/readme/es/quotamon-display.png)
 

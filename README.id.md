@@ -94,13 +94,13 @@ Mereka berkedip, bernapas, dan mengubah gerak sesuai sisa kuota serta keadaan su
 | Grok | Kelompok kuota yang disediakan Orca | Akun aktif |
 | Copilot | SDK kuota CLI Copilot Windows, lewat npm global atau jalur GitHub Copilot CLI | Akun CLI saat ini · percobaan |
 
+<a name="whats-new"></a>
+
 ## Yang baru
 
-### 2026-11-18 — Tombol beranda dan 16 bahasa
+### 2026-12-03 — Jumlah tiket, daftar kedaluwarsa, dan bilah reset
 
-Segarkan dan Pengaturan setinggi 36px dan berjarak sedikitnya 16px dari kartu pertama. Bahasa yang dipilih di layar pertama langsung disimpan. Halaman ini adalah panduan Bahasa Indonesia.
-
-### 2026-11-18 — Jumlah tiket, daftar kedaluwarsa, dan bilah reset
+Halaman utama dan dasbor web menampilkan jumlah tiket reset Codex dan dua tiket yang paling cepat kedaluwarsa. Buka kartu Codex pada LCD untuk menggulir daftar lengkap. Bilah 5H, W, dan M menunjukkan waktu yang tersisa sebelum reset. Tangkapan layar, GIF, dan MP4 diperbarui dalam 16 bahasa.
 
 [Jumlah tiket, daftar kedaluwarsa, dan bilah reset](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/id/quotamon-demo.mp4) · [PNG](assets/readme/id/quotamon-display.png)
 

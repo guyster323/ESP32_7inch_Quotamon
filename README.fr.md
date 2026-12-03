@@ -94,13 +94,13 @@ Ils clignent des yeux, respirent et changent de geste selon le reste et l’éta
 | Grok | Pools fournis par Orca | Compte actif |
 | Copilot | SDK de quota de la CLI Copilot pour Windows, via npm global ou le chemin GitHub Copilot CLI | Compte CLI actuel · expérimental |
 
+<a name="whats-new"></a>
+
 ## Nouveautés
 
-### 2026-11-18 — Boutons d’accueil et 16 langues
+### 2026-12-03 — Nombre de tickets, liste des expirations et barres de réinitialisation
 
-Actualiser et Réglages font 36px de haut et restent à au moins 16px de la première carte. La langue choisie sur l’accueil est enregistrée immédiatement. Cette page est le guide en français.
-
-### 2026-11-18 — Nombre de tickets, liste des expirations et barres de réinitialisation
+L’accueil et le tableau de bord Web affichent le nombre total de tickets Codex et les deux prochaines expirations. Sur le LCD, ouvrez la carte Codex pour faire défiler la liste complète. Les barres 5H, W et M indiquent le temps restant avant la réinitialisation. Les captures, GIF et MP4 sont à jour dans les 16 langues.
 
 [Nombre de tickets, liste des expirations et barres de réinitialisation](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/fr/quotamon-demo.mp4) · [PNG](assets/readme/fr/quotamon-display.png)
 
