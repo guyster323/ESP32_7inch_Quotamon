@@ -4,7 +4,7 @@
     "headline": "AI 구독의 여유를 한눈에.",
     "steps": [
       "움직이는 캐릭터",
-      "리셋권 상세",
+      "리셋권 현황",
       "홈의 16개 언어",
       "시간 직접 입력",
       "화면 끄기 예약"
@@ -15,8 +15,8 @@
         "Codex 3개 · Cursor · Copilot. 눈깜박임과 호흡까지 실제 LVGL 렌더."
       ],
       [
-        "총 리셋권과 만료 시각",
-        "LCD 상세에서 목록을 스크롤해 모든 리셋권의 남은 시간을 확인합니다."
+        "리셋권 3개, 만료 시각은 최대 2건",
+        "윗줄은 총개수, 아랫줄은 가장 빠른 만료 | 다음 만료 순서입니다."
       ],
       [
         "내가 편한 언어로.",
@@ -33,7 +33,7 @@
     ],
     "disclaimer": "공개용 예시 · 실제 LVGL UI · 기기 프레임과 화면 끄기는 시뮬레이션",
     "title": "Quotamon · 모션 데모",
-    "description": "캐릭터 움직임 → 상세 → 언어 선택 → 시간 직접 입력 → 화면 끄기 예약",
+    "description": "캐릭터 움직임 → 리셋권 현황 → 언어 선택 → 시간 직접 입력 → 화면 끄기 예약",
     "language": "영상 언어",
     "restart": "처음부터 재생",
     "mp4": "MP4 영상 열기",
@@ -51,7 +51,7 @@
     "headline": "AI 配额，一目了然。",
     "steps": [
       "动态角色",
-      "重置券详情",
+      "重置券状态",
       "首页支持 16 种语言",
       "直接输入时间",
       "定时息屏"
@@ -62,8 +62,8 @@
         "3 个 Codex 账户、Cursor 和 Copilot。眨眼与呼吸均由实际 LVGL 界面渲染。"
       ],
       [
-        "重置券数量和到期时间",
-        "在 LCD 详情中滚动列表，查看所有重置券的剩余时间。"
+        "共 3 张券，最多显示两个到期时间",
+        "第一行显示总数，下一行显示最早到期 | 下一个到期。"
       ],
       [
         "选择熟悉的语言。",
@@ -80,7 +80,7 @@
     ],
     "disclaimer": "示例数据 · 实际 LVGL 界面 · 设备外框与息屏均为模拟",
     "title": "Quotamon · 动态演示",
-    "description": "角色动画 → 详情 → 语言选择 → 直接输入时间 → 定时息屏",
+    "description": "角色动画 → 重置券状态 → 语言选择 → 直接输入时间 → 定时息屏",
     "language": "视频语言",
     "restart": "从头播放",
     "mp4": "打开 MP4 视频",
@@ -98,7 +98,7 @@
     "headline": "AIの利用枠を、いつも目の前に。",
     "steps": [
       "動くキャラクター",
-      "リセット券の詳細",
+      "リセット券の状況",
       "ホームで16言語",
       "時刻を直接入力",
       "画面オフ予約"
@@ -109,8 +109,8 @@
         "Codex 3アカウント・Cursor・Copilot。まばたきや呼吸も実際のLVGLで描画。"
       ],
       [
-        "リセット券の枚数と有効期限",
-        "LCDの詳細一覧をスクロールすると、すべての券の残り時間を確認できます。"
+        "リセット券は3枚、有効期限の表示は最大2件",
+        "上の行は総数、下の行は最も近い期限 | 次の期限です。"
       ],
       [
         "使いやすい言語で。",
@@ -127,7 +127,7 @@
     ],
     "disclaimer": "サンプルデータ・実際のLVGL UI・機器の外枠と画面オフはシミュレーション",
     "title": "Quotamon · 動作デモ",
-    "description": "キャラクターの動き → 詳細 → 言語選択 → 時刻の直接入力 → 画面オフ予約",
+    "description": "キャラクターの動き → リセット券の状況 → 言語選択 → 時刻の直接入力 → 画面オフ予約",
     "language": "動画の言語",
     "restart": "最初から再生",
     "mp4": "MP4動画を開く",
@@ -145,7 +145,7 @@
     "headline": "Your AI quotas. In view.",
     "steps": [
       "PIXEL COMPANIONS",
-      "RESET TICKET DETAILS",
+      "RESET TICKET SUMMARY",
       "16 HOME LANGUAGES",
       "ENTER THE TIME",
       "SCREEN-OFF SCHEDULE"
@@ -156,8 +156,8 @@
         "Three Codex accounts, Cursor and Copilot. Real LVGL blinking and breathing."
       ],
       [
-        "Reset ticket count and expiry",
-        "Scroll the LCD detail list to see how long every ticket has left."
+        "Three tickets, up to two expiry times",
+        "The total goes on line one. The earliest expiry | next expiry go on line two."
       ],
       [
         "In the language you prefer.",
@@ -174,7 +174,7 @@
     ],
     "disclaimer": "ILLUSTRATIVE DATA · ACTUAL LVGL UI · DEVICE BEZEL AND SCREEN-OFF SIMULATED",
     "title": "Quotamon · Motion demo",
-    "description": "Pixel animation → details → language selection → direct time entry → screen-off schedule",
+    "description": "Pixel animation → RESET TICKET SUMMARY → language selection → direct time entry → screen-off schedule",
     "language": "Video language",
     "restart": "Play from the start",
     "mp4": "Open MP4 video",
@@ -192,7 +192,7 @@
     "headline": "Deine KI-Kontingente im Blick.",
     "steps": [
       "PIXEL-BEGLEITER",
-      "RESET-TICKET-DETAILS",
+      "RESET-TICKETS IM ÜBERBLICK",
       "16 SPRACHEN IM STARTBILD",
       "ZEIT EINGEBEN",
       "BILDSCHIRMPAUSE"
@@ -203,8 +203,8 @@
         "Drei Codex-Konten, Cursor und Copilot. Blinzeln und Atmen direkt aus LVGL."
       ],
       [
-        "Anzahl und Ablauf der Reset-Tickets",
-        "In der LCD-Detailansicht lässt sich die Liste bis zum letzten Ticket scrollen."
+        "Drei Tickets, höchstens zwei Ablaufzeiten",
+        "Oben steht die Gesamtzahl, darunter die früheste Ablaufzeit | nächste Ablaufzeit."
       ],
       [
         "In deiner bevorzugten Sprache.",
@@ -221,7 +221,7 @@
     ],
     "disclaimer": "BEISPIELDATEN · ECHTE LVGL-OBERFLÄCHE · GEHÄUSE UND DISPLAYPAUSE SIMULIERT",
     "title": "Quotamon · Animierte Demo",
-    "description": "Figurenanimation → Details → Sprachauswahl → direkte Zeiteingabe → Displayzeitplan",
+    "description": "Figurenanimation → RESET-TICKETS IM ÜBERBLICK → Sprachauswahl → direkte Zeiteingabe → Displayzeitplan",
     "language": "Videosprache",
     "restart": "Von vorn abspielen",
     "mp4": "MP4-Video öffnen",
@@ -250,8 +250,8 @@
         "पात्रों की हलचल और प्लान रीसेट बार LCD पर दिखते हैं।"
       ],
       [
-        "टिकटों की कुल संख्या और शेष समय",
-        "हर टिकट का शेष समय देखने के लिए LCD की सूची स्क्रॉल करें।"
+        "तीन टिकट, समाप्ति समय अधिकतम दो",
+        "ऊपर कुल संख्या है। नीचे सबसे पहले समाप्ति | अगली समाप्ति का समय है।"
       ],
       [
         "होम स्क्रीन पर भाषा चुनें",
@@ -297,8 +297,8 @@
         "Los personajes se animan y las barras muestran el tiempo de cada plan."
       ],
       [
-        "Cantidad y caducidad de los tickets",
-        "Desplázate por la lista del LCD para ver cuánto le queda a cada ticket."
+        "Tres tickets y hasta dos vencimientos",
+        "Arriba aparece el total. Debajo van el primer vencimiento | el siguiente."
       ],
       [
         "Elige el idioma desde el inicio",
@@ -333,7 +333,7 @@
     "headline": "حصص الذكاء الاصطناعي بلمحة",
     "steps": [
       "شخصيات متحركة",
-      "تذاكر إعادة الضبط",
+      "حالة تذاكر إعادة الضبط",
       "١٦ لغة",
       "إدخال الوقت",
       "جدولة الإطفاء"
@@ -344,8 +344,8 @@
         "تعرض أشرطة الخطة الوقت المتبقي بجانب الشخصيات المتحركة."
       ],
       [
-        "عدد التذاكر ومدة صلاحيتها",
-        "مرر قائمة التفاصيل على الشاشة لترى الوقت المتبقي لكل تذكرة."
+        "ثلاث تذاكر وموعدا انتهاء كحد أقصى",
+        "يظهر العدد في السطر الأول، وأقرب موعد انتهاء ثم التالي في السطر الثاني."
       ],
       [
         "اختر اللغة من الشاشة الرئيسية",
@@ -391,8 +391,8 @@
         "Les personnages bougent et les barres indiquent le temps restant par formule."
       ],
       [
-        "Nombre et expiration des tickets",
-        "Faites défiler la liste des détails sur le LCD pour voir le temps restant de chaque ticket."
+        "Trois tickets, deux expirations au maximum",
+        "Le total est en haut. La première expiration et la suivante sont côte à côte en dessous."
       ],
       [
         "Choisissez la langue à l’accueil",
@@ -438,8 +438,8 @@
         "চরিত্রগুলো নড়ে এবং বারে প্ল্যানের বাকি সময় দেখা যায়।"
       ],
       [
-        "টিকিটের মোট সংখ্যা ও মেয়াদ",
-        "প্রতিটি টিকিটের বাকি সময় দেখতে LCD-তে তালিকাটি স্ক্রল করুন।"
+        "তিনটি টিকিট, মেয়াদের সময় সর্বোচ্চ দুটি",
+        "ওপরে মোট সংখ্যা। নিচের লাইনে আগে যে মেয়াদ শেষ হবে | তার পরেরটি।"
       ],
       [
         "হোম স্ক্রিন থেকে ভাষা বাছুন",
@@ -485,8 +485,8 @@
         "Os personagens se movem e as barras mostram o tempo restante do plano."
       ],
       [
-        "Quantidade e validade dos tickets",
-        "Role a lista de detalhes no LCD para ver quanto tempo resta em cada ticket."
+        "Três tickets e até dois vencimentos",
+        "O total fica na linha de cima. Abaixo vêm o primeiro vencimento | o próximo."
       ],
       [
         "Escolha o idioma na tela inicial",
@@ -521,7 +521,7 @@
     "headline": "Kuota AI dalam satu tampilan",
     "steps": [
       "Karakter bergerak",
-      "Tiket reset",
+      "Ringkasan tiket reset",
       "16 bahasa",
       "Masukkan waktu",
       "Jadwal layar mati"
@@ -532,8 +532,8 @@
         "Karakter bergerak dan bilah paket menunjukkan waktu yang tersisa."
       ],
       [
-        "Jumlah dan masa berlaku tiket",
-        "Gulir daftar detail di LCD untuk melihat waktu yang tersisa pada setiap tiket."
+        "Tiga tiket, maksimal dua waktu kedaluwarsa",
+        "Jumlah total di baris atas, kedaluwarsa pertama | berikutnya di bawah."
       ],
       [
         "Pilih bahasa di halaman utama",
@@ -579,8 +579,8 @@
         "کردار حرکت کرتے ہیں اور بار ہر پلان کا باقی وقت دکھاتی ہیں۔"
       ],
       [
-        "ٹکٹوں کی تعداد اور میعاد",
-        "ہر ٹکٹ کا باقی وقت دیکھنے کے لیے LCD پر تفصیلی فہرست اسکرول کریں۔"
+        "تین ٹکٹ، میعاد کے زیادہ سے زیادہ دو اوقات",
+        "اوپر کل تعداد ہے۔ اس کے نیچے پہلے ختم ہونے کا وقت اور پھر اگلا وقت ہے۔"
       ],
       [
         "ہوم اسکرین پر زبان منتخب کریں",
@@ -626,8 +626,8 @@
         "Персонажи двигаются, а полосы показывают время до сброса лимитов."
       ],
       [
-        "Количество и срок действия талонов",
-        "Прокрутите список на ЖК-экране, чтобы увидеть, сколько осталось до истечения каждого талона."
+        "Три талона и не более двух сроков",
+        "Общее число сверху. Строкой ниже идут ближайший срок | следующий срок."
       ],
       [
         "Выберите язык на главном экране",
@@ -662,7 +662,7 @@
     "headline": "See your AI quota sharp-sharp",
     "steps": [
       "Character dey move",
-      "Reset ticket",
+      "Reset ticket summary",
       "16 language",
       "Put di time",
       "Screen-off time"
@@ -673,8 +673,8 @@
         "Di characters dey move and di bars show how long each plan still get."
       ],
       [
-        "How many ticket and when dem go expire",
-        "Scroll di list for LCD detail make you see how long each ticket still get."
+        "Three ticket, up to two expiry times",
+        "Total dey up. Under am, na di first expiry | di next expiry."
       ],
       [
         "Choose language for home screen",
@@ -709,7 +709,7 @@
     "headline": "تابع حصص الذكاء الاصطناعي في لمحة",
     "steps": [
       "شخصيات بتتحرك",
-      "تذاكر الريسيت",
+      "حالة تذاكر الريسيت",
       "١٦ لغة",
       "اكتب الوقت",
       "معاد إطفاء الشاشة"
@@ -720,8 +720,8 @@
         "الشخصيات بتتحرك، والشرائط بتبين الوقت اللي فاضل لكل خطة."
       ],
       [
-        "عدد التذاكر والوقت اللي فاضل لها",
-        "حرّك قايمة التفاصيل على الشاشة علشان تعرف الوقت اللي فاضل لكل تذكرة."
+        "تلات تذاكر وميعادين انتهاء بالكتير",
+        "إجمالي التذاكر فوق. تحت بيظهر أقرب ميعاد انتهاء وبعده الميعاد اللي بعده."
       ],
       [
         "اختار اللغة من أول شاشة",

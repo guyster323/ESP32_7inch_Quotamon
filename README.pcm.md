@@ -47,7 +47,7 @@ Di screen and character movement na di **same LVGL code** wey di board dey use. 
 
 [![Naijá home](visuals/locales/lcd-pcm-home.png)](visuals/locales/lcd-pcm-home.png)
 
-For Codex home and web dashboard, `Reset Tickets n ea` show how many ticket you get. `Ticket1` and `Next` na di first two wey go expire. Scroll di list for LCD detail to see day, hour and minute wey remain for all di tickets. Di `5H`, `W` and `M` bars show wetin remain for five-hour, weekly and monthly reset.
+Di Codex card for LCD home and web dashboard show di total ticket for di first line. Di line under am show di earliest expiry and di next one, two at most. Di 5H, W and M bars show how long remain before reset.
 
 ## How e connect
 
@@ -98,17 +98,22 @@ Dem dey blink, breathe, and change movement based on wetin remain and source sta
 
 ## Wetin new
 
-### 2026-12-03 — Ticket count, expiry list and reset bars
+### 2026-12-03 — Codex ticket total and di next two expiry times
 
-Home screen and web dashboard show how many Codex reset ticket you get and di two wey go expire first. Open di Codex card for LCD and scroll to see all di tickets. Di 5H, W and M bars show how long remain before reset. New screenshots, GIF and MP4 dey for all 16 languages.
+Total dey up. Under am, na di first expiry | di next expiry.
 
-[Ticket count, expiry list and reset bars](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pcm/quotamon-demo.mp4) · [PNG](assets/readme/pcm/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Codex ticket total and di next two expiry times](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pcm/quotamon-demo.mp4) · [PNG](assets/readme/pcm/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## Changes
 
-- **2026-12-03:** We publish total number of Codex reset tickets, expiry list wey you fit scroll for LCD, and plan reset bars. We update README, screenshots, GIF and MP4 for all 16 languages.
+- **2026-12-03:** Codex ticket total and di next two expiry times. [GIF](assets/readme/pcm/quotamon-demo.gif) · [MP4](assets/readme/pcm/quotamon-demo.mp4)
 - **2026-11-18:** Home buttons smaller and 16 languages dey save from di first screen.
 - **2026-11-17:** Codex reset credits, plan color, and Windows Copilot CLI path.
 - **2026-10-20:** PC and phone authenticated links separate and dey control di screen.

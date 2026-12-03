@@ -34,6 +34,7 @@ const controller = new QuotamonController(
           codex: {
             ...quota(36),
             rateLimitResetCredits: { credits: [
+              { status: 'available', expiresAt: now + 259200000 },
               { status: 'available', expiresAt: now + 3600000, timezone: 'UTC' },
               { status: 'available', expiresAt: now + 90000000 }
             ] }

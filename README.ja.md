@@ -47,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![日本語のホーム](visuals/locales/lcd-ja-home.png)](visuals/locales/lcd-ja-home.png)
 
-Codexのホーム画面とWeb画面には `Reset Tickets n ea` でリセット券の総数を表示します。その下の `Ticket1` と `Next` は、期限が近い順に2件です。LCDの詳細一覧をスクロールすると、すべての券の残り日数・時間・分を確認できます。`5H`、`W`、`M` のバーは5時間・週次・月次のリセットまでの残り時間を示します。
+LCDのホーム画面とWebダッシュボードのCodexカードでは、1行目にリセット券の総数が表示されます。その下の1行に、最も近い期限と次の期限を最大2件まで並べます。5H、W、Mのバーはリセットまでの残り時間を示します。
 
 ## 接続
 
@@ -98,17 +98,22 @@ Windows 10 2004 以降 / 11、x64、Bluetooth LE が必要です。フォルダ�
 
 ## 新着
 
-### 2026-12-03 — リセット券の総数・有効期限一覧・リセットバー
+### 2026-12-03 — Codexリセット券の総数と期限が近い2件
 
-ホーム画面とWebダッシュボードに、Codexのリセット券の総数と期限が近い2件を表示します。LCDでCodexカードを開くと、一覧をスクロールして全件の残り時間を確認できます。5H・W・Mのバーはリセットまでの残り時間を示します。16言語のスクリーンショット、GIF、MP4を更新しました。
+上の行は総数、下の行は最も近い期限 | 次の期限です。
 
-[リセット券の総数・有効期限一覧・リセットバー](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ja/quotamon-demo.mp4) · [PNG](assets/readme/ja/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Codexリセット券の総数と期限が近い2件](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ja/quotamon-demo.mp4) · [PNG](assets/readme/ja/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## 変更履歴
 
-- **2026-12-03：** Codexのリセット券の総数、LCDでスクロールできる有効期限一覧、プランのリセットバーを公開しました。16言語のREADME、スクリーンショット、GIF、MP4を更新しました。
+- **2026-12-03：** Codexリセット券の総数と期限が近い2件. [GIF](assets/readme/ja/quotamon-demo.gif) · [MP4](assets/readme/ja/quotamon-demo.mp4)
 - **2026-11-18：** ホームボタンの間隔を詰め、16言語を最初の画面で保存できるようにしました。
 - **2026-11-17：** Codex のリセット券と色つきプラン表示を追加し、Windows 版 Copilot CLI のインストール先も認識します。
 - **2026-10-20：** PC と携帯電話の認証接続を分け、在席で画面を制御します。

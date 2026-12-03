@@ -47,7 +47,7 @@ L’image et le mouvement viennent du **code LVGL partagé avec la carte**. Les 
 
 [![Accueil en français](visuals/locales/lcd-fr-home.png)](visuals/locales/lcd-fr-home.png)
 
-Sur l’accueil de Codex et le tableau de bord Web, `Reset Tickets n ea` indique le nombre total. Les deux tickets qui expirent en premier apparaissent sous `Ticket1` et `Next`. Faites défiler les détails sur le LCD pour voir le temps restant de chaque ticket en jours, heures et minutes. Les barres `5H`, `W` et `M` indiquent le temps restant avant la réinitialisation sur cinq heures, une semaine ou un mois.
+La première ligne de la carte Codex indique le nombre total de tickets. En dessous figurent côte à côte les deux expirations les plus proches, au maximum. Cet affichage est le même sur l’accueil du LCD et le tableau de bord Web. Les barres 5H, W et M indiquent le temps avant la réinitialisation.
 
 ## La connexion
 
@@ -98,17 +98,22 @@ Ils clignent des yeux, respirent et changent de geste selon le reste et l’éta
 
 ## Nouveautés
 
-### 2026-12-03 — Nombre de tickets, liste des expirations et barres de réinitialisation
+### 2026-12-03 — Total des tickets Codex et deux prochaines expirations
 
-L’accueil et le tableau de bord Web affichent le nombre total de tickets Codex et les deux prochaines expirations. Sur le LCD, ouvrez la carte Codex pour faire défiler la liste complète. Les barres 5H, W et M indiquent le temps restant avant la réinitialisation. Les captures, GIF et MP4 sont à jour dans les 16 langues.
+Le total est en haut. La première expiration et la suivante sont côte à côte en dessous.
 
-[Nombre de tickets, liste des expirations et barres de réinitialisation](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/fr/quotamon-demo.mp4) · [PNG](assets/readme/fr/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Total des tickets Codex et deux prochaines expirations](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/fr/quotamon-demo.mp4) · [PNG](assets/readme/fr/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## Historique
 
-- **2026-12-03 :** Publication du nombre total de tickets Codex, de la liste des expirations que l’on peut faire défiler sur le LCD et des barres de réinitialisation. Les README, captures, GIF et MP4 ont été mis à jour dans les 16 langues.
+- **2026-12-03 :** Total des tickets Codex et deux prochaines expirations. [GIF](assets/readme/fr/quotamon-demo.gif) · [MP4](assets/readme/fr/quotamon-demo.mp4)
 - **2026-11-18 :** boutons d’accueil resserrés et 16 langues enregistrées depuis l’écran d’accueil.
 - **2026-11-17 :** crédits Codex, couleur du plan et détection de la CLI Copilot pour Windows.
 - **2026-10-20 :** liaisons authentifiées séparées pour le PC et le téléphone.

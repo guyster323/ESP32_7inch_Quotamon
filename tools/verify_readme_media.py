@@ -28,7 +28,7 @@ for name,entry in metadata['files'].items():
     assert path.stat().st_size==entry['bytes']
     assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256'],name
 report={'passed':True,'mock_data':True,'hardware_footage':False,'languages':{},
-    'checks':['file hashes','24-second looping GIFs','native character pixels move','screen-off and wake frames',
+    'checks':['file hashes','24-second looping GIFs','native character pixels move','home ticket summary stays visible during the highlight','screen-off and wake frames',
               'H.264 fast-start MP4','browser playback in every display language','language switch','restart','430px layout','no JavaScript errors']}
 for code,variant in metadata['languages'].items():
     base=folder/variant['base_path']
@@ -39,10 +39,15 @@ for code,variant in metadata['languages'].items():
         samples={};duration=0
         for index in range(gif.n_frames):
             gif.seek(index);duration+=gif.info['duration']
-            if index in [0,10,20,30,40,210,230]:samples[index]=gif.convert('RGB')
+            if index in [0,10,20,30,40,60,210,230]:samples[index]=gif.convert('RGB')
         assert gif.n_frames==240 and duration==24000,(code,gif.n_frames,duration)
     crop=(220,350,995,705)
     assert any(ImageChops.difference(samples[0].crop(crop),samples[n].crop(crop)).getbbox() for n in [10,20,30,40]),code
+    left,top,right,bottom=variant['native_checks']['ticket_summary_bounds']
+    summary=(200+left,276+top,201+right,277+bottom)
+    assert not ImageChops.difference(samples[0].crop(summary),samples[60].crop(summary)).getbbox(),code
+    outline=(summary[0]-3,summary[1]-2,summary[2]+3,summary[3]+2)
+    assert ImageChops.difference(samples[0].crop(outline),samples[60].crop(outline)).getbbox(),code
     assert max(high for low,high in samples[210].crop((200,276,1000,756)).getextrema())<6,code
     assert ImageStat.Stat(samples[230].crop(crop)).stddev[0]>10,code
     binary=(base/'quotamon-demo.mp4').read_bytes();offset=0;atoms=[]

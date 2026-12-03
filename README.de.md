@@ -47,7 +47,7 @@ Bild und Bewegung stammen aus dem **LVGL-Code des Boards**. Die Werte sind Beisp
 
 [![Startseite auf Deutsch](visuals/locales/lcd-de-home.png)](visuals/locales/lcd-de-home.png)
 
-Auf der Codex-Startseite und im Web zeigt `Reset Tickets n ea` die Gesamtzahl. Darunter stehen die zwei nächsten Ablaufzeiten als `Ticket1` und `Next`. In der LCD-Detailansicht lässt sich die Liste aller Tickets mit verbleibenden Tagen, Stunden und Minuten scrollen. Die Balken `5H`, `W` und `M` zeigen die verbleibende Zeit für fünf Stunden, eine Woche oder einen Monat.
+Oben steht die Gesamtzahl der Codex-Reset-Tickets. Darunter stehen die früheste und die nächste Ablaufzeit nebeneinander, höchstens zwei pro Karte. Das gilt für den LCD-Startbildschirm und das Web-Dashboard. Die Balken 5H, W und M zeigen die Restzeit bis zum Reset.
 
 ## So verbindet es sich
 
@@ -98,17 +98,22 @@ Die Figuren blinzeln, atmen und ändern ihre Bewegung nach Restmenge und Erfassu
 
 ## Neu
 
-### 2026-12-03 — Ticketzahl, Ablaufzeiten und Reset-Balken
+### 2026-12-03 — Codex-Reset-Tickets und die nächsten zwei Ablaufzeiten
 
-Die Startseite und das Web-Dashboard zeigen die Gesamtzahl der Codex-Reset-Tickets und die beiden nächsten Ablaufzeiten. Auf dem LCD lässt sich die vollständige Liste in der Codex-Detailansicht durchscrollen. Die Balken 5H, W und M zeigen die Restzeit bis zum nächsten Reset. Screenshots, GIFs und MP4-Videos sind in allen 16 Sprachen aktualisiert.
+Oben steht die Gesamtzahl, darunter die früheste Ablaufzeit | nächste Ablaufzeit.
 
-[Ticketzahl, Ablaufzeiten und Reset-Balken](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/de/quotamon-demo.mp4) · [PNG](assets/readme/de/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Codex-Reset-Tickets und die nächsten zwei Ablaufzeiten](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/de/quotamon-demo.mp4) · [PNG](assets/readme/de/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## Änderungen
 
-- **2026-12-03:** Die Gesamtzahl der Codex-Reset-Tickets, die scrollbare Ablaufliste auf dem LCD und die Reset-Balken wurden veröffentlicht. README-Dateien, Screenshots, GIFs und MP4-Videos wurden in allen 16 Sprachen aktualisiert.
+- **2026-12-03:** Codex-Reset-Tickets und die nächsten zwei Ablaufzeiten. [GIF](assets/readme/de/quotamon-demo.gif) · [MP4](assets/readme/de/quotamon-demo.mp4)
 - **2026-11-18:** Home-Buttons enger gesetzt und 16 Sprachen direkt auf dem Startbildschirm gespeichert.
 - **2026-11-17:** Codex-Reset-Guthaben, farbige Plan-Restzeit und der Windows-Installationspfad der Copilot-CLI.
 - **2026-10-20:** Getrennte authentifizierte PC- und Telefonverbindung steuert das Display.

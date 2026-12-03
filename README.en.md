@@ -24,7 +24,7 @@ A 7-inch desk display with pixel companions and quota bars.
 [Open in my browser language](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Quick start](#quick-start) · [What's New](#whats-new) · [Changelog](#changelog) · [Portable setup](docs/PORTABLE_BRIDGE.md) · [Firmware upload](docs/UPLOAD.md) · [Architecture](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/en/quotamon-demo.mp4">
-  <img src="assets/readme/en/quotamon-demo.gif" width="1000" alt="Quotamon English demo: animated characters, reset ticket details, home language selection, direct time-entry keypad and screen-off schedule">
+  <img src="assets/readme/en/quotamon-demo.gif" width="1000" alt="Quotamon English demo: animated characters, reset ticket summary, home language selection, direct time-entry keypad and screen-off schedule">
 </a>
 
 <sub>Three Codex accounts + Cursor + Copilot · 24-second loop of the current UI · <a href="assets/readme/en/quotamon-demo.mp4">Play the video</a> · <a href="assets/readme/en/quotamon-display.png">Still image</a></sub>
@@ -33,7 +33,7 @@ A 7-inch desk display with pixel companions and quota bars.
 
 The UI and character motion use **the actual LVGL code shared with the board**. Values are illustrative. The device bezel, touch indicators, screen-off and wake behavior are presentation simulations. This is not hardware footage.
 
-The demo shows the reset ticket list, home language selector, four-digit time entry and scheduled backlight. [Media generation and verification](docs/README_MEDIA.md)
+The demo shows the home card's reset ticket summary, home language selector, four-digit time entry and scheduled backlight. [Media generation and verification](docs/README_MEDIA.md)
 
 <details>
 <summary>MP4 demos in all 16 languages</summary>
@@ -61,13 +61,9 @@ Quota numbers appear white over the filled bar and dark over its empty portion. 
 
 ## On the current display
 
-On Codex home cards and the web dashboard, `Reset Tickets n ea` shows the total, with the next two expiries on the line below. For example, `Ticket1 14h+ | Next 1d+`. On the LCD, touch the card and scroll through every ticket with its remaining days, hours and minutes.
+On Codex home cards and the web dashboard, the first line gives the total number of reset tickets. The next line shows at most two expiry times, with the earliest on the left and the next on the right.
 
 The white fill on each plan bar shows the fraction of time remaining. Codex uses `5H` for five hours and `W` for seven days. Cursor and Copilot show a single `M` bar for 30 days. Cursor lists the **Cursor Models** and **Other Models** quotas.
-
-| Home with reset credits and plan time | Codex detail |
-|:---:|:---:|
-| [![Home with reset credits and plan time remaining](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with a scrollable reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 <details>
 <summary>More screens: settings, pairing and the PC companion</summary>
@@ -190,13 +186,18 @@ Refresh timestamps and compact reset layouts were checked in the native renderer
 
 ### 2026-12-03 — Codex reset tickets and plan bars
 
-LCD home cards and the PC dashboard show the **total number of Codex reset tickets** and the two nearest expiries. Tap a Codex card on the LCD to scroll through every ticket and see its remaining days, hours and minutes.
+LCD home cards and the PC dashboard show the **total number of Codex reset tickets** on the first line. The line below shows the earliest expiry (`Ticket1`) and the next expiry (`Next`) side by side, up to two times in total. A card with three tickets can look like this.
+
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
 
 The `5H`, `W` and `M` bars fill in proportion to the time left in each reset window. The LCD footer shows the connection and last refresh on one line. [Display rules](docs/UI_CONSISTENCY.md)
 
-| LCD ticket list | PC dashboard |
+| LCD home | PC dashboard |
 |:---:|:---:|
-| [![Scrollable Codex reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) | [![Reset ticket totals and plan bars on the PC dashboard](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
+| [![Three reset tickets with two expiry times on the LCD home card](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Reset ticket totals and up to two expiry times on the PC dashboard](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
 
 The refreshed screenshots, GIFs and MP4s cover all 16 display languages. [English demo](assets/readme/en/quotamon-demo.mp4) · [Media details](docs/README_MEDIA.md)
 
@@ -204,14 +205,13 @@ The refreshed screenshots, GIFs and MP4s cover all 16 display languages. [Englis
 
 ### 2026-12-03 — Codex reset tickets and localized demos
 
-- Published the Codex reset ticket total and the two nearest expiries on LCD home cards and the PC dashboard. LCD detail has a scrollable expiry list, and plan bars show the time remaining in each reset window. [Display rules](docs/UI_CONSISTENCY.md)
+- Published the Codex reset ticket total with up to two expiry times on the line below, plus bars for the remaining plan time. [Display rules](docs/UI_CONSISTENCY.md)
 - Updated the README, screenshots, GIF and MP4 demos in all 16 display languages. [Media details](docs/README_MEDIA.md)
 
 ### 2026-11-18 — Home control spacing and 16 languages
 
 - Home Refresh and Settings buttons are 36px tall, with at least 16px before the first card. The PC dashboard language selector and refresh button match that height.
 - The home screen saves any of 16 languages immediately. Arabic and Urdu run right to left; Hindi, Bengali and Arabic script are shaped on the LCD. [Languages and screen schedule](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
-- Added the reset ticket total, scrollable LCD expiry list and progress bars for the plan reset windows. [Display rules](docs/UI_CONSISTENCY.md)
 
 ### 2026-11-17 — Codex reset credits, plan countdowns and Copilot CLI discovery
 

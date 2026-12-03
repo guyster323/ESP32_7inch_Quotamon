@@ -1,10 +1,14 @@
 """Headless browser checks of the real settings UI with a simulated source/radio."""
+import argparse
 from pathlib import Path
-import json,subprocess,sys
+import json,re,subprocess,sys
 from playwright.sync_api import sync_playwright,expect
 
 root=Path(__file__).resolve().parents[1]
-out=root/'visuals'/'portable';out.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=root/'visuals'/'portable')
+out=parser.parse_args().output
+out.mkdir(parents=True,exist_ok=True)
 child=subprocess.Popen(['node',str(root/'orca-integration/dist/test/portable-preview-fixture.js')],
     stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf-8',
     **({'creationflags':subprocess.CREATE_NO_WINDOW} if sys.platform=='win32' else {}))
@@ -24,8 +28,8 @@ try:
         expect(cursor.locator('.bar')).to_have_count(2)
         expect(cursor).not_to_contain_text('MONTHLY')
         codex=page.locator('.quota-card').filter(has=page.locator('.provider',has_text='codex'))
-        expect(codex.locator('.reset-credits strong')).to_have_text('Reset Tickets 2 ea')
-        expect(codex.locator('.reset-credit')).to_contain_text('Ticket1 ')
+        expect(codex.locator('.reset-credits strong')).to_have_text('Reset Tickets 3 ea')
+        expect(codex.locator('.reset-credit span')).to_have_text([re.compile(r'^Ticket1 '), 'Next 1d+'])
         expect(codex.locator('.reset-credit')).to_contain_text(' | Next ')
         expect(codex.locator('.reset-credit')).not_to_contain_text('UTC')
         copilot=page.locator('.quota-card').filter(has=page.locator('.provider',has_text='copilot'))
@@ -109,7 +113,7 @@ try:
         assert not errors,errors
         browser.close()
     checks=dict(passed=True,actual_product_ui=True,mock_source=True,mock_ble=True,hardware_verified=False,
-        checks=['five-provider assets','Cursor shows both model budgets without Monthly','Codex ticket count and nearest expiries',
+        checks=['five-provider assets','Cursor shows both model budgets without Monthly','three Codex tickets with two nearest expiries on one line',
         'plan bar widths and ticket rounding','no two-second idle polling','selection and aliases survive polling','settings save',
         'numeric pairing approval/rejection while connect pending','page refresh keeps local UI access',
         '760/430px no overflow','Orca loss removes cards','no browser/CSP errors'])

@@ -47,7 +47,7 @@ A imagem e o movimento usam o **código LVGL compartilhado com a placa**. Os nú
 
 [![Início em português](visuals/locales/lcd-pt-home.png)](visuals/locales/lcd-pt-home.png)
 
-Na tela inicial do Codex e no painel web, `Reset Tickets n ea` mostra o total de tickets. Os dois que vencem primeiro aparecem como `Ticket1` e `Next`. Role a lista no LCD para conferir os dias, horas e minutos restantes de cada ticket. As barras `5H`, `W` e `M` mostram a fração de tempo restante para a redefinição de cinco horas, semanal ou mensal.
+O cartão Codex na tela inicial do LCD e no painel web mostra o total de tickets na primeira linha. Na linha de baixo ficam o primeiro vencimento e o seguinte, no máximo dois. As barras 5H, W e M mostram o tempo até a redefinição.
 
 ## Como se conecta
 
@@ -98,17 +98,22 @@ Piscam, respiram e mudam o gesto conforme o restante e o estado da fonte. Vária
 
 ## Novidades
 
-### 2026-12-03 — Total de tickets, vencimentos e barras de redefinição
+### 2026-12-03 — Total de tickets do Codex e os dois próximos vencimentos
 
-A tela inicial e o painel web mostram o total de tickets de redefinição do Codex e os dois vencimentos mais próximos. Abra o cartão Codex no LCD para rolar a lista completa. As barras 5H, W e M mostram o tempo até cada redefinição. As capturas, os GIFs e os MP4 foram atualizados nos 16 idiomas.
+O total fica na linha de cima. Abaixo vêm o primeiro vencimento | o próximo.
 
-[Total de tickets, vencimentos e barras de redefinição](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pt/quotamon-demo.mp4) · [PNG](assets/readme/pt/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Total de tickets do Codex e os dois próximos vencimentos](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pt/quotamon-demo.mp4) · [PNG](assets/readme/pt/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## Mudanças
 
-- **2026-12-03:** Foram publicados o total de tickets de redefinição do Codex, a lista de vencimentos com rolagem no LCD e as barras de redefinição. Os README, as capturas de tela, os GIFs e os MP4 foram atualizados nos 16 idiomas.
+- **2026-12-03:** Total de tickets do Codex e os dois próximos vencimentos. [GIF](assets/readme/pt/quotamon-demo.gif) · [MP4](assets/readme/pt/quotamon-demo.mp4)
 - **2026-11-18:** botões iniciais mais compactos e 16 idiomas salvos na primeira tela.
 - **2026-11-17:** créditos do Codex, cor do plano e deteção da CLI do Copilot para Windows.
 - **2026-10-20:** ligações autenticadas separadas do PC e do telefone.

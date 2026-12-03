@@ -47,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![简体中文首页](visuals/locales/lcd-zh-CN-home.png)](visuals/locales/lcd-zh-CN-home.png)
 
-Codex 首页和网页通过 `Reset Tickets n ea` 显示重置券总数，下方列出最早到期的两张（`Ticket1` 和 `Next`）。在 LCD 详情页滚动列表可查看所有券的剩余天、时、分。`5H`、`W`、`M` 进度条分别显示五小时、每周和每月周期的剩余时间。
+在 LCD 首页和网页仪表盘，Codex 卡片第一行显示重置券总数。下一行并排显示最早到期和下一个到期的剩余时间，最多两项。5H、W 和 M 进度条表示距离计划重置还有多久。
 
 ## 连接方式
 
@@ -98,17 +98,22 @@ ESP32 负责画面和触摸。附近正在运行 Orca 与便携中继的电脑�
 
 ## 新变化
 
-### 2026-12-03 — 重置券总数、到期列表和计划重置进度条
+### 2026-12-03 — Codex 重置券总数和最近两次到期时间
 
-LCD 首页和网页仪表盘显示 Codex 重置券总数和最早到期的两张券。在 LCD 上点开 Codex 卡片，即可滚动查看所有重置券的剩余时间。5H、W 和 M 进度条显示离计划重置还有多久。截图、GIF 和 MP4 已按全部 16 种语言更新。
+第一行显示总数，下一行显示最早到期 | 下一个到期。
 
-[重置券总数、到期列表和计划重置进度条](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [PNG](assets/readme/zh-CN/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Codex 重置券总数和最近两次到期时间](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [PNG](assets/readme/zh-CN/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## 更新记录
 
-- **2026-12-03：** 发布 Codex 重置券总数、LCD 可滚动的到期列表和计划重置进度条，并更新全部 16 种语言的 README、截图、GIF 和 MP4。
+- **2026-12-03：** Codex 重置券总数和最近两次到期时间. [GIF](assets/readme/zh-CN/quotamon-demo.gif) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4)
 - **2026-11-18：** 缩小首页按钮间距，并在首页直接保存 16 种语言。阿拉伯语和乌尔都语从右向左阅读。
 - **2026-11-17：** 加入 Codex 重置券和彩色计划倒计时，并识别 Windows 版 Copilot CLI 的安装路径。
 - **2026-10-20：** 电脑与手机分开进行已认证连接，并用手机在场状态控制屏幕。

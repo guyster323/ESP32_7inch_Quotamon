@@ -119,7 +119,7 @@ def chapter_backgrounds(page, code):
     return [Image.alpha_composite(base, Image.open(io.BytesIO(b64decode(layer)))) for layer in layers]
 
 
-def compose(base, screen, index, tap=None):
+def compose(base, screen, index, tap=None, ticket_summary=None):
     image = base.copy()
     image.paste(screen, (200, 276))
     if tap:
@@ -131,6 +131,10 @@ def compose(base, screen, index, tap=None):
         image = Image.alpha_composite(image, ring)
 
     draw = ImageDraw.Draw(image)
+    if ticket_summary is not None:
+        left, top, right, bottom = ticket_summary
+        draw.rounded_rectangle((200+left-3, 276+top-2, 200+right+3, 276+bottom+2),
+                               radius=4, outline=MINT, width=1)
     draw.rounded_rectangle((64, 886, 65 + 1070 * index // FRAME_COUNT, 889), radius=2, fill=MINT)
     return image.convert('RGB')
 
@@ -167,7 +171,7 @@ def main(languages):
     metadata = dict(size=list(SIZE), duration_ms=24000, loop=True,
         native_screen_size=[800, 480], illustrative_data=True, live_account_data_used=False,
         native_ui_source='native/ui.cpp', native_renderer='native/simulator_win32.cpp --render-readme',
-        presentation_only=['device bezel', 'captions', 'touch indicator', 'progress rail', 'screen-off and touch-wake simulation'],
+        presentation_only=['device bezel', 'captions', 'ticket summary highlight', 'touch indicator', 'progress rail', 'screen-off and touch-wake simulation'],
         regeneration='python tools/generate_readme_media.py', languages={}, files={})
     metadata['japanese_caption_font']={'name':'Noto Sans JP Medium','source':f'https://github.com/google/fonts/tree/{pin}/ofl/notosansjp',
         'variable_font_sha256':jp_expected,'license':'NotoSansJP-OFL.txt'}
@@ -195,7 +199,7 @@ def main(languages):
 
 
 def render_media(code, backgrounds, metadata):
-    taps={50:(150,165),80:(70,35),105:(730,35),110:(665,185),120:(65,118),130:(440,176),
+    taps={105:(730,35),110:(665,185),120:(65,118),130:(440,176),
           140:(400,140),146:(520,140),152:(520,140),158:(400,338),166:(520,338),180:(735,432),220:(400,240)}
     print(f'Rendering {code}: native UI, animation and touch sequence...',flush=True)
     with TemporaryDirectory(prefix=f'quotamon-readme-{code}-') as temporary:
@@ -208,7 +212,8 @@ def render_media(code, backgrounds, metadata):
             active=[(n,xy) for n,xy in taps.items() if 0<=index-n<4]
             tap=(*active[-1][1],(index-active[-1][0])/4) if active else None
             with Image.open(folder/f'frame-{index:03}.ppm') as screen:
-                frames.append(compose(backgrounds[chapter],screen,index,tap=tap))
+                summary = checks['ticket_summary_bounds'] if chapter == 1 else None
+                frames.append(compose(backgrounds[chapter], screen, index, tap=tap, ticket_summary=summary))
         frames[0].save(target_folder/'quotamon-display.png',optimize=True)
         swatches=Image.new('RGB',(1200,900*6))
         for i,n in enumerate([0,55,95,145,175,210]):swatches.paste(frames[n],(0,i*900))

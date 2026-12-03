@@ -24,7 +24,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 [브라우저 언어로 열기](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [빠른 시작](#빠른-시작) · [What's New](#whats-new) · [변경 기록](#변경-기록) · [연결 가이드](docs/PORTABLE_BRIDGE.md) · [펌웨어 업로드](docs/UPLOAD.md) · [설계 문서](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/quotamon-demo.mp4">
-  <img src="assets/readme/quotamon-demo.gif" width="1000" alt="Quotamon 한국어 데모: 움직이는 캐릭터, 터치 상세, 언어 선택, 시간 숫자 키패드와 화면 끄기 예약">
+  <img src="assets/readme/quotamon-demo.gif" width="1000" alt="Quotamon 한국어 데모: 움직이는 캐릭터, 홈 카드의 리셋권 현황, 언어 선택, 시간 숫자 키패드와 화면 끄기 예약">
 </a>
 
 <sub>Codex 3개 + Cursor + Copilot · 최신 UI의 24초 반복 데모 · <a href="assets/readme/quotamon-demo.mp4">영상으로 재생</a> · <a href="assets/readme/quotamon-display.png">정지 화면</a></sub>
@@ -33,7 +33,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 화면과 캐릭터 움직임은 보드와 공유하는 **실제 LVGL 코드로 렌더링**했습니다. 수치는 공개용 예시이며, 기기 프레임·터치 표시·화면 끄기와 점등은 소개용 시뮬레이션입니다. 실제 기기 사진이나 촬영 영상은 아닙니다.
 
-시연 영상에서 리셋권 목록, 홈 언어 선택, 네 자리 시각 입력과 백라이트 예약을 볼 수 있습니다. [미디어 생성과 검증](docs/README_MEDIA.md)
+시연 영상에서 홈 카드의 리셋권 현황, 홈 언어 선택, 네 자리 시각 입력과 백라이트 예약을 볼 수 있습니다. [미디어 생성과 검증](docs/README_MEDIA.md)
 
 <details>
 <summary>16개 언어 MP4 영상</summary>
@@ -61,13 +61,9 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 ## 지금 디스플레이에서 읽을 수 있는 것
 
-Codex 홈 카드와 웹 대시보드에서 `Reset Tickets n ea`로 총 리셋권을 확인할 수 있습니다. 바로 아래에 만료가 가까운 두 건을 `Ticket1 14h+ | Next 1d+`처럼 표시합니다. LCD에서 카드를 터치하면 모든 리셋권의 남은 일·시간·분을 스크롤해서 볼 수 있습니다.
+Codex 홈 카드와 웹 대시보드는 윗줄에 리셋권 총개수를 표시합니다. 바로 아래 한 줄에는 가장 빠른 만료를 왼쪽에, 그다음 만료를 오른쪽에 표시합니다. 만료까지 남은 시간은 최대 두 건입니다.
 
 플랜 막대의 흰색 부분은 남은 시간의 비율입니다. Codex의 `5H`와 `W`는 각각 5시간과 7일, Cursor와 Copilot의 `M`은 30일 기준입니다. Cursor는 **Cursor Models**와 **Other Models** 잔여량을 표시합니다.
-
-| 홈의 리셋권과 플랜 남은 시간 | 터치해서 여는 Codex 상세 |
-|:---:|:---:|
-| [![리셋권과 플랜 남은 시간이 있는 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 <details>
 <summary>설정·페어링·PC 관리 화면 더 보기</summary>
@@ -190,13 +186,18 @@ Fold7 기본 설정 등록·입력 정상·잠금 연결 30분·실제 거리 �
 
 ### 2026-12-03 — Codex 리셋권 현황과 플랜 리셋 막대
 
-LCD 홈과 PC 대시보드에서 **Codex 리셋권 총개수와 만료가 가까운 두 건**을 바로 확인할 수 있습니다. LCD에서 Codex 카드를 누르면 전체 리셋권 목록을 스크롤하며 각 리셋권의 남은 일·시간·분을 볼 수 있습니다.
+LCD 홈과 PC 대시보드의 Codex 카드는 **윗줄에 리셋권 총개수**를 보여 줍니다. 바로 아래 한 줄에 가장 빠른 만료(`Ticket1`)와 다음 만료(`Next`)까지 남은 시간을 가로로 최대 두 건 표시합니다. 리셋권이 3개일 때의 표시 예시입니다.
+
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
 
 `5H`·`W`·`M` 막대는 플랜 리셋까지 남은 시간의 비율만큼 채워집니다. LCD 하단에 연결 상태와 최근 갱신 시각을 한 줄로 표시합니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 
-| LCD 리셋권 상세 | PC 대시보드 |
+| LCD 홈 | PC 대시보드 |
 |:---:|:---:|
-| [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) | [![리셋권 총개수와 플랜 막대가 보이는 PC 대시보드](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
+| [![리셋권 3개와 만료 두 건을 표시하는 LCD 홈 카드](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![리셋권 총개수와 만료 두 건이 보이는 PC 대시보드](visuals/portable/01-dashboard-mock.png)](visuals/portable/01-dashboard-mock.png) |
 
 16개 언어의 최신 화면을 스크린샷, GIF, MP4로 볼 수 있습니다. [한국어 시연 영상](assets/readme/quotamon-demo.mp4) · [미디어 안내](docs/README_MEDIA.md)
 
@@ -206,14 +207,13 @@ LCD 홈과 PC 대시보드에서 **Codex 리셋권 총개수와 만료가 가까
 
 ### 2026-12-03 — Codex 리셋권 현황과 16개 언어 시연
 
-- LCD 홈과 PC 웹에 리셋권 총개수와 가까운 만료 두 건을 표시합니다. LCD 상세에서는 전체 만료 목록을 스크롤할 수 있고, 플랜 막대는 리셋까지 남은 시간을 보여 줍니다. [표시 규칙](docs/UI_CONSISTENCY.md)
+- LCD 홈과 PC 웹의 Codex 카드에 리셋권 총개수와 아래 한 줄의 만료 시간 최대 두 건을 표시합니다. 플랜 막대에서 리셋까지 남은 시간을 확인할 수 있습니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 - 16개 언어 README와 스크린샷, GIF, MP4를 갱신했습니다. [미디어 안내](docs/README_MEDIA.md)
 
 ### 2026-11-18 — 홈 버튼 간격 · 16개 언어
 
 - 홈의 새로고침·설정 버튼을 36px로 줄이고 첫 카드와 16px 이상 띄웠습니다. PC 대시보드의 언어 선택과 새로고침도 같은 높이입니다.
 - 첫 화면에서 16개 언어를 바로 저장합니다. 아랍어·우르두어는 오른쪽에서 왼쪽, 힌디어·벵골어·아랍 문자는 결합 글꼴로 표시합니다. [언어와 화면 끄기 예약](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
-- 리셋권 총개수, LCD 상세의 만료 목록 스크롤, 플랜 리셋 막대를 추가했습니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 
 ### 2026-11-17 — Codex 리셋권 · 플랜 남은 시간 · Copilot CLI 경로
 

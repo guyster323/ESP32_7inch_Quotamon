@@ -514,23 +514,27 @@ void renderReadme(const std::string& language,const std::filesystem::path& folde
     }
     data.refreshed="14:33:00";
     const auto now=static_cast<double>(std::time(nullptr));
-    const int expiryHours[]={14,30,72,120,200,320};
+    const int expiryHours[]={72,14,30};
     for(const int hours:expiryHours) data.accounts[0].resetCredits.push_back({1,now+hours*3600+1230,""});
     data.accounts[1].resetCredits={{1,now+51*3600,""},{1,now+100*3600,""}};
     data.accounts[2].resetCreditsKnown=true;
     monitor::init(data);auto settings=monitor::settings();settings.language=language;
     monitor::setSettings(settings);monitor::showHome();advance();
-    require(findLabel(monitor::cardObject(0),"Reset Tickets 6 ea"),"Demo ticket count is missing");
+    auto* card=monitor::cardObject(0);
+    auto* ticketCount=findLabel(card,"Reset Tickets 3 ea");
+    auto* ticketTimes=findLabel(card,"Ticket1 14h+");
+    require(ticketCount&&ticketTimes,"Demo ticket count or nearest expiry is missing");
+    const std::string times=lv_label_get_text(ticketTimes);
+    const auto separator=times.find(" | ");
+    require(separator!=std::string::npos&&times.find("Next 1d+",separator)!=std::string::npos&&
+            times.find(" | ",separator+3)==std::string::npos&&!findLabel(card,"3d+"),
+            "Demo card must show only the first two expiries on one line");
+    lv_area_t countBounds,timeBounds;
+    lv_obj_get_coords(ticketCount,&countBounds);
+    lv_obj_get_coords(ticketTimes,&timeBounds);
     require(findLabel(monitor::cardObject(2),"Reset Tickets 0 ea"),"Demo zero ticket count is missing");
     lv_obj_t* dimmer=nullptr;
     for(int frame=0;frame<240;frame++) {
-        if(frame==50) {click(150,165);require(monitor::selectedAccount()==0,"Demo card touch failed");}
-        if(frame==65) {
-            auto* ticket=findLabel(lv_scr_act(),"Ticket 6");
-            require(ticket!=nullptr,"Demo detail omitted the last ticket");
-            lv_obj_scroll_to_view(ticket,LV_ANIM_ON);
-        }
-        if(frame==80) click(70,35);
         if(frame==85) {
             auto* dropdown=findDropdown(lv_scr_act());
             require(dropdown!=nullptr,"Demo home language dropdown missing");
@@ -571,7 +575,9 @@ void renderReadme(const std::string& language,const std::filesystem::path& folde
     std::ofstream report(folder/"checks.json");
     report<<nlohmann::json({{"passed",true},{"language",language},{"frames",240},{"frame_ms",100},
         {"mock_data",true},{"hardware_capture",false},{"screen_off_touch_simulated",true},
-        {"checks",{"animated home","ticket counts and plan bars","card pointer opens detail","scroll to last ticket","settings navigation","home language dropdown",
+        {"ticket_summary_bounds",{std::min(countBounds.x1,timeBounds.x1),countBounds.y1,
+                                  std::max(countBounds.x2,timeBounds.x2),timeBounds.y2}},
+        {"checks",{"animated home","three tickets with only the two nearest expiries on one line","settings navigation","home language dropdown",
                     "schedule enabled","four digit keypad input","23:30 saved","screen-off pauses animation","touch wake resumes animation"}}}).dump(2)<<'\n';
     std::cout<<"README native frames: "<<language<<" PASS\n";
 }

@@ -47,7 +47,7 @@ Gambar dan gerak memakai **kode LVGL yang sama dengan papan**. Angka hanya conto
 
 [![Beranda Bahasa Indonesia](visuals/locales/lcd-id-home.png)](visuals/locales/lcd-id-home.png)
 
-Di halaman utama Codex dan dasbor web, `Reset Tickets n ea` menunjukkan jumlah tiket. Dua tiket yang paling cepat kedaluwarsa tampil sebagai `Ticket1` dan `Next`. Gulir daftar detail pada LCD untuk melihat sisa hari, jam, dan menit setiap tiket. Bilah `5H`, `W`, dan `M` menunjukkan sisa waktu untuk reset lima jam, mingguan, atau bulanan.
+Kartu Codex di halaman utama LCD dan dasbor web menampilkan jumlah tiket pada baris pertama. Baris di bawahnya menampilkan waktu kedaluwarsa pertama dan berikutnya, maksimal dua. Bilah 5H, W, dan M menunjukkan waktu yang tersisa sebelum reset.
 
 ## Cara terhubung
 
@@ -98,17 +98,22 @@ Mereka berkedip, bernapas, dan mengubah gerak sesuai sisa kuota serta keadaan su
 
 ## Yang baru
 
-### 2026-12-03 — Jumlah tiket, daftar kedaluwarsa, dan bilah reset
+### 2026-12-03 — Total tiket Codex dan dua kedaluwarsa terdekat
 
-Halaman utama dan dasbor web menampilkan jumlah tiket reset Codex dan dua tiket yang paling cepat kedaluwarsa. Buka kartu Codex pada LCD untuk menggulir daftar lengkap. Bilah 5H, W, dan M menunjukkan waktu yang tersisa sebelum reset. Tangkapan layar, GIF, dan MP4 diperbarui dalam 16 bahasa.
+Jumlah total di baris atas, kedaluwarsa pertama | berikutnya di bawah.
 
-[Jumlah tiket, daftar kedaluwarsa, dan bilah reset](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/id/quotamon-demo.mp4) · [PNG](assets/readme/id/quotamon-display.png)
+```text
+Reset Tickets 3 ea
+Ticket1 14h+ | Next 1d+
+```
+
+[Total tiket Codex dan dua kedaluwarsa terdekat](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/id/quotamon-demo.mp4) · [PNG](assets/readme/id/quotamon-display.png)
 
 <a name="changelog"></a>
 
 ## Perubahan
 
-- **2026-12-03:** Pembaruan menampilkan jumlah tiket reset Codex, daftar kedaluwarsa yang bisa digulir di LCD, dan bilah reset paket. README, tangkapan layar, GIF, dan MP4 diperbarui dalam 16 bahasa.
+- **2026-12-03:** Total tiket Codex dan dua kedaluwarsa terdekat. [GIF](assets/readme/id/quotamon-demo.gif) · [MP4](assets/readme/id/quotamon-demo.mp4)
 - **2026-11-18:** tombol beranda lebih rapat dan 16 bahasa disimpan dari layar pertama.
 - **2026-11-17:** kredit reset Codex, warna paket, dan pengenalan CLI Copilot Windows.
 - **2026-10-20:** sambungan terautentikasi PC dan ponsel dipisah untuk mengontrol layar.
