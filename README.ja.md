@@ -24,10 +24,10 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 [ブラウザの言語で開く](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [クイックスタート](#quick-start) · [新着](#whats-new) · [変更履歴](#changelog) · [ポータブル](docs/PORTABLE_BRIDGE.md) · [ファームウェア](docs/UPLOAD.md) · [設計](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/ja/quotamon-demo.mp4">
-  <img src="assets/readme/ja/quotamon-demo.gif" width="1000" alt="Quotamon 日本語デモ">
+  <img src="assets/readme/ja/quotamon-demo.gif" width="1000" alt="Quotamon · 日本語">
 </a>
 
-<sub>Codex 3 アカウント + Cursor + Copilot · 24 秒ループ · <a href="assets/readme/ja/quotamon-demo.mp4">動画を再生</a> · <a href="assets/readme/ja/quotamon-display.png">PNG</a></sub>
+<sub><a href="assets/readme/ja/quotamon-demo.mp4">MP4動画を開く</a> · <a href="assets/readme/ja/quotamon-display.png">静止画</a></sub>
 
 </div>
 
@@ -47,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![日本語のホーム](visuals/locales/lcd-ja-home.png)](visuals/locales/lcd-ja-home.png)
 
-Codex は期限が近いリセット券を2件だけ表示します。`R.T.1` が大きく、`R.T.2` は小さいです。3件目、個数、日付、タイムゾーンは出しません。時間は `d / h / m` です。Codex のプランは `Plan 5h` と `W`、Cursor と Copilot は `Plan Reset M` です。残りが短いほど赤に近づきます。
+Codexのホーム画面とWeb画面には `Reset Tickets n ea` でリセット券の総数を表示します。その下の `Ticket1` と `Next` は、期限が近い順に2件です。LCDの詳細一覧をスクロールすると、すべての券の残り日数・時間・分を確認できます。`5H`、`W`、`M` のバーは5時間・週次・月次のリセットまでの残り時間を示します。
 
 ## 接続
 
@@ -100,9 +100,9 @@ Windows 10 2004 以降 / 11、x64、Bluetooth LE が必要です。フォルダ�
 
 ホームの更新と設定ボタンは高さ36pxで、最初のカードから16px以上離れています。同じ行で言語を選べます。このページは日本語の説明です。
 
-### 2026-11-17 — Codex のリセット券とプラン残り時間
+### 2026-11-18 — リセット券の総数・有効期限一覧・リセットバー
 
-Codex カードは近いリセット券を2件だけ、`R.T.1` / `R.T.2` と `d/h/m` で表示します。プランの残り時間は長さで色が変わります。PC のダッシュボードも LCD と同じ情報です。
+[リセット券の総数・有効期限一覧・リセットバー](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ja/quotamon-demo.mp4) · [PNG](assets/readme/ja/quotamon-display.png)
 
 ## 変更履歴
 

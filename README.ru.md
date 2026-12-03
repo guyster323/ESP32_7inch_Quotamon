@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [Открыть на языке браузера](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Быстрый старт](#quick-start) · [Что нового](#whats-new) · [История](#changelog) · [Портативная версия](docs/PORTABLE_BRIDGE.md) · [Прошивка](docs/UPLOAD.md) · [Архитектура](docs/ARCHITECTURE.md)
 
-[![Главный экран на русском](visuals/locales/lcd-ru-home.png)](visuals/locales/lcd-ru-home.png)
+<a href="assets/readme/ru/quotamon-demo.mp4">
+  <img src="assets/readme/ru/quotamon-demo.gif" width="1000" alt="Quotamon · Русский">
+</a>
+
+<sub><a href="assets/readme/ru/quotamon-demo.mp4">Открыть MP4</a> · <a href="assets/readme/ru/quotamon-display.png">Статичное изображение</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![Главный экран на русском](visuals/locales/lcd-ru-home.png)](visuals/locales/lcd-ru-home.png)
 
-Codex показывает только два ближайших кредита сброса. `R.T.1` крупнее, `R.T.2` мельче. Третий кредит, количество, дата и часовой пояс не выводятся. Время записывается как `d / h / m`. План Codex — это `Plan 5h` и `W`, а Cursor и Copilot — `Plan Reset M`. Чем меньше времени осталось, тем краснее текст.
+На главном экране Codex и в веб-панели `Reset Tickets n ea` показывает общее число талонов. Два ближайших срока истечения обозначены `Ticket1` и `Next`. На ЖК-экране можно прокрутить список всех талонов с оставшимися днями, часами и минутами. Полосы `5H`, `W` и `M` показывают время до пятичасового, недельного и месячного сброса.
 
 ## Как подключается
 
@@ -96,9 +100,9 @@ ESP32 рисует экран и принимает касания. Ближни
 
 Обновление и Настройки имеют высоту 36px и отстоят от первой карточки не меньше чем на 16px. Язык с первого экрана сохраняется сразу. Это руководство на русском.
 
-### 2026-11-17 — Кредиты сброса Codex и остаток плана
+### 2026-11-18 — Количество талонов, сроки действия и полосы сброса
 
-Карточка Codex показывает только два ближайших кредита как `R.T.1` / `R.T.2` в `d/h/m`. Остаток плана меняет цвет. Панель компьютера совпадает с LCD.
+[Количество талонов, сроки действия и полосы сброса](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ru/quotamon-demo.mp4) · [PNG](assets/readme/ru/quotamon-display.png)
 
 ## История
 

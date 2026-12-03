@@ -23,7 +23,11 @@ Un moniteur 7 pouces avec des compagnons pixel et des barres de reste
 
 [Ouvrir dans la langue du navigateur](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Démarrage](#quick-start) · [Nouveautés](#whats-new) · [Historique](#changelog) · [Portable](docs/PORTABLE_BRIDGE.md) · [Micrologiciel](docs/UPLOAD.md) · [Architecture](docs/ARCHITECTURE.md)
 
-[![Accueil en français](visuals/locales/lcd-fr-home.png)](visuals/locales/lcd-fr-home.png)
+<a href="assets/readme/fr/quotamon-demo.mp4">
+  <img src="assets/readme/fr/quotamon-demo.gif" width="1000" alt="Quotamon · Français">
+</a>
+
+<sub><a href="assets/readme/fr/quotamon-demo.mp4">Ouvrir le MP4</a> · <a href="assets/readme/fr/quotamon-display.png">Image fixe</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ L’image et le mouvement viennent du **code LVGL partagé avec la carte**. Les 
 
 [![Accueil en français](visuals/locales/lcd-fr-home.png)](visuals/locales/lcd-fr-home.png)
 
-Codex ne montre que les deux crédits de réinitialisation les plus proches. `R.T.1` est plus grand, `R.T.2` plus petit. Pas de troisième crédit, de nombre, de date ni de fuseau. Le temps utilise `d / h / m`. Le plan Codex s’écrit `Plan 5h` et `W` ; Cursor et Copilot utilisent `Plan Reset M`. Moins il reste de temps, plus le texte rougit.
+Sur l’accueil de Codex et le tableau de bord Web, `Reset Tickets n ea` indique le nombre total. Les deux tickets qui expirent en premier apparaissent sous `Ticket1` et `Next`. Faites défiler les détails sur le LCD pour voir le temps restant de chaque ticket en jours, heures et minutes. Les barres `5H`, `W` et `M` indiquent le temps restant avant la réinitialisation sur cinq heures, une semaine ou un mois.
 
 ## La connexion
 
@@ -96,9 +100,9 @@ Ils clignent des yeux, respirent et changent de geste selon le reste et l’éta
 
 Actualiser et Réglages font 36px de haut et restent à au moins 16px de la première carte. La langue choisie sur l’accueil est enregistrée immédiatement. Cette page est le guide en français.
 
-### 2026-11-17 — Crédits de réinitialisation Codex et temps du plan
+### 2026-11-18 — Nombre de tickets, liste des expirations et barres de réinitialisation
 
-Chaque carte Codex montre seulement les deux crédits les plus proches, en `R.T.1` / `R.T.2` et `d/h/m`. Le temps du plan change de couleur. Le tableau de bord PC reprend les mêmes informations que l’écran LCD.
+[Nombre de tickets, liste des expirations et barres de réinitialisation](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/fr/quotamon-demo.mp4) · [PNG](assets/readme/fr/quotamon-display.png)
 
 ## Historique
 

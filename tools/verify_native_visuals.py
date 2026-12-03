@@ -1,22 +1,31 @@
 """Run the real LVGL renderer and validate native screenshots and font coverage."""
 from pathlib import Path
-from collections import Counter
+from tempfile import TemporaryDirectory
+import argparse
 import json
 import subprocess
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-folder = ROOT / 'visuals/native'
-result = subprocess.run([str(ROOT / 'build/native/espmonitor_sim.exe'), '--render', str(folder)],
-                        cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
-assert result.returncode == 0, result.stdout + result.stderr
-assert 'glyph dsc. not found' not in result.stdout + result.stderr, result.stdout + result.stderr
-assert '[Warn]' not in result.stdout + result.stderr, result.stdout + result.stderr
-renders=sorted(p for p in folder.glob('*.ppm') if p.stem!='14-source-snapshot')
-for ppm in renders:
-    image = Image.open(ppm)
-    assert image.size == (800,480)
-    image.save(ppm.with_suffix('.png'))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, default=ROOT / 'visuals/native')
+folder = parser.parse_args().output
+folder.mkdir(parents=True, exist_ok=True)
+
+with TemporaryDirectory(prefix='quotamon-native-') as temporary:
+    frames = Path(temporary)
+    result = subprocess.run([str(ROOT / 'build/native/espmonitor_sim.exe'), '--render', str(frames)],
+                            cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 'glyph dsc. not found' not in result.stdout + result.stderr, result.stdout + result.stderr
+    assert '[Warn]' not in result.stdout + result.stderr, result.stdout + result.stderr
+    renders = sorted(frames.glob('*.ppm'))
+    for ppm in renders:
+        with Image.open(ppm) as image:
+            assert image.size == (800, 480)
+            image.save(folder / (ppm.stem + '.png'))
+    checks = json.loads((frames / 'native-checks.json').read_text(encoding='utf-8'))
+
 home = Image.open(folder / '01-home.png').convert('RGB')
 # The first 72% meter deliberately intersects the % text: both text inks must exist.
 inks = list(home.crop((136,130,251,154)).get_flattened_data())
@@ -28,13 +37,11 @@ for rectangle in [(134,113,250,153),(391,113,507,153),(648,113,765,153),
     colors = list(offline.crop(rectangle).get_flattened_data())
     assert not any(g>130 and g>r*1.7 and g>b*1.3 for r,g,b in colors), 'Offline meter retains green quota fill'
     assert not any(b>160 and b>r*1.4 for r,g,b in colors), 'Offline meter retains blue quota fill'
-checks = json.loads((folder / 'native-checks.json').read_text())
 checks['visual_checks']=[f'{len(renders)} native screenshots at 800x480','embedded Korean glyph coverage without LVGL warnings',
-                         'latest display refresh and provider collection times fit in the two-line footer',
-                         'refresh time advances independently of provider collection time',
+                         'connection status and latest display refresh fit in a single footer line',
                          'refresh time respects settings and clears on disconnect',
-                         '5-hour and weekly resets shown together with compact units',
-                         'Cursor uses one common reset schedule; long card schedules wrap to two lines',
+                         '5-hour and weekly reset bars show compact durations side by side',
+                         'Cursor and Copilot use one monthly reset bar',
                          'same percentage text rendered white on fill and dark on empty',
                          'no quota fills after disconnect']
 checks['lvgl_version']='8.4.0'

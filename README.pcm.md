@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [Open am for my browser language](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Quick start](#quick-start) · [Wetin new](#whats-new) · [Changes](#changelog) · [Portable](docs/PORTABLE_BRIDGE.md) · [Firmware](docs/UPLOAD.md) · [Architecture](docs/ARCHITECTURE.md)
 
-[![Naijá home](visuals/locales/lcd-pcm-home.png)](visuals/locales/lcd-pcm-home.png)
+<a href="assets/readme/pcm/quotamon-demo.mp4">
+  <img src="assets/readme/pcm/quotamon-demo.gif" width="1000" alt="Quotamon · Naijá">
+</a>
+
+<sub><a href="assets/readme/pcm/quotamon-demo.mp4">Open MP4</a> · <a href="assets/readme/pcm/quotamon-display.png">Still picture</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ Di screen and character movement na di **same LVGL code** wey di board dey use. 
 
 [![Naijá home](visuals/locales/lcd-pcm-home.png)](visuals/locales/lcd-pcm-home.png)
 
-Codex dey show only di two reset credits wey dey near. `R.T.1` big, `R.T.2` small. E no show third one, count, date, or timezone. Time na `d / h / m`. Codex plan na `Plan 5h` and `W`. Cursor and Copilot na `Plan Reset M`. Di smaller di time, di red di text.
+For Codex home and web dashboard, `Reset Tickets n ea` show how many ticket you get. `Ticket1` and `Next` na di first two wey go expire. Scroll di list for LCD detail to see day, hour and minute wey remain for all di tickets. Di `5H`, `W` and `M` bars show wetin remain for five-hour, weekly and monthly reset.
 
 ## How e connect
 
@@ -96,9 +100,9 @@ Dem dey blink, breathe, and change movement based on wetin remain and source sta
 
 Refresh and Settings na 36px tall and dem dey at least 16px above di first card. Language wey you pick for di first screen save now now. Dis page na Naijá guide.
 
-### 2026-11-17 — Codex reset credits and plan time wey remain
+### 2026-11-18 — Ticket count, expiry list and reset bars
 
-Each Codex card show only di two nearest credits as `R.T.1` / `R.T.2` for `d/h/m`. Plan time change color. PC dashboard match di LCD.
+[Ticket count, expiry list and reset bars](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pcm/quotamon-demo.mp4) · [PNG](assets/readme/pcm/quotamon-display.png)
 
 ## Changes
 

@@ -285,15 +285,24 @@ header p {
   color: var(--muted);
 }
 .card-note.plan-reset {
-  font-size: 16px;
+  display: flex;
+  gap: 6px;
+  direction: ltr;
+}
+.plan-reset-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 4px;
+  background: linear-gradient(to right, #dee7de var(--remaining), #223949 var(--remaining));
+  text-align: center;
   font-weight: 650;
-  color: #d7f6ea;
 }
-.card-note.plan-reset.warn {
-  color: var(--amber);
-}
-.card-note.plan-reset.low {
-  color: var(--red);
+.plan-reset-bar span {
+  display: block;
+  padding: 3px 2px;
+  background: linear-gradient(to right, #081010 var(--remaining), #f7fbf7 var(--remaining));
+  background-clip: text;
+  color: transparent;
 }
 .stale {
   color: var(--amber);
@@ -395,32 +404,9 @@ ol small {
   font-weight: 650;
 }
 .reset-credit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  width: 100%;
-}
-.reset-credit.primary .reset-remain {
-  color: inherit;
-  font-size: 22px;
-  font-weight: 750;
-  letter-spacing: -0.3px;
-}
-.reset-credit.secondary .reset-remain {
-  color: inherit;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 650;
-  letter-spacing: -0.2px;
-}
-.reset-label {
-  color: inherit;
-  font-size: 13px;
-  font-weight: 700;
-}
-.reset-absolute {
-  color: var(--muted);
-  font-size: 11px;
 }
 input[type='text'],
 input[type='number'] {

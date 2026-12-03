@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
+from generate_locales import LANGUAGES, RTL
 import hashlib
 import io
 import json
@@ -15,17 +16,24 @@ ROOT=Path(__file__).resolve().parents[1]
 folder=ROOT/'assets/readme'
 metadata=json.loads((folder/'media.json').read_text())
 locales=json.loads((ROOT/'tools/readme_media_locales.json').read_text(encoding='utf8'))
-assert set(metadata['languages'])==set(locales)
+assert set(metadata['languages'])==set(locales)==set(LANGUAGES)
 assert metadata['duration_ms']==24000 and metadata['live_account_data_used'] is False
+assert set(metadata['files'])=={
+    variant['base_path']+filename
+    for variant in metadata['languages'].values()
+    for filename in ['quotamon-display.png','quotamon-demo.gif','quotamon-demo.mp4']
+}
 for name,entry in metadata['files'].items():
     path=folder/name
     assert path.stat().st_size==entry['bytes']
     assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256'],name
 report={'passed':True,'mock_data':True,'hardware_footage':False,'languages':{},
     'checks':['file hashes','24-second looping GIFs','native character pixels move','screen-off and wake frames',
-              'H.264 fast-start MP4','five-language browser playback','language switch','restart','430px layout','no JavaScript errors']}
+              'H.264 fast-start MP4','browser playback in every display language','language switch','restart','430px layout','no JavaScript errors']}
 for code,variant in metadata['languages'].items():
     base=folder/variant['base_path']
+    with Image.open(base/'quotamon-display.png') as poster:
+        assert poster.size==(1200,900),code
     with Image.open(base/'quotamon-demo.gif') as gif:
         assert gif.size==(1200,900) and gif.info['loop']==0
         samples={};duration=0
@@ -47,7 +55,11 @@ for code,variant in metadata['languages'].items():
     assert atoms.index(b'moov')<atoms.index(b'mdat') and b'avc1' in binary,code
     assert variant['native_checks']['passed'] and variant['native_checks']['mock_data']
     report['languages'][code]={'gif_frames':240,'duration_ms':duration,'animated_native_pixels':True,'browser_playback':False}
-for name in ['README.md','README.en.md','docs/README_MEDIA.md']:
+for code,variant in metadata['languages'].items():
+    readme = (ROOT/f'README.{code}.md').read_text(encoding='utf8')
+    for filename in ['quotamon-display.png','quotamon-demo.gif','quotamon-demo.mp4']:
+        assert 'assets/readme/'+variant['base_path']+filename in readme, (code,filename)
+for name in ['README.md',*[f'README.{code}.md' for code in locales],'docs/README_MEDIA.md']:
     path=ROOT/name
     for target in re.findall(r'\]\(([^)]+)\)|(?:href|src)="([^"]+)"',path.read_text(encoding='utf8')):
         link=next(x for x in target if x).split('#')[0]
@@ -93,9 +105,12 @@ try:
         browser=p.chromium.launch(**({'executable_path':str(edge)} if edge.exists() else {}),headless=True)
         page=browser.new_page(viewport={'width':1280,'height':1150});errors=[]
         page.on('pageerror',lambda error:errors.append(str(error)))
-        for code,copy in locales.items():
+        codes=list(locales)
+        for index,(code,copy) in enumerate(locales.items()):
             page.goto(f'http://127.0.0.1:{server.server_port}/assets/readme/index.html?lang={code}')
             expect(page.locator('html')).to_have_attribute('lang',code)
+            expect(page.locator('html')).to_have_attribute('dir','rtl' if code in RTL else 'ltr')
+            expect(page.locator('#language option')).to_have_count(len(codes))
             expect(page.locator('h1')).to_have_text(copy['title'])
             page.wait_for_function('demo.readyState>=2 && !demo.paused && demo.currentTime>.1')
             video=page.locator('video');duration=video.evaluate('(v)=>v.duration')
@@ -115,7 +130,7 @@ try:
             page.set_viewport_size({'width':430,'height':1000})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),code
             page.set_viewport_size({'width':1280,'height':1150})
-            next_code=list(locales)[(list(locales).index(code)+1)%5]
+            next_code=codes[(index+1)%len(codes)]
             page.locator('#language').select_option(next_code)
             expect(page.locator('html')).to_have_attribute('lang',next_code)
             page.wait_for_function('demo.readyState>=2 && !demo.paused && demo.currentTime>.1')
@@ -126,4 +141,4 @@ try:
 finally:
     server.shutdown();server.server_close()
 (folder/'checks.json').write_text(json.dumps(report,indent=2)+'\n')
-print('Five-language animated GIFs, H.264 MP4 playback, player controls, README links and mobile layout: PASS')
+print(f'{len(locales)} languages: animated GIFs, H.264 MP4 playback, player controls, README links and mobile layout PASS')

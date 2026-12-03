@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [افتح بلغة المتصفح](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [البداية](#quick-start) · [الجديد](#whats-new) · [السجل](#changelog) · [النسخة المحمولة](docs/PORTABLE_BRIDGE.md) · [البرنامج](docs/UPLOAD.md) · [البنية](docs/ARCHITECTURE.md)
 
-[![الشاشة الأولى بالمصري](visuals/locales/lcd-ar-EG-home.png)](visuals/locales/lcd-ar-EG-home.png)
+<a href="assets/readme/ar-EG/quotamon-demo.mp4">
+  <img src="assets/readme/ar-EG/quotamon-demo.gif" width="1000" alt="Quotamon · العربية المصرية">
+</a>
+
+<sub><a href="assets/readme/ar-EG/quotamon-demo.mp4">افتح MP4</a> · <a href="assets/readme/ar-EG/quotamon-display.png">صورة ثابتة</a></sub>
 
 </div>
 
@@ -45,7 +49,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![الشاشة الأولى بالمصري](visuals/locales/lcd-ar-EG-home.png)](visuals/locales/lcd-ar-EG-home.png)
 
-Codex بيعرض أقرب رصيدين ريست بس. `R.T.1` أكبر و`R.T.2` أصغر. مفيش تالت ولا عدد ولا تاريخ ولا منطقة زمنية. الوقت `d / h / m`. خطة Codex هي `Plan 5h` و`W`، وCursor وCopilot بيستخدموا `Plan Reset M`. كل ما الوقت يقل اللون يحمر.
+في الشاشة الرئيسية لـ Codex ولوحة الويب، `Reset Tickets n ea` بيعرض إجمالي التذاكر. أول تذكرتين هينتهوا بيظهروا باسم `Ticket1` و`Next`. حرّك قايمة التفاصيل على شاشة LCD علشان تشوف الأيام والساعات والدقايق اللي فاضلة لكل تذكرة. الشرائط `5H` و`W` و`M` بتعرض الوقت اللي فاضل للريسيت كل خمس ساعات أو أسبوع أو شهر.
 
 ## الاتصال إزاي
 
@@ -98,9 +102,9 @@ ESP32 بيرسم وبياخد اللمس. كمبيوتر قريب شغّال ع�
 
 التحديث والإعدادات طولهم 36px وبعيدين 16px على الأقل عن أول كارت. اللغة اللي تتختار على أول شاشة بتتحفظ فورًا. الصفحة دي الدليل بالمصري.
 
-### 2026-11-17 — أرصدة ريست Codex ووقت الخطة
+### 2026-11-18 — عدد تذاكر الريسيت وقايمة الصلاحية وشرائط الخطة
 
-كل كارت Codex بيعرض أقرب رصيدين بس بصيغة `R.T.1` / `R.T.2` و`d/h/m`. لون وقت الخطة بيتغير. لوحة الكمبيوتر زي LCD.
+[عدد تذاكر الريسيت وقايمة الصلاحية وشرائط الخطة](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ar-EG/quotamon-demo.mp4) · [PNG](assets/readme/ar-EG/quotamon-display.png)
 
 ## السجل
 

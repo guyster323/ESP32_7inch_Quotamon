@@ -55,12 +55,12 @@ inline DecodedSnapshot decode(const nlohmann::json& json) {
             if(target.name.size()>96||target.reset.size()>160) throw std::runtime_error("Pool label size bound");
         }
         if(row.contains("reset_credits")&&row["reset_credits"].is_array()) {
+            a.resetCreditsKnown=true;
             for(const auto& credit:row["reset_credits"]) {
                 if(!credit.is_object()||!credit.contains("count")||!credit["count"].is_number_integer()) continue;
                 const int count=credit["count"].get<int>();
                 if(count<=0||count>100000) continue;
-                if(a.resetCreditCount>=static_cast<int>(a.resetCredits.size())) { a.resetCreditOverflow+=count; continue; }
-                auto& item=a.resetCredits[a.resetCreditCount++];
+                auto& item=a.resetCredits.emplace_back();
                 item.count=count; item.expiresAt=-1; item.timezone.clear();
                 if(credit.contains("expires_at")&&credit["expires_at"].is_number()) {
                     const double at=credit["expires_at"].get<double>();

@@ -1,15 +1,7 @@
 {
-  "passed": true,
-  "mock_data": true,
-  "hardware_tested": false,
-  "languages": [
-    "ko",
-    "zh-CN",
-    "ja",
-    "en",
-    "de"
-  ],
   "checks": [
+    "first screen language selection",
+    "header button spacing",
     "real language selector event",
     "unsaved interval survives language switch",
     "language save",
@@ -21,5 +13,26 @@
     "legacy snapshot",
     "invalid language and schedule rejected",
     "screen-off pauses animation; wake resumes"
-  ]
+  ],
+  "hardware_tested": false,
+  "languages": [
+    "ko",
+    "zh-CN",
+    "ja",
+    "en",
+    "de",
+    "hi",
+    "es",
+    "ar",
+    "fr",
+    "bn",
+    "pt",
+    "id",
+    "ur",
+    "ru",
+    "pcm",
+    "ar-EG"
+  ],
+  "mock_data": true,
+  "passed": true
 }

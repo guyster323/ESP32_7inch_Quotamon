@@ -24,10 +24,10 @@ Ein 7-Zoll-Monitor mit Pixelbegleitern und Restmengen
 [In meiner Browsersprache öffnen](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Schnellstart](#quick-start) · [Neu](#whats-new) · [Änderungen](#changelog) · [Portable](docs/PORTABLE_BRIDGE.md) · [Firmware](docs/UPLOAD.md) · [Architektur](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/de/quotamon-demo.mp4">
-  <img src="assets/readme/de/quotamon-demo.gif" width="1000" alt="Quotamon-Demo auf Deutsch">
+  <img src="assets/readme/de/quotamon-demo.gif" width="1000" alt="Quotamon · Deutsch">
 </a>
 
-<sub>Drei Codex-Konten + Cursor + Copilot · 24-Sekunden-Schleife · <a href="assets/readme/de/quotamon-demo.mp4">Video abspielen</a> · <a href="assets/readme/de/quotamon-display.png">PNG</a></sub>
+<sub><a href="assets/readme/de/quotamon-demo.mp4">MP4-Video öffnen</a> · <a href="assets/readme/de/quotamon-display.png">Standbild</a></sub>
 
 </div>
 
@@ -47,7 +47,7 @@ Bild und Bewegung stammen aus dem **LVGL-Code des Boards**. Die Werte sind Beisp
 
 [![Startseite auf Deutsch](visuals/locales/lcd-de-home.png)](visuals/locales/lcd-de-home.png)
 
-Codex zeigt nur die zwei nächsten Reset-Guthaben. `R.T.1` ist größer, `R.T.2` kleiner. Ein drittes Guthaben, eine Anzahl, Datum und Zeitzone entfallen. Die Zeit nutzt `d / h / m`. Codex-Pläne heißen `Plan 5h` und `W`, Cursor und Copilot `Plan Reset M`. Kürzere Restzeit wird röter.
+Auf der Codex-Startseite und im Web zeigt `Reset Tickets n ea` die Gesamtzahl. Darunter stehen die zwei nächsten Ablaufzeiten als `Ticket1` und `Next`. In der LCD-Detailansicht lässt sich die Liste aller Tickets mit verbleibenden Tagen, Stunden und Minuten scrollen. Die Balken `5H`, `W` und `M` zeigen die verbleibende Zeit für fünf Stunden, eine Woche oder einen Monat.
 
 ## So verbindet es sich
 
@@ -100,9 +100,9 @@ Die Figuren blinzeln, atmen und ändern ihre Bewegung nach Restmenge und Erfassu
 
 Aktualisieren und Einstellungen sind 36px hoch und liegen mindestens 16px über der ersten Karte. Die Sprache wird auf dem Startbildschirm sofort gespeichert. Diese Seite ist die deutsche Anleitung.
 
-### 2026-11-17 — Codex-Reset-Guthaben und Plan-Restzeit
+### 2026-11-18 — Ticketzahl, Ablaufzeiten und Reset-Balken
 
-Jede Codex-Karte zeigt nur die zwei nächsten Guthaben als `R.T.1` / `R.T.2` in `d/h/m`. Die Plan-Restzeit wechselt die Farbe. Das PC-Dashboard zeigt dieselben Informationen wie das LCD.
+[Ticketzahl, Ablaufzeiten und Reset-Balken](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/de/quotamon-demo.mp4) · [PNG](assets/readme/de/quotamon-display.png)
 
 ## Änderungen
 

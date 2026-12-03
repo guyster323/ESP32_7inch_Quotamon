@@ -23,7 +23,11 @@ Un monitor de 7 pulgadas con compañeros píxel y barras de restante
 
 [Abrir en el idioma del navegador](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Inicio rápido](#quick-start) · [Novedades](#whats-new) · [Cambios](#changelog) · [Portable](docs/PORTABLE_BRIDGE.md) · [Firmware](docs/UPLOAD.md) · [Arquitectura](docs/ARCHITECTURE.md)
 
-[![Inicio en español](visuals/locales/lcd-es-home.png)](visuals/locales/lcd-es-home.png)
+<a href="assets/readme/es/quotamon-demo.mp4">
+  <img src="assets/readme/es/quotamon-demo.gif" width="1000" alt="Quotamon · Español">
+</a>
+
+<sub><a href="assets/readme/es/quotamon-demo.mp4">Abrir MP4</a> · <a href="assets/readme/es/quotamon-display.png">Imagen fija</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ La imagen y el movimiento usan el **código LVGL compartido con la placa**. Las 
 
 [![Inicio en español](visuals/locales/lcd-es-home.png)](visuals/locales/lcd-es-home.png)
 
-Codex muestra solo los dos créditos de reinicio más próximos. `R.T.1` es más grande y `R.T.2` más pequeño. No aparecen un tercero, la cantidad, la fecha ni la zona horaria. El tiempo usa `d / h / m`. El plan de Codex es `Plan 5h` y `W`; Cursor y Copilot usan `Plan Reset M`. Cuanto menos tiempo queda, más rojo es el texto.
+En el inicio de Codex y en el panel web, `Reset Tickets n ea` muestra el total. Debajo aparecen los dos tickets que caducan antes, `Ticket1` y `Next`. En el LCD puedes recorrer la lista completa con los días, horas y minutos restantes. Las barras `5H`, `W` y `M` indican cuánto falta para el reinicio de cinco horas, semanal o mensual.
 
 ## Cómo se conecta
 
@@ -96,9 +100,9 @@ Parpadean, respiran y cambian el gesto según el restante y el estado de la fuen
 
 Actualizar y Ajustes miden 36px de alto y quedan al menos a 16px de la primera tarjeta. El idioma elegido en la pantalla inicial se guarda al momento. Esta página es la guía en español.
 
-### 2026-11-17 — Créditos de reinicio de Codex y tiempo del plan
+### 2026-11-18 — Total de tickets, caducidades y barras de reinicio
 
-Cada tarjeta de Codex muestra solo los dos créditos más próximos como `R.T.1` / `R.T.2` en `d/h/m`. El tiempo del plan cambia de color. El panel del PC coincide con la LCD.
+[Total de tickets, caducidades y barras de reinicio](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/es/quotamon-demo.mp4) · [PNG](assets/readme/es/quotamon-display.png)
 
 ## Cambios
 

@@ -33,11 +33,17 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 화면과 캐릭터 움직임은 보드와 공유하는 **실제 LVGL 코드로 렌더링**했습니다. 수치는 공개용 예시이며, 기기 프레임·터치 표시·화면 끄기와 점등은 소개용 시뮬레이션입니다. 실제 기기 사진이나 촬영 영상은 아닙니다.
 
-| 한국어 | 简体中文 | 日本語 | English | Deutsch |
-|:---:|:---:|:---:|:---:|:---:|
-| [MP4](assets/readme/quotamon-demo.mp4) · [GIF](assets/readme/quotamon-demo.gif) | [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [GIF](assets/readme/zh-CN/quotamon-demo.gif) | [MP4](assets/readme/ja/quotamon-demo.mp4) · [GIF](assets/readme/ja/quotamon-demo.gif) | [MP4](assets/readme/en/quotamon-demo.mp4) · [GIF](assets/readme/en/quotamon-demo.gif) | [MP4](assets/readme/de/quotamon-demo.mp4) · [GIF](assets/readme/de/quotamon-demo.gif) |
+시연 영상에서 리셋권 목록, 홈 언어 선택, 네 자리 시각 입력과 백라이트 예약을 볼 수 있습니다. [미디어 생성과 검증](docs/README_MEDIA.md)
 
-각 영상은 해당 언어의 UI·자막으로 캐릭터 움직임 → 상세 → 언어 선택 → 숫자 4자리 시간 입력 → 예약 저장·화면 끄기·터치 점등을 보여줍니다. [생성 방법·검증](docs/README_MEDIA.md)
+<details>
+<summary>16개 언어 MP4 영상</summary>
+
+[한국어](assets/readme/quotamon-demo.mp4) · [简体中文](assets/readme/zh-CN/quotamon-demo.mp4) · [日本語](assets/readme/ja/quotamon-demo.mp4) · [English](assets/readme/en/quotamon-demo.mp4)<br>
+[Deutsch](assets/readme/de/quotamon-demo.mp4) · [हिन्दी](assets/readme/hi/quotamon-demo.mp4) · [Español](assets/readme/es/quotamon-demo.mp4) · [العربية](assets/readme/ar/quotamon-demo.mp4)<br>
+[Français](assets/readme/fr/quotamon-demo.mp4) · [বাংলা](assets/readme/bn/quotamon-demo.mp4) · [Português](assets/readme/pt/quotamon-demo.mp4) · [Bahasa Indonesia](assets/readme/id/quotamon-demo.mp4)<br>
+[اردو](assets/readme/ur/quotamon-demo.mp4) · [Русский](assets/readme/ru/quotamon-demo.mp4) · [Naijá](assets/readme/pcm/quotamon-demo.mp4) · [العربية المصرية](assets/readme/ar-EG/quotamon-demo.mp4)
+
+</details>
 
 ## 한눈에 보고, 필요할 때 터치하세요
 
@@ -55,18 +61,13 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 ## 지금 디스플레이에서 읽을 수 있는 것
 
-```text
-R.T.1 14h 20m                  가까운 리셋권, 더 큰 글자
-R.T.2 1d 6h 5m                 그다음 리셋권, 더 작은 글자
-Plan 5h : 2h 18m | W 3d 4h     Codex 5시간·주간 리셋
-Plan Reset M : 17d 0h          Cursor·Copilot 공통 리셋
-```
+Codex 홈 카드와 웹 대시보드에서 `Reset Tickets n ea`로 총 리셋권을 확인할 수 있습니다. 바로 아래에 만료가 가까운 두 건을 `Ticket1 14h+ | Next 1d+`처럼 표시합니다. LCD에서 카드를 터치하면 모든 리셋권의 남은 일·시간·분을 스크롤해서 볼 수 있습니다.
 
-`R.T.1`과 `R.T.2`는 만료가 가까운 리셋권 두 개입니다. 세 번째는 표시하지 않고, 개수·날짜·시간대도 붙이지 않습니다. `d / h / m`은 일·시간·분입니다. Codex의 `Plan 5h`와 `W`는 각각 5시간·주간 리셋이고, Cursor·Copilot은 `Plan Reset M` 한 줄입니다. 캐릭터는 88×108, 막대와 퍼센트 글꼴 크기는 유지합니다. **Cursor Models**와 **Other Models**는 각각 잔여량을 표시하며 Monthly 합계는 제외합니다.
+플랜 막대의 흰색 부분은 남은 시간의 비율입니다. Codex의 `5H`와 `W`는 각각 5시간과 7일, Cursor와 Copilot의 `M`은 30일 기준입니다. Cursor는 **Cursor Models**와 **Other Models** 잔여량을 표시합니다.
 
 | 홈의 리셋권과 플랜 남은 시간 | 터치해서 여는 Codex 상세 |
 |:---:|:---:|
-| [![리셋권과 플랜 남은 시간이 있는 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex 상세의 R.T.1과 R.T.2](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
+| [![리셋권과 플랜 남은 시간이 있는 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 <details>
 <summary>설정·페어링·PC 관리 화면 더 보기</summary>
@@ -203,17 +204,15 @@ Fold7 기본 설정 등록·입력 정상·잠금 연결 30분·실제 거리 �
 
 예시 데이터로 실제 LVGL을 렌더한 화면입니다.
 
-### 2026-11-17 — Codex 리셋권과 플랜 남은 시간
+### 2026-11-18 — Codex 리셋권 현황과 플랜 막대
 
-Codex 카드는 만료가 가까운 리셋권 **두 개만** 보여 줍니다. 첫 줄 `R.T.1`이 더 크고, 둘째 줄 `R.T.2`는 작게 둡니다. 세 번째는 표시하지 않으며, `1개` 같은 개수와 날짜·시간대는 넣지 않습니다. 시간은 `14h 20m`, `1d 6h 5m`처럼 **d / h / m**입니다.
+Codex 홈 카드와 PC 대시보드에 리셋권 총개수를 표시합니다. 데이터 원천에서 0개로 알려 주면 화면에도 0개가 뜹니다. 만료까지 0분이면 빨간색, 14일 이상이면 초록색입니다. LCD 상세 화면에는 모든 리셋권을 볼 수 있는 스크롤 목록이 있습니다.
 
-남은 시간에 따라 글자색이 바뀝니다. 리셋권은 0분에 적색, 14일에 초록색이고 그 이상은 초록을 유지합니다. Codex 플랜은 `Plan 5h : 2h 18m | W 3d 4h`로, 5시간과 7일을 각 구간의 적색 끝으로 둡니다. Cursor와 Copilot은 `Plan Reset M : 17d 0h`이며 30일이 적색 끝입니다. 시각을 모르면 중립색입니다.
-
-PC 대시보드도 LCD와 같은 두 줄·같은 색입니다. 리셋권을 넣어도 캐릭터는 88×108, 막대 높이와 퍼센트 글꼴은 그대로입니다. 홈 제목 옆의 `리셋권` 배지는 빼었습니다.
+플랜 막대는 남은 시간만큼 흰색으로 채워지며, 흰 구간의 글자는 검게 보입니다. 홈 하단에는 연결 상태와 최근 갱신 시각이 한 줄에 표시됩니다.
 
 | 5계정 홈 | Codex 상세 |
 |:---:|:---:|
-| [![리셋권과 플랜 남은 시간이 있는 5계정 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex 상세의 R.T.1과 R.T.2](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
+| [![리셋권과 플랜 남은 시간이 있는 5계정 홈](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![스크롤할 수 있는 Codex 리셋권 상세 목록](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 | Codex 3계정 | PC 대시보드 |
 |:---:|:---:|
@@ -227,11 +226,11 @@ PC 대시보드도 LCD와 같은 두 줄·같은 색입니다. 리셋권을 넣�
 
 - 홈의 새로고침·설정 버튼을 36px로 줄이고 첫 카드와 16px 이상 띄웠습니다. PC 대시보드의 언어 선택과 새로고침도 같은 높이입니다. [What's New](#whats-new)
 - 첫 화면에서 16개 언어를 바로 저장합니다. 아랍어·우르두어는 오른쪽에서 왼쪽, 힌디어·벵골어·아랍 문자는 결합 글꼴로 표시합니다. [언어와 화면 끄기 예약](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
+- 리셋권 총개수, LCD 상세의 만료 목록 스크롤, 플랜 리셋 막대를 추가했습니다. [표시 규칙](docs/UI_CONSISTENCY.md)
 
 ### 2026-11-17 — Codex 리셋권 · 플랜 남은 시간 · Copilot CLI 경로
 
-- Codex 리셋권은 가까운 2개만 `R.T.1`/`R.T.2`와 `d/h/m`으로 표시합니다. 첫 줄이 더 크고, 개수·날짜·시간대는 표시하지 않습니다. PC 대시보드는 LCD와 같은 정보입니다. [What's New](#whats-new)
-- 리셋권은 0분 적색에서 14일 초록으로, Codex `Plan 5h`/`W`는 5시간·7일 끝까지, Cursor·Copilot `Plan Reset M`은 30일 끝까지 색이 변합니다.
+- Codex 리셋권 남은 시간을 표시하고 홈 제목 옆의 중복 배지를 제거했습니다.
 - Windows용 GitHub Copilot CLI 설치 경로도 인식합니다. npm 전역 설치만 보던 제한을 없앴습니다.
 - GT911 터치와 CH422G를 ESP-IDF 신규 I2C 버스로 옮겼습니다. 인터럽트 워치독 재부팅 완화이며, 장시간 재발 시험은 끝나지 않았습니다.
 - 앱만 업로드했고 부트로더·파티션·페어링 NVS는 유지했습니다. [표시 규칙](docs/UI_CONSISTENCY.md) · [업로드 기록](docs/ui-no-credit-badge-build.json)
@@ -298,11 +297,12 @@ build\native\espmonitor_sim.exe
 README의 GIF·정지 이미지는 **Pillow와 네이티브 시뮬레이터**로 생성합니다. 로컬의 Noto Sans KR 폰트 또는 Windows Segoe UI 폰트를 사용합니다.
 
 ```powershell
-python -m pip install Pillow
+python -m pip install Pillow==12.3.0 imageio-ffmpeg==0.6.0 fonttools playwright==1.63.0
+python -m playwright install chromium
 python tools/generate_readme_media.py
 ```
 
-MP4 영상도 만들려면 `imageio-ffmpeg`를 설치한 뒤 `python tools/generate_readme_media.py --video-only`를 실행합니다. 로컬에서는 `assets/readme/index.html`을 브라우저로 열어 재생·정지·반복을 제어할 수 있습니다.
+`python tools/generate_readme_media.py`로 PNG, GIF, H.264 MP4를 다시 만들 수 있습니다. 브라우저에서 `assets/readme/index.html`을 열면 16개 언어를 전환해 재생할 수 있습니다.
 
 생성기는 실행 중인 Orca나 계정 데이터를 읽지 않습니다. 출력은 `assets/readme/`, 생성 정보는 `assets/readme/media.json`에 기록됩니다.
 

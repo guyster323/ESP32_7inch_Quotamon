@@ -24,7 +24,7 @@ A 7-inch desk display with pixel companions and quota bars.
 [Open in my browser language](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Quick start](#quick-start) · [What's New](#whats-new) · [Changelog](#changelog) · [Portable setup](docs/PORTABLE_BRIDGE.md) · [Firmware upload](docs/UPLOAD.md) · [Architecture](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/en/quotamon-demo.mp4">
-  <img src="assets/readme/en/quotamon-demo.gif" width="1000" alt="Quotamon English demo: animated characters, touch details, language selection, direct time-entry keypad and screen-off schedule">
+  <img src="assets/readme/en/quotamon-demo.gif" width="1000" alt="Quotamon English demo: animated characters, reset ticket details, home language selection, direct time-entry keypad and screen-off schedule">
 </a>
 
 <sub>Three Codex accounts + Cursor + Copilot · 24-second loop of the current UI · <a href="assets/readme/en/quotamon-demo.mp4">Play the video</a> · <a href="assets/readme/en/quotamon-display.png">Still image</a></sub>
@@ -33,11 +33,17 @@ A 7-inch desk display with pixel companions and quota bars.
 
 The UI and character motion use **the actual LVGL code shared with the board**. Values are illustrative. The device bezel, touch indicators, screen-off and wake behavior are presentation simulations. This is not hardware footage.
 
-| 한국어 | 简体中文 | 日本語 | English | Deutsch |
-|:---:|:---:|:---:|:---:|:---:|
-| [MP4](assets/readme/quotamon-demo.mp4) · [GIF](assets/readme/quotamon-demo.gif) | [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [GIF](assets/readme/zh-CN/quotamon-demo.gif) | [MP4](assets/readme/ja/quotamon-demo.mp4) · [GIF](assets/readme/ja/quotamon-demo.gif) | [MP4](assets/readme/en/quotamon-demo.mp4) · [GIF](assets/readme/en/quotamon-demo.gif) | [MP4](assets/readme/de/quotamon-demo.mp4) · [GIF](assets/readme/de/quotamon-demo.gif) |
+The demo shows the reset ticket list, home language selector, four-digit time entry and scheduled backlight. [Media generation and verification](docs/README_MEDIA.md)
 
-Each video uses localized UI and captions: character motion → details → language selection → four-digit time entry → schedule save, screen-off and touch wake. [Generation and verification](docs/README_MEDIA.md)
+<details>
+<summary>MP4 demos in all 16 languages</summary>
+
+[한국어](assets/readme/quotamon-demo.mp4) · [简体中文](assets/readme/zh-CN/quotamon-demo.mp4) · [日本語](assets/readme/ja/quotamon-demo.mp4) · [English](assets/readme/en/quotamon-demo.mp4)<br>
+[Deutsch](assets/readme/de/quotamon-demo.mp4) · [हिन्दी](assets/readme/hi/quotamon-demo.mp4) · [Español](assets/readme/es/quotamon-demo.mp4) · [العربية](assets/readme/ar/quotamon-demo.mp4)<br>
+[Français](assets/readme/fr/quotamon-demo.mp4) · [বাংলা](assets/readme/bn/quotamon-demo.mp4) · [Português](assets/readme/pt/quotamon-demo.mp4) · [Bahasa Indonesia](assets/readme/id/quotamon-demo.mp4)<br>
+[اردو](assets/readme/ur/quotamon-demo.mp4) · [Русский](assets/readme/ru/quotamon-demo.mp4) · [Naijá](assets/readme/pcm/quotamon-demo.mp4) · [العربية المصرية](assets/readme/ar-EG/quotamon-demo.mp4)
+
+</details>
 
 ## Glance first. Touch for more.
 
@@ -55,18 +61,13 @@ Quota numbers appear white over the filled bar and dark over its empty portion. 
 
 ## On the current display
 
-```text
-R.T.1 14h 20m                  Nearest reset credit, larger type
-R.T.2 1d 6h 5m                 Next reset credit, smaller type
-Plan 5h : 2h 18m | W 3d 4h     Codex five-hour and weekly resets
-Plan Reset M : 17d 0h          Shared Cursor and Copilot reset
-```
+On Codex home cards and the web dashboard, `Reset Tickets n ea` shows the total, with the next two expiries on the line below. For example, `Ticket1 14h+ | Next 1d+`. On the LCD, touch the card and scroll through every ticket with its remaining days, hours and minutes.
 
-`R.T.1` and `R.T.2` are the two nearest Codex reset credits. A third credit, a count prefix, and absolute dates or time zones are omitted. `d / h / m` mean days, hours and minutes. Codex uses `Plan 5h` and `W` for the five-hour and weekly windows. Cursor and Copilot use one `Plan Reset M` line. Characters stay 88×108, and meter height and percentage type stay fixed. Cursor shows **Cursor Models** and **Other Models**, excluding the Monthly aggregate.
+The white fill on each plan bar shows the fraction of time remaining. Codex uses `5H` for five hours and `W` for seven days. Cursor and Copilot show a single `M` bar for 30 days. Cursor lists the **Cursor Models** and **Other Models** quotas.
 
 | Home with reset credits and plan time | Codex detail |
 |:---:|:---:|
-| [![Home with reset credits and plan time remaining](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with R.T.1 and R.T.2](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
+| [![Home with reset credits and plan time remaining](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with a scrollable reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 <details>
 <summary>More screens: settings, pairing and the PC companion</summary>
@@ -203,17 +204,15 @@ Choosing a language on the portable web or ESP32 **home screen** saves it immedi
 
 These frames use illustrative data in the real LVGL renderer.
 
-### 2026-11-17 — Codex reset credits and plan time remaining
+### 2026-11-18 — Codex reset tickets and plan bars
 
-Each Codex card shows only the **two nearest** reset credits. `R.T.1` is larger and `R.T.2` is smaller. A third credit is omitted, as are count prefixes, dates and time zones. Remaining time uses **d / h / m**, as in `14h 20m` and `1d 6h 5m`.
+Codex now shows the ticket count on LCD home cards and the PC dashboard, including a count of zero when the source reports it. Expiry text runs from red at zero minutes to green at 14 days. LCD detail shows the full ticket list in its own scroll area.
 
-Color follows the time left. Reset credits go from red at zero minutes to green at 14 days and stay green after that. Codex plan text uses `Plan 5h : 2h 18m | W 3d 4h`, with the five-hour and seven-day windows colored independently. Cursor and Copilot use `Plan Reset M : 17d 0h`, red at 30 days. Unknown times stay neutral.
-
-The PC dashboard uses the same two lines and the same colors as the LCD. Characters stay 88×108, and meter height and percentage type stay fixed. The extra reset-credit badge beside home titles is gone.
+Plan reset bars fill in proportion to the remaining time and use dark lettering over the white fill. The home footer shows the connection and last refresh on one line.
 
 | Five-account home | Codex detail |
 |:---:|:---:|
-| [![Five-account home with reset credits and plan time](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with R.T.1 and R.T.2](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
+| [![Five-account home with reset credits and plan time](visuals/ui-consistency/home.png)](visuals/ui-consistency/home.png) | [![Codex detail with a scrollable reset ticket list](visuals/ui-consistency/detail-credits.png)](visuals/ui-consistency/detail-credits.png) |
 
 | Three Codex accounts | PC dashboard |
 |:---:|:---:|
@@ -227,11 +226,11 @@ These frames use illustrative data in the real LVGL renderer and web UI. Only th
 
 - Home Refresh and Settings buttons are 36px tall, with at least 16px before the first card. The PC dashboard language selector and refresh button match that height. [What's New](#whats-new)
 - The home screen saves any of 16 languages immediately. Arabic and Urdu run right to left; Hindi, Bengali and Arabic script are shaped on the LCD. [Languages and screen schedule](docs/LANGUAGES_AND_SCREEN_SCHEDULE.md)
+- Added the reset ticket total, scrollable LCD expiry list and progress bars for the plan reset windows. [Display rules](docs/UI_CONSISTENCY.md)
 
 ### 2026-11-17 — Codex reset credits, plan countdowns and Copilot CLI discovery
 
-- Codex cards show the two nearest reset credits as `R.T.1` / `R.T.2` in `d/h/m`. The first line is larger. Counts, dates and time zones are omitted. The PC dashboard matches the LCD. [What's New](#whats-new)
-- Reset credits fade from red at zero minutes to green at 14 days. Codex `Plan 5h` / `W` reach red at five hours and seven days. Cursor and Copilot `Plan Reset M` reaches red at 30 days.
+- Added Codex reset credit countdowns and removed the duplicate home-title badge.
 - The Windows GitHub Copilot CLI install path is recognized, not only a global npm install.
 - GT911 touch and the CH422G moved to the ESP-IDF I2C master driver. This mitigates an interrupt watchdog reboot; a long-duration recurrence test is still open.
 - The application partition was uploaded while preserving the bootloader, partitions and pairing NVS. [Display rules](docs/UI_CONSISTENCY.md) · [Upload record](docs/ui-no-credit-badge-build.json)
@@ -298,11 +297,12 @@ build\native\espmonitor_sim.exe
 The README GIF and still image use **Pillow and the native simulator**, with the local Noto Sans KR font or Windows Segoe UI.
 
 ```powershell
-python -m pip install Pillow
+python -m pip install Pillow==12.3.0 imageio-ffmpeg==0.6.0 fonttools playwright==1.63.0
+python -m playwright install chromium
 python tools/generate_readme_media.py
 ```
 
-For an MP4 export, install `imageio-ffmpeg` and run `python tools/generate_readme_media.py --video-only`. Open `assets/readme/index.html` locally in a browser for playback controls and looping.
+Run `python tools/generate_readme_media.py` to regenerate the PNG, GIF and H.264 MP4 files. Open `assets/readme/index.html` locally to switch between all 16 languages.
 
 The generator never reads running Orca or account data. Assets are written to `assets/readme/`, with generation metadata in `assets/readme/media.json`.
 

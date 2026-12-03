@@ -28,9 +28,11 @@
       "native_checks": {
         "checks": [
           "animated home",
+          "ticket counts and plan bars",
           "card pointer opens detail",
+          "scroll to last ticket",
           "settings navigation",
-          "language dropdown",
+          "home language dropdown",
           "schedule enabled",
           "four digit keypad input",
           "23:30 saved",
@@ -45,7 +47,7 @@
         "passed": true,
         "screen_off_touch_simulated": true
       },
-      "native_frames_sha256": "5c98a8ee6263e5097ea3ba2fbade03994595d7f34025d2acaffe7e7fabc8e712"
+      "native_frames_sha256": "a29a307b84cf75bc9aabd0842168576820936d65c195cf6f0ed41105765f9589"
     },
     "zh-CN": {
       "name": "\u7b80\u4f53\u4e2d\u6587",
@@ -53,9 +55,11 @@
       "native_checks": {
         "checks": [
           "animated home",
+          "ticket counts and plan bars",
           "card pointer opens detail",
+          "scroll to last ticket",
           "settings navigation",
-          "language dropdown",
+          "home language dropdown",
           "schedule enabled",
           "four digit keypad input",
           "23:30 saved",
@@ -70,7 +74,7 @@
         "passed": true,
         "screen_off_touch_simulated": true
       },
-      "native_frames_sha256": "1bf8796e87f9706e23e8c69d007246267135777682e59cec65f72a20be4c6aba"
+      "native_frames_sha256": "1a3395f72f7afa3957143cb4e3f3b544a949884291160649590d3dc683d7274d"
     },
     "ja": {
       "name": "\u65e5\u672c\u8a9e",
@@ -78,9 +82,11 @@
       "native_checks": {
         "checks": [
           "animated home",
+          "ticket counts and plan bars",
           "card pointer opens detail",
+          "scroll to last ticket",
           "settings navigation",
-          "language dropdown",
+          "home language dropdown",
           "schedule enabled",
           "four digit keypad input",
           "23:30 saved",
@@ -95,7 +101,7 @@
         "passed": true,
         "screen_off_touch_simulated": true
       },
-      "native_frames_sha256": "0e25c4c5d5f2f59ff8c100805f3c9432a4869a7b1aa01f04200fd6b90b1739a5"
+      "native_frames_sha256": "71b7f6092aa9c25ed90960300a2400b3b87561b4d274164a4655edcf06c9f95d"
     },
     "en": {
       "name": "English",
@@ -103,9 +109,11 @@
       "native_checks": {
         "checks": [
           "animated home",
+          "ticket counts and plan bars",
           "card pointer opens detail",
+          "scroll to last ticket",
           "settings navigation",
-          "language dropdown",
+          "home language dropdown",
           "schedule enabled",
           "four digit keypad input",
           "23:30 saved",
@@ -120,7 +128,7 @@
         "passed": true,
         "screen_off_touch_simulated": true
       },
-      "native_frames_sha256": "d84c423c17620ad348ea142f751ef9b5a0839182fbcba82ea239e1bb825274c2"
+      "native_frames_sha256": "60af1d238af09dee557dfb8f9734bebf59bd2c9574f33f30f6547579c3eceb86"
     },
     "de": {
       "name": "Deutsch",
@@ -128,9 +136,11 @@
       "native_checks": {
         "checks": [
           "animated home",
+          "ticket counts and plan bars",
           "card pointer opens detail",
+          "scroll to last ticket",
           "settings navigation",
-          "language dropdown",
+          "home language dropdown",
           "schedule enabled",
           "four digit keypad input",
           "23:30 saved",
@@ -145,69 +155,498 @@
         "passed": true,
         "screen_off_touch_simulated": true
       },
-      "native_frames_sha256": "02a0683780ef29dd495293bb544c2f498b3ecdc25af2dda308e872c27fad65c0"
+      "native_frames_sha256": "821318efc0d4f6ccd3e32530eecdd62e69576a9cc83d20c3abe4f7a4fbbe579e"
+    },
+    "hi": {
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+      "base_path": "hi/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "hi",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "0d1a5843e2de9dbcbdcc068e80930d0b1e14f9c61cdf58d7b5f7d6d2e024adf0"
+    },
+    "es": {
+      "name": "Espa\u00f1ol",
+      "base_path": "es/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "es",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "ecb0c285dd574dd137405b4ee97bc832aa99db2372e517c6d9c45b89cfdbc2b9"
+    },
+    "ar": {
+      "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+      "base_path": "ar/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "ar",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "3df06118ead47b2463563f7d6e7c4b07c3ecbf12b4a0cb9f5902da39cc9702d6"
+    },
+    "fr": {
+      "name": "Fran\u00e7ais",
+      "base_path": "fr/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "fr",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "e7cd471afb125dff452a235568c6c48603b76463199f0dc5977d8a25d0523e94"
+    },
+    "bn": {
+      "name": "\u09ac\u09be\u0982\u09b2\u09be",
+      "base_path": "bn/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "bn",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "d05e41d3dfc129142623e228029ea31636d9aa8e0fca617253f7e5b27413c214"
+    },
+    "pt": {
+      "name": "Portugu\u00eas",
+      "base_path": "pt/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "pt",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "9eb7a063877f2fc322014680236ccffb8e899caf6d37809b10266857e79f1e77"
+    },
+    "id": {
+      "name": "Bahasa Indonesia",
+      "base_path": "id/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "id",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "16c97af8e8c37c0d6f40f687b6934c45c3df1284cd1d83d30e759c8a4b8642b6"
+    },
+    "ur": {
+      "name": "\u0627\u0631\u062f\u0648",
+      "base_path": "ur/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "ur",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "e33609d1001e5833b238bd1e36dc5f69e868f8928cd9bafed4ad23941b094834"
+    },
+    "ru": {
+      "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+      "base_path": "ru/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "ru",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "8337b9d18a783a7874f123a69a07c7658f986b311a1a94d270fea6e5f144e898"
+    },
+    "pcm": {
+      "name": "Naij\u00e1",
+      "base_path": "pcm/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "pcm",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "b257e8241d57debf222061a412cd710ee427dc916f9d2a48c1f3cea88561f072"
+    },
+    "ar-EG": {
+      "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u0635\u0631\u064a\u0629",
+      "base_path": "ar-EG/",
+      "native_checks": {
+        "checks": [
+          "animated home",
+          "ticket counts and plan bars",
+          "card pointer opens detail",
+          "scroll to last ticket",
+          "settings navigation",
+          "home language dropdown",
+          "schedule enabled",
+          "four digit keypad input",
+          "23:30 saved",
+          "screen-off pauses animation",
+          "touch wake resumes animation"
+        ],
+        "frame_ms": 100,
+        "frames": 240,
+        "hardware_capture": false,
+        "language": "ar-EG",
+        "mock_data": true,
+        "passed": true,
+        "screen_off_touch_simulated": true
+      },
+      "native_frames_sha256": "2291b758fcd358912e4c66ded3a972befc8fc4a17e81a859fed337dd9d8d0bbf"
     }
   },
   "files": {
+    "quotamon-display.png": {
+      "bytes": 142845,
+      "sha256": "ff505125491e349e3705f7a82c78993cb5088bb1d07ca81498eccd0677296f06"
+    },
     "quotamon-demo.gif": {
-      "bytes": 897011,
-      "sha256": "a701d9a7463111d59330200139d04259499bdf81eefbe2db51ca0ac900e2d0ac"
+      "bytes": 1028419,
+      "sha256": "22d283d261eea8d550c9c4abafe528581523487d901f800085545035f6d46fef"
     },
     "quotamon-demo.mp4": {
-      "bytes": 425334,
-      "sha256": "10d62c8519e04bf47c8f96eb7350f15a6984246a54cbbe9d52304e431caee73a"
-    },
-    "quotamon-display.png": {
-      "bytes": 135271,
-      "sha256": "c8f32a7f8d60027ca4edd07df9e00db255a9ae4dea3051b6ed91f03b9b04e598"
-    },
-    "zh-CN/quotamon-demo.gif": {
-      "bytes": 907151,
-      "sha256": "2916567653324d930940df3e424e8398242f83b27871b6af6fa33edb22e2a6e1"
-    },
-    "zh-CN/quotamon-demo.mp4": {
-      "bytes": 478495,
-      "sha256": "cc827ab18137563dbf3c09aa02762c171ab7bf4eb7022eb9488a161f4418996e"
+      "bytes": 545706,
+      "sha256": "e8038b4bf9b0fb8f7a0071151d326caddf86574e9d6012ca92f4406ae30650c5"
     },
     "zh-CN/quotamon-display.png": {
-      "bytes": 144517,
-      "sha256": "a28bb85490dbcb316aada3a2e1a54215da856d6db1961e8042075e15e44c618a"
+      "bytes": 152803,
+      "sha256": "47d55d739c73b06cbe4534bbdcc3a0a18980a54305585e993a9202cac2a55682"
     },
-    "ja/quotamon-demo.gif": {
-      "bytes": 909513,
-      "sha256": "83acd43536440c666f32c5d56e431cb410809d88090f7a82f368144b5b0b33d8"
+    "zh-CN/quotamon-demo.gif": {
+      "bytes": 1034911,
+      "sha256": "9d3b92b42a42292c6066bee567e822db923b30b49fe84308b192f56312d0f5d0"
     },
-    "ja/quotamon-demo.mp4": {
-      "bytes": 450739,
-      "sha256": "2fd3089afdde8214386469dc109916e451447bf666c0f13d0767700f38b312d4"
+    "zh-CN/quotamon-demo.mp4": {
+      "bytes": 568250,
+      "sha256": "8470716915ff08ea49169b4539432ef805e8b0e54c0bbda746117dabfd49eb8c"
     },
     "ja/quotamon-display.png": {
-      "bytes": 157919,
-      "sha256": "f13a50f6bee65011111ef5427f4106b3dcc8fe08fe4938b1b8b1adff104a1176"
+      "bytes": 166099,
+      "sha256": "756a8a85b4c5c9d40b1d111fe420770c8f74b147c053f8aa08449c760b500e70"
     },
-    "en/quotamon-demo.gif": {
-      "bytes": 910865,
-      "sha256": "cd4e4e278709f29bd5e313e7f9ca14720d68804136f6be4090ee0aeb872295a9"
+    "ja/quotamon-demo.gif": {
+      "bytes": 1045169,
+      "sha256": "eddee218b6818fc6abff7b5894ac65be27ce5938c93ce7e1b79cb5c5ec6901c9"
     },
-    "en/quotamon-demo.mp4": {
-      "bytes": 499308,
-      "sha256": "ee57d7b83c9ec2013efb742f8d89e28616d53dacc24802d44d860e711056f878"
+    "ja/quotamon-demo.mp4": {
+      "bytes": 533740,
+      "sha256": "5ce01d0407a50e067228a14d4fb67bd7fde54eee5d3973272c95cf2276c6f381"
     },
     "en/quotamon-display.png": {
-      "bytes": 138250,
-      "sha256": "d70ef6ca7efb0fb794ffd002ae39d2f10a61f80874015dc00c19cb09d7c95c3c"
+      "bytes": 153186,
+      "sha256": "037e8ac178ec29a501c71f84e5133fad67be0b25b4b03bc9879ff233d548fa13"
     },
-    "de/quotamon-demo.gif": {
-      "bytes": 911397,
-      "sha256": "95183fffc408447873d4fe2d325cb014147ecc3cef672227a293afe76307f49f"
+    "en/quotamon-demo.gif": {
+      "bytes": 1042292,
+      "sha256": "298579f29f0ab06dcaed08f7f5d6ebb288478a9b3f5d7a27c91e706ca2a5d22a"
     },
-    "de/quotamon-demo.mp4": {
-      "bytes": 465852,
-      "sha256": "71d8618b1752e4b0668cd002859af068e296db34dfd325783ada13e7a73757f4"
+    "en/quotamon-demo.mp4": {
+      "bytes": 579658,
+      "sha256": "04855051c666fab71c685524baa0bf69f9591f0d5a79d0e8e8298318b72bccb0"
     },
     "de/quotamon-display.png": {
-      "bytes": 140637,
-      "sha256": "ce6082251e54c75999fdfbbff7fc81b0a75556c3019cc315713093d0f1e215cd"
+      "bytes": 155783,
+      "sha256": "a383f177e3d9114f2ffef79cc676fffd597cb18e07d8f6de5cec3914f944f6a9"
+    },
+    "de/quotamon-demo.gif": {
+      "bytes": 1054880,
+      "sha256": "58c76488835fcd9e16879eb4b6e324d296d988d85bb66ee2c2b44a31de7e720c"
+    },
+    "de/quotamon-demo.mp4": {
+      "bytes": 548983,
+      "sha256": "8b4b27e517b95b7acc51337199aabcd90cfe233b45e369ed764b4c3e3dd580f8"
+    },
+    "hi/quotamon-display.png": {
+      "bytes": 132977,
+      "sha256": "b316991b671f424d36372203050d3934f25d623ac5a3aadac438a174f5355b8b"
+    },
+    "hi/quotamon-demo.gif": {
+      "bytes": 999505,
+      "sha256": "2d51e29e40d90ad0cfe0724d825d37bfd92bd62b77285fc1836e234d38d700b5"
+    },
+    "hi/quotamon-demo.mp4": {
+      "bytes": 547016,
+      "sha256": "de8060fe8fe2d60e75d0ec70f6a7d7a3cdc3a921cca1e691101d2ec00592e20e"
+    },
+    "es/quotamon-display.png": {
+      "bytes": 151179,
+      "sha256": "4f058f0dc0668a78f00caa3298334e7f306f212aa5d87d8a1775b5396caade9e"
+    },
+    "es/quotamon-demo.gif": {
+      "bytes": 1042087,
+      "sha256": "86585fbb2ad59bf267c6c68f94a7365c58da8e5289b8fa6ffa770adc4dea37c8"
+    },
+    "es/quotamon-demo.mp4": {
+      "bytes": 539152,
+      "sha256": "f7c788ef76b845a2e4b3a2ffea8de980a23f5b4b9cea152136b081ffd15bb66c"
+    },
+    "ar/quotamon-display.png": {
+      "bytes": 143726,
+      "sha256": "bff50bf9f0323c995357f2e94ea72512adc9ae3f82f9df14e9eaa1f0085b77af"
+    },
+    "ar/quotamon-demo.gif": {
+      "bytes": 1005903,
+      "sha256": "8b66c9d6b6bd6c64799dd7c041962746e5eac6ebc215d1ecf82a3b3a4488dd2e"
+    },
+    "ar/quotamon-demo.mp4": {
+      "bytes": 553192,
+      "sha256": "ebbe83e68aabefbe6dc6b991d36d23d2fe6345afc69cebb41f2ef0ac7e4fce27"
+    },
+    "fr/quotamon-display.png": {
+      "bytes": 154274,
+      "sha256": "98325c83dd3d4da80f3f4ac6d5fe9e6532f90835c188694bae91d129f4adfda8"
+    },
+    "fr/quotamon-demo.gif": {
+      "bytes": 1048106,
+      "sha256": "5f1ccb2164bc1e2ecef0e46e7e45b39a070b3d9a5783d1d7827cff9d265452fa"
+    },
+    "fr/quotamon-demo.mp4": {
+      "bytes": 544017,
+      "sha256": "e09a86fa83551486cbdc1107b60d9574a3a5ab5bbf77c76e19e9d55b32c46e7a"
+    },
+    "bn/quotamon-display.png": {
+      "bytes": 148101,
+      "sha256": "6141bf54c80749bb0c6876b0c092b21221879dd7168852bd748b3cd807e6e91e"
+    },
+    "bn/quotamon-demo.gif": {
+      "bytes": 1019608,
+      "sha256": "589ff57a83654c1b1c375e601a378cb80811ec684dd47c95a96ed8537a09d8f2"
+    },
+    "bn/quotamon-demo.mp4": {
+      "bytes": 559919,
+      "sha256": "248a22b4707d3fd2f0664b928a974c49948a3d0316ae12fe17fb9922732b4bf8"
+    },
+    "pt/quotamon-display.png": {
+      "bytes": 150782,
+      "sha256": "343f348497ab4e7abd225e79017259cf255546bc627dfdbfee26f2efe3385f01"
+    },
+    "pt/quotamon-demo.gif": {
+      "bytes": 1044735,
+      "sha256": "fda24231d18ae9821512c1abb2493655e2b0263b368477e978038670359b7a34"
+    },
+    "pt/quotamon-demo.mp4": {
+      "bytes": 531557,
+      "sha256": "8e307ebeb35d6f3bc282e5cc28c9278c4c1c362f90104a51fd780526a29dd40f"
+    },
+    "id/quotamon-display.png": {
+      "bytes": 146036,
+      "sha256": "ca943080413ce4ef9a88a1f3b1ace3e19a70bcce3d10fd74ce6787860885c97d"
+    },
+    "id/quotamon-demo.gif": {
+      "bytes": 1042092,
+      "sha256": "7d5e05f19e58d9dc6b4d6b332300a7bc72975fa38ac26fdc92b0392937ed1491"
+    },
+    "id/quotamon-demo.mp4": {
+      "bytes": 532620,
+      "sha256": "78d3ff8eeab54acd426291e48ab828e8458ae774ac0a5cba0d723fa921931ff6"
+    },
+    "ur/quotamon-display.png": {
+      "bytes": 139820,
+      "sha256": "906ebf97f587d87d828adbc091ed28caa762a2a7f35866adde24b7a82c642261"
+    },
+    "ur/quotamon-demo.gif": {
+      "bytes": 1004628,
+      "sha256": "3da8a238c5f94d77d20f46742a2e9f283a85f4b43baf6b9e0a7be77f52d85668"
+    },
+    "ur/quotamon-demo.mp4": {
+      "bytes": 552371,
+      "sha256": "e798f45b8ae2d4fd81b5902f6cb73036e516488acad89e9ca9b5f60ac6fcc51f"
+    },
+    "ru/quotamon-display.png": {
+      "bytes": 145155,
+      "sha256": "dbdd583bb768d5a90b65c761f453e153484ec15dafd19cd7c821923579ba916c"
+    },
+    "ru/quotamon-demo.gif": {
+      "bytes": 1032121,
+      "sha256": "89b3f0e6d384b21e7fbc459291aef17e0e72c07ed327bc6f35f21a74625a3924"
+    },
+    "ru/quotamon-demo.mp4": {
+      "bytes": 594744,
+      "sha256": "d5b50d5fadad9f51ef58c5c2a6d29440f9c4faa495fba69a71b9efc85b2b95e4"
+    },
+    "pcm/quotamon-display.png": {
+      "bytes": 150857,
+      "sha256": "a0ae1ee43dacb27a0a350d395aa14ab4caedcff898dc718e4b43355337d72b91"
+    },
+    "pcm/quotamon-demo.gif": {
+      "bytes": 1038126,
+      "sha256": "c56fc0f590cbafaa756d9086b29b9fc8705b87460c93127b26d41aed0d935916"
+    },
+    "pcm/quotamon-demo.mp4": {
+      "bytes": 525515,
+      "sha256": "f110312640a4a86661b32604c725c4f3f3d2d951605e90e57960f672bc0c377f"
+    },
+    "ar-EG/quotamon-display.png": {
+      "bytes": 147616,
+      "sha256": "e5aa8699a27baabfd0ffd2542dfff3276b5f696b70fb98240c1cbcaf55766589"
+    },
+    "ar-EG/quotamon-demo.gif": {
+      "bytes": 1019245,
+      "sha256": "9e484013e2d2363aec28bf798be6be67682800d605c057b99dc225c668a5b286"
+    },
+    "ar-EG/quotamon-demo.mp4": {
+      "bytes": 558269,
+      "sha256": "fa5f4735c1f996088d1ce76078d291a199a01c3a2d5581d6e67ce17707210ed9"
     }
   },
   "japanese_caption_font": {

@@ -24,10 +24,10 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 [用浏览器语言打开](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [快速开始](#quick-start) · [新变化](#whats-new) · [更新记录](#changelog) · [便携版](docs/PORTABLE_BRIDGE.md) · [固件](docs/UPLOAD.md) · [架构](docs/ARCHITECTURE.md)
 
 <a href="assets/readme/zh-CN/quotamon-demo.mp4">
-  <img src="assets/readme/zh-CN/quotamon-demo.gif" width="1000" alt="Quotamon 简体中文演示">
+  <img src="assets/readme/zh-CN/quotamon-demo.gif" width="1000" alt="Quotamon · 简体中文">
 </a>
 
-<sub>Codex 3 个账户 + Cursor + Copilot · 24 秒循环 · <a href="assets/readme/zh-CN/quotamon-demo.mp4">播放视频</a> · <a href="assets/readme/zh-CN/quotamon-display.png">PNG</a></sub>
+<sub><a href="assets/readme/zh-CN/quotamon-demo.mp4">打开 MP4 视频</a> · <a href="assets/readme/zh-CN/quotamon-display.png">静态图片</a></sub>
 
 </div>
 
@@ -47,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![简体中文首页](visuals/locales/lcd-zh-CN-home.png)](visuals/locales/lcd-zh-CN-home.png)
 
-Codex 只显示最近到期的两张重置券：`R.T.1` 更大，`R.T.2` 更小。第三张、数量、日期和时区不显示。时间用 `d / h / m`。Codex 计划写为 `Plan 5h` 与 `W`，Cursor 和 Copilot 写为 `Plan Reset M`。剩余时间越短颜色越接近红色。
+Codex 首页和网页通过 `Reset Tickets n ea` 显示重置券总数，下方列出最早到期的两张（`Ticket1` 和 `Next`）。在 LCD 详情页滚动列表可查看所有券的剩余天、时、分。`5H`、`W`、`M` 进度条分别显示五小时、每周和每月周期的剩余时间。
 
 ## 连接方式
 
@@ -100,9 +100,9 @@ ESP32 负责画面和触摸。附近正在运行 Orca 与便携中继的电脑�
 
 首页的刷新和设置按钮高度为 36px，与第一张卡片至少相距 16px。同一行可以选择语言。便携网页和 ESP32 首页选择语言后立即保存。本页是简体中文说明。
 
-### 2026-11-17 — Codex 重置券与计划剩余时间
+### 2026-11-18 — 重置券总数、到期列表和计划重置进度条
 
-每张 Codex 卡片只显示最近的两张重置券，格式为 `R.T.1` / `R.T.2` 和 `d/h/m`。计划剩余时间按剩余长短变色。电脑仪表板与 LCD 使用相同信息。
+[重置券总数、到期列表和计划重置进度条](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/zh-CN/quotamon-demo.mp4) · [PNG](assets/readme/zh-CN/quotamon-display.png)
 
 ## 更新记录
 

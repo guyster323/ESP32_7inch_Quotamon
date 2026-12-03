@@ -7,6 +7,8 @@
   "checks": [
     "five-provider assets",
     "Cursor shows both model budgets without Monthly",
+    "Codex ticket count and nearest expiries",
+    "plan bar widths and ticket rounding",
     "no two-second idle polling",
     "selection and aliases survive polling",
     "settings save",

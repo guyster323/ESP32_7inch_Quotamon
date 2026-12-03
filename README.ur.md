@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [براؤزر کی زبان میں کھولیں](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [شروع](#quick-start) · [نیا](#whats-new) · [تبدیلیاں](#changelog) · [پورٹیبل](docs/PORTABLE_BRIDGE.md) · [فرم ویئر](docs/UPLOAD.md) · [ڈھانچہ](docs/ARCHITECTURE.md)
 
-[![اردو ہوم](visuals/locales/lcd-ur-home.png)](visuals/locales/lcd-ur-home.png)
+<a href="assets/readme/ur/quotamon-demo.mp4">
+  <img src="assets/readme/ur/quotamon-demo.gif" width="1000" alt="Quotamon · اردو">
+</a>
+
+<sub><a href="assets/readme/ur/quotamon-demo.mp4">MP4 کھولیں</a> · <a href="assets/readme/ur/quotamon-display.png">ساکن تصویر</a></sub>
 
 </div>
 
@@ -45,7 +49,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![اردو ہوم](visuals/locales/lcd-ur-home.png)](visuals/locales/lcd-ur-home.png)
 
-Codex صرف دو قریب ترین ری سیٹ کریڈٹ دکھاتا ہے۔ `R.T.1` بڑا ہے، `R.T.2` چھوٹا۔ تیسرا، تعداد، تاریخ اور منطقۂ وقت نہیں۔ وقت `d / h / m` میں ہے۔ Codex منصوبہ `Plan 5h` اور `W` ہے؛ Cursor اور Copilot `Plan Reset M` لکھتے ہیں۔ وقت جتنا کم، رنگ اتنا سرخ۔
+Codex کی ہوم اسکرین اور ویب ڈیش بورڈ پر `Reset Tickets n ea` ٹکٹوں کی کل تعداد دکھاتا ہے۔ پہلے ختم ہونے والے دو ٹکٹ `Ticket1` اور `Next` کے طور پر دکھتے ہیں۔ تمام ٹکٹوں کے باقی دن، گھنٹے اور منٹ دیکھنے کے لیے LCD کی تفصیلی فہرست اسکرول کریں۔ `5H`، `W` اور `M` کی بار پانچ گھنٹے، ہفتہ وار اور ماہانہ ری سیٹ کا باقی وقت دکھاتی ہیں۔
 
 ## کنکشن
 
@@ -98,9 +102,9 @@ Windows 10 2004 یا نیا / Windows 11، x64 اور Bluetooth LE چاہیے۔ 
 
 ریفریش اور سیٹنگ 36px اونچے ہیں اور پہلے کارڈ سے کم از کم 16px دور۔ پہلی سکرین پر زبان فوراً محفوظ ہوتی ہے۔ یہ صفحہ اردو رہنما ہے۔
 
-### 2026-11-17 — Codex ری سیٹ کریڈٹ اور منصوبے کا باقی وقت
+### 2026-11-18 — ری سیٹ ٹکٹوں کی تعداد، میعاد اور پلان بار
 
-ہر Codex کارڈ صرف دو قریب ترین کریڈٹ `R.T.1` / `R.T.2` اور `d/h/m` میں دکھاتا ہے۔ منصوبے کا وقت رنگ بدلتا ہے۔ PC ڈیش بورڈ LCD جیسا ہے۔
+[ری سیٹ ٹکٹوں کی تعداد، میعاد اور پلان بار](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ur/quotamon-demo.mp4) · [PNG](assets/readme/ur/quotamon-display.png)
 
 ## تبدیلیاں
 

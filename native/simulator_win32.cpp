@@ -91,18 +91,15 @@ lv_obj_t* findLabel(lv_obj_t* object,const std::string& needle) {
         if(auto* found=findLabel(lv_obj_get_child(object,static_cast<int32_t>(i)),needle)) return found;
     return nullptr;
 }
-void checkFooter(const std::string& refreshed,const std::string& sourceLabel) {
-    auto* footer=findLabel(lv_scr_act(),"최근 갱신 "+refreshed);
+void checkFooter(const std::string& refreshed) {
+    auto* footer=findLabel(lv_scr_act(),"| 최근 갱신 "+refreshed);
     require(footer!=nullptr,"Latest refresh time missing from footer");
     const std::string text=lv_label_get_text(footer);
-    require(text.find(sourceLabel+"14:32:00")!=std::string::npos,"Provider collection time missing from footer");
-    const auto newline=text.find('\n');
-    require(newline!=std::string::npos&&text.find('\n',newline+1)==std::string::npos,"Footer must occupy two lines");
+    require(text.find('\n')==std::string::npos,"Footer must occupy one line");
     const auto* font=lv_obj_get_style_text_font(footer,0);
-    for(const auto& line:{text.substr(0,newline),text.substr(newline+1)})
-        require(lv_txt_get_width(line.c_str(),static_cast<uint32_t>(line.size()),font,0,LV_TEXT_FLAG_NONE)<=lv_obj_get_width(footer),"Footer time is horizontally clipped");
+    require(lv_txt_get_width(text.c_str(),static_cast<uint32_t>(text.size()),font,0,LV_TEXT_FLAG_NONE)<=lv_obj_get_width(footer),"Footer time is horizontally clipped");
     lv_area_t area; lv_obj_get_coords(footer,&area);
-    require(area.y1>431&&area.y2<480&&lv_obj_get_height(footer)>=font->line_height*2,"Footer time is vertically clipped");
+    require(area.y1>=456&&area.y2<480&&lv_obj_get_height(footer)==font->line_height,"Footer time is vertically clipped");
 }
 void writePixels(const std::filesystem::path& path) {
     std::ofstream out(path,std::ios::binary);
@@ -264,71 +261,80 @@ void renderSuite(const std::filesystem::path& folder) {
         {"display",{{"poll_seconds",60},{"brightness_percent",70},{"show_reset",true},{"show_updated",true},{"show_credits",true},{"show_session",true}}}};
     auto decodedCredits=monitor::decode(creditWire);
     require(decodedCredits.data.utcOffsetMinutes==540,"UTC offset was not kept for local expiry labels");
-    require(decodedCredits.data.accounts[0].resetCreditCount==2,"Reset credits missing from the device snapshot");
+    require(decodedCredits.data.accounts[0].resetCredits.size()==2,"Reset credits missing from the device snapshot");
     require(decodedCredits.data.accounts[0].resetCredits[0].timezone=="UTC","Explicit reset-credit zone was dropped");
     require(decodedCredits.data.accounts[0].resetCredits[1].timezone.empty(),"Unknown reset-credit zone was invented");
     auto s=monitor::demo(); monitor::init(s); advance();
     // Test time-based colours independently of remaining quota, including clamps.
     auto timing=s;
     const auto now=static_cast<double>(std::time(nullptr));
-    timing.accounts[0].resetCreditCount=2;
-    timing.accounts[0].resetCredits[0]={1,now-60,""};
-    timing.accounts[0].resetCredits[1]={1,now+15*86400,""};
+
+    timing.accounts[0].resetCredits.push_back({1,now-60,""});
+    timing.accounts[0].resetCredits.push_back({1,now+15*86400,""});
     timing.accounts[0].pools[0].reset="5h";
     timing.accounts[0].pools[1].reset="7d";
     for(int account:{3,4}) for(int p=0;p<timing.accounts[account].poolCount;p++) timing.accounts[account].pools[p].reset="30d";
     monitor::apply(timing); advance();
-    auto* timed=findLabel(monitor::cardObject(0),"Plan 5h :");
-    require(timed&&lv_label_get_recolor(timed),"Plan countdown colours disabled");
-    require(std::string(lv_label_get_text(timed)).find("#ff817f Plan 5h : 5h#")!=std::string::npos,"5-hour maximum is not red");
-    require(std::string(lv_label_get_text(timed)).find("#ff817f W 7d#")!=std::string::npos,"Weekly maximum is not red");
-    for(int account:{3,4}) require(findLabel(monitor::cardObject(account),"#ff817f Plan Reset M : 30d#")!=nullptr,"Monthly maximum is not red");
-    auto checkCreditInk=[&](lv_obj_t* parent,const char* text,unsigned ink) {
-        auto* item=findLabel(parent,text);
-        require(item&&lv_color_to32(lv_obj_get_style_text_color(item,0))==lv_color_to32(lv_color_hex(ink)),"R.T. expiry colour is incorrect");
+    auto checkPlan=[&](lv_obj_t* parent,const char* caption,double fraction) {
+        auto* item=findLabel(parent,caption);
+        require(item!=nullptr,"Plan reset caption is missing");
+        auto* bar=lv_obj_get_parent(item);
+        auto* fill=lv_obj_get_child(bar,1);
+        require(lv_color_to32(lv_obj_get_style_text_color(item,0))==lv_color_to32(lv_color_hex(0xf7fbf7)),"Plan caption on dark track is incorrect");
+        require(lv_color_to32(lv_obj_get_style_text_color(lv_obj_get_child(fill,0),0))==lv_color_to32(lv_color_hex(0x081010)),"Plan caption on white fill is incorrect");
+        require(fraction==0?lv_obj_has_flag(fill,LV_OBJ_FLAG_HIDDEN):
+            !lv_obj_has_flag(fill,LV_OBJ_FLAG_HIDDEN)&&std::abs(lv_obj_get_width(fill)-lv_obj_get_width(bar)*fraction)<=1,
+            "Plan fill does not match time remaining");
     };
-    checkCreditInk(monitor::cardObject(0),"R.T.1 0m",0xff817f);
-    checkCreditInk(monitor::cardObject(0),"R.T.2 ",0x19d79c);
+    auto checkTickets=[&](lv_obj_t* parent) {
+        require(findLabel(parent,"Reset Tickets 2 ea")!=nullptr,"Reset ticket count is missing");
+        require(findLabel(parent,"#ff817f Ticket1 0m# | #19d79c Next 15d+#")!=nullptr,"Ticket countdown formatting or colour is incorrect");
+    };
+    checkPlan(monitor::cardObject(0),"5H 5h",1);
+    checkPlan(monitor::cardObject(0),"W 7d",1);
+    for(int account:{3,4}) checkPlan(monitor::cardObject(account),"M 30d",1);
+    checkTickets(monitor::cardObject(0));
     capture(folder/"22-countdown-maxima.ppm");
     monitor::showDetail(0); advance();
-    checkCreditInk(lv_scr_act(),"R.T.1 0m",0xff817f);
-    require(findLabel(lv_scr_act(),"#ff817f Plan 5h : 5h#")!=nullptr,"Detail countdown maximum is not red");
+    require(findLabel(lv_scr_act(),"0d 0h 0m")&&findLabel(lv_scr_act(),"Ticket 2"),"Detail must show full ticket times");
+    checkPlan(lv_scr_act(),"5H 5h",1);
     monitor::showHome();
     timing.accounts[0].pools[0].reset="2h 30m";
     timing.accounts[0].pools[1].reset="0m";
     monitor::apply(timing); advance();
-    require(findLabel(monitor::cardObject(0),"#8cac8e Plan 5h : 2h 30m#")!=nullptr,"Plan colour does not interpolate with time");
-    require(findLabel(monitor::cardObject(0),"#19d79c W 0m#")!=nullptr,"Weekly segment does not have its own colour");
+    checkPlan(monitor::cardObject(0),"5H 2h 30m",0.5);
+    checkPlan(monitor::cardObject(0),"W 0m",0);
     capture(folder/"23-countdown-midpoint.ppm");
     for(auto& account:timing.accounts) for(int p=0;p<account.poolCount;p++) account.pools[p].reset="0m";
     monitor::apply(timing); advance();
-    require(findLabel(monitor::cardObject(0),"#19d79c Plan 5h : 0m#")!=nullptr,"Zero plan countdown is not green");
-    for(int account:{3,4}) require(findLabel(monitor::cardObject(account),"#19d79c Plan Reset M : 0m#")!=nullptr,"Monthly minimum is not green");
+    checkPlan(monitor::cardObject(0),"5H 0m",0);
+    for(int account:{3,4}) checkPlan(monitor::cardObject(account),"M 0m",0);
     capture(folder/"24-countdown-minima.ppm");
     timing.accounts[0].pools[0].reset="시각 미확인";
     monitor::apply(timing); advance();
-    require(findLabel(monitor::cardObject(0),"#8ea8a8 Plan 5h :")!=nullptr,"Unknown countdown is not neutral");
+    checkPlan(monitor::cardObject(0),"5H 시각 미확인",0);
     monitor::apply(s); advance();
     const auto* first=monitor::cardObject(0);
     for(int i=0;i<5;i++) {
         auto* c=monitor::cardObject(i); require(c!=nullptr,"Missing overview card");
         lv_area_t a; lv_obj_get_coords(c,&a);
-        require(a.x1>=0&&a.y1>=72&&a.x2<800&&a.y2<=431,"Card outside overview bounds");
+        require(a.x1>=0&&a.y1>=72&&a.x2<800&&a.y2<=453,"Card outside overview bounds");
     }
     require(!lv_obj_has_flag(lv_scr_act(),LV_OBJ_FLAG_SCROLLABLE),"Overview scrolls");
     capture(folder/"01-home.ppm");
-    require(findLabel(monitor::cardObject(4),"Plan Reset M : 16d 0h")!=nullptr,"Copilot home omitted the plan reset countdown");
+    require(findLabel(monitor::cardObject(4),"M 16d 0h")!=nullptr,"Copilot home omitted the plan reset countdown");
     require(findLabel(monitor::cardObject(4),"AIC")==nullptr,"Copilot home still displays AIC amounts");
-    checkFooter("14:33:00","첫 카드 수집 ");
-    auto* combinedReset=findLabel(monitor::cardObject(0),"Plan 5h : 2h 18m");
-    require(combinedReset!=nullptr&&std::string(lv_label_get_text(combinedReset)).find("W 3d 4h")!=std::string::npos,"5-hour card omitted weekly reset");
-    require(lv_obj_get_style_text_font(combinedReset,0)->line_height>=22,"Plan reset text was not enlarged");
-    require(findLabel(monitor::cardObject(3),"Plan Reset M : 17d 0h")!=nullptr,"Cursor common reset missing");
+    checkFooter("14:33:00");
+    auto* fiveBar=findLabel(monitor::cardObject(0),"5H 2h 18m");
+    auto* weekBar=findLabel(monitor::cardObject(0),"W 3d 4h");
+    require(fiveBar&&weekBar&&lv_obj_get_x(lv_obj_get_parent(fiveBar))<lv_obj_get_x(lv_obj_get_parent(weekBar))&&
+        lv_obj_get_y(lv_obj_get_parent(fiveBar))==lv_obj_get_y(lv_obj_get_parent(weekBar)),"5H and W reset bars are not side by side");
+    require(findLabel(monitor::cardObject(3),"M 17d 0h")!=nullptr,"Cursor common reset missing");
     auto wrapped=s;
     wrapped.accounts[0].pools[0].reset="리셋 후 확인 대기";
     wrapped.accounts[0].pools[1].reset="리셋 후 확인 대기";
     monitor::apply(wrapped); advance();
-    auto* wrappedReset=findLabel(monitor::cardObject(0),"Plan 5h :");
+    auto* wrappedReset=findLabel(monitor::cardObject(0),"5H 리셋");
     require(wrappedReset!=nullptr&&lv_label_get_long_mode(wrappedReset)==LV_LABEL_LONG_DOT,"Dense reset schedule must ellipsize without shrinking primary content");
     require(lv_img_get_zoom(findImage(monitor::cardObject(0)))==256,"Long reset schedule shrank the character");
     require(lv_obj_get_style_text_font(findLabel(monitor::cardObject(0),"72%"),0)->line_height==25,"Long reset schedule changed the percentage font");
@@ -339,7 +345,7 @@ void renderSuite(const std::filesystem::path& folder) {
     s.refreshed="14:34:00";
     s.accounts[0].pools[0].remaining=73; monitor::apply(s); advance();
     require(first==monitor::cardObject(0),"Snapshot update unnecessarily rebuilt home");
-    checkFooter("14:34:00","첫 카드 수집 ");
+    checkFooter("14:34:00");
     auto displaySettings=monitor::settings(); displaySettings.showUpdated=false;
     monitor::setSettings(displaySettings); monitor::showHome(); advance();
     require(findLabel(lv_scr_act(),"최근 갱신 ")==nullptr,"Refresh time toggle was ignored");
@@ -347,13 +353,28 @@ void renderSuite(const std::filesystem::path& folder) {
     // Use pointer input, rather than directly dispatching card click events.
     click(180,175); require(monitor::selectedAccount()==0,"Meter/card touch did not open detail");
     capture(folder/"02-codex-detail.ppm");
-    checkFooter("14:34:00","계정 수집 ");
-    require(findLabel(lv_scr_act(),"Plan 5h : 2h 18m")!=nullptr&&findLabel(lv_scr_act(),"Plan W : 3d 4h")!=nullptr,"Detail reset abbreviations missing");
+    checkFooter("14:34:00");
+    require(findLabel(lv_scr_act(),"5H 2h 18m")!=nullptr&&findLabel(lv_scr_act(),"W 3d 4h")!=nullptr,"Detail reset abbreviations missing");
     click(65,36); require(monitor::selectedAccount()==-1,"Back touch failed");
     click(690,310); require(monitor::selectedAccount()==4,"Copilot touch failed");
     capture(folder/"03-copilot-detail.ppm");
-    require(findLabel(lv_scr_act(),"Plan Reset M : 16d 0h")!=nullptr,"Copilot detail omitted the plan reset countdown");
+    require(findLabel(lv_scr_act(),"M 16d 0h")!=nullptr,"Copilot detail omitted the plan reset countdown");
     require(findLabel(lv_scr_act(),"AIC")==nullptr,"Copilot detail still displays AIC amounts or session usage");
+    auto weeklyOnly=s;
+    weeklyOnly.accounts.resize(1);
+    auto& weeklyAccount=weeklyOnly.accounts.front();
+    weeklyAccount.pools[0]=weeklyAccount.pools[1]; weeklyAccount.poolCount=1;
+    monitor::showHome(); monitor::apply(weeklyOnly); advance();
+    auto* weeklyCard=monitor::cardObject(0);
+    auto* weeklyCaption=findLabel(weeklyCard,"W 3d 4h");
+    require(weeklyCaption&&lv_obj_get_x(lv_obj_get_parent(weeklyCaption))==108,"Weekly-only reset must align with the quota bar");
+    click(240,230); require(monitor::selectedAccount()==0,"Single-card touch did not open detail");
+    for(int frame=0;frame<12;frame++) {
+        advance(150);
+        auto* actor=findImage(lv_scr_act());
+        require(std::abs(lv_obj_get_x(actor)-54)<=12&&std::abs(lv_obj_get_y(actor)-112)<=12,"Detail character jumped away from its initial position");
+    }
+    monitor::showHome(); monitor::apply(s); advance();
     monitor::showHome(); advance(); click(730,36);
     require(monitor::selectedAccount()==-2,"Settings touch failed");
     capture(folder/"04-settings.ppm");
@@ -367,7 +388,7 @@ void renderSuite(const std::filesystem::path& folder) {
     monitor::showSettings(); advance(); click(90,255); click(480,255); click(720,432);
     require(monitor::settings().showReset&&monitor::settings().showUpdated,"Display-field settings failed to restore");
     click(620,36); require(monitor::refreshRequests()==1,"Refresh intent missing");
-    checkFooter("14:34:00","첫 카드 수집 ");
+    checkFooter("14:34:00");
     advance(8100);
     s=monitor::demo();
     s.accounts[0].pools[0].remaining=0; s.accounts[0].pools[1].remaining=8;
@@ -435,7 +456,7 @@ void renderAccountCounts(const std::filesystem::path& folder) {
             require((card!=nullptr)==(slot<count),"Wrong visible card count");
             if(!card)continue;
             previous.push_back(card);lv_area_t area;lv_obj_get_coords(card,&area);
-            require(area.x1>=20&&area.x2<780&&area.y1>=72&&area.y2<432,"Account card outside content area");
+            require(area.x1>=20&&area.x2<780&&area.y1>=72&&area.y2<454,"Account card outside content area");
             for(const auto& other:areas)require(area.x1>other.x2||other.x1>area.x2||area.y1>other.y2||other.y1>area.y2,"Account cards overlap");
             areas.push_back(area);rectangles.push_back({area.x1,area.y1,area.x2-area.x1+1,area.y2-area.y1+1});
         }
@@ -492,17 +513,33 @@ void renderReadme(const std::string& language,const std::filesystem::path& folde
         data.accounts[i].profile=profiles[i];
     }
     data.refreshed="14:33:00";
+    const auto now=static_cast<double>(std::time(nullptr));
+    const int expiryHours[]={14,30,72,120,200,320};
+    for(const int hours:expiryHours) data.accounts[0].resetCredits.push_back({1,now+hours*3600+1230,""});
+    data.accounts[1].resetCredits={{1,now+51*3600,""},{1,now+100*3600,""}};
+    data.accounts[2].resetCreditsKnown=true;
     monitor::init(data);auto settings=monitor::settings();settings.language=language;
     monitor::setSettings(settings);monitor::showHome();advance();
+    require(findLabel(monitor::cardObject(0),"Reset Tickets 6 ea"),"Demo ticket count is missing");
+    require(findLabel(monitor::cardObject(2),"Reset Tickets 0 ea"),"Demo zero ticket count is missing");
     lv_obj_t* dimmer=nullptr;
     for(int frame=0;frame<240;frame++) {
         if(frame==50) {click(150,165);require(monitor::selectedAccount()==0,"Demo card touch failed");}
-        if(frame==80) {click(70,35);click(730,35);require(monitor::selectedAccount()==-2,"Demo settings touch failed");}
-        if(frame==90) {auto* dropdown=findDropdown(lv_scr_act());require(dropdown!=nullptr,"Demo language dropdown missing");lv_dropdown_open(dropdown);}
-        if(frame==100) {
-            auto* dropdown=findDropdown(lv_scr_act());lv_dropdown_close(dropdown);
-            lv_dropdown_set_selected(dropdown,static_cast<uint16_t>(monitor::i18n::index(language)));
-            lv_event_send(dropdown,LV_EVENT_VALUE_CHANGED,nullptr);
+        if(frame==65) {
+            auto* ticket=findLabel(lv_scr_act(),"Ticket 6");
+            require(ticket!=nullptr,"Demo detail omitted the last ticket");
+            lv_obj_scroll_to_view(ticket,LV_ANIM_ON);
+        }
+        if(frame==80) click(70,35);
+        if(frame==85) {
+            auto* dropdown=findDropdown(lv_scr_act());
+            require(dropdown!=nullptr,"Demo home language dropdown missing");
+            lv_dropdown_open(dropdown);
+        }
+        if(frame==105) {
+            lv_dropdown_close(findDropdown(lv_scr_act()));
+            click(730,35);
+            require(monitor::selectedAccount()==-2,"Demo settings touch failed");
         }
         if(frame==110) {click(665,185);require(monitor::selectedAccount()==-7,"Demo schedule touch failed");}
         if(frame==120) click(65,118);
@@ -534,7 +571,7 @@ void renderReadme(const std::string& language,const std::filesystem::path& folde
     std::ofstream report(folder/"checks.json");
     report<<nlohmann::json({{"passed",true},{"language",language},{"frames",240},{"frame_ms",100},
         {"mock_data",true},{"hardware_capture",false},{"screen_off_touch_simulated",true},
-        {"checks",{"animated home","card pointer opens detail","settings navigation","language dropdown",
+        {"checks",{"animated home","ticket counts and plan bars","card pointer opens detail","scroll to last ticket","settings navigation","home language dropdown",
                     "schedule enabled","four digit keypad input","23:30 saved","screen-off pauses animation","touch wake resumes animation"}}}).dump(2)<<'\n';
     std::cout<<"README native frames: "<<language<<" PASS\n";
 }
@@ -670,19 +707,19 @@ void renderLocales(const std::filesystem::path& folder) {
     {
         auto credited=monitor::demo();
         const auto now=std::time(nullptr);
-        const double soon=static_cast<double>(now)+14*3600+19*60+50;
-        const double later=static_cast<double>(now)+30*3600+5*60;
+        const double soon=static_cast<double>(now)+14*3600+20*60+45;
+        const double later=static_cast<double>(now)+30*3600+5*60+45;
         credited.utcOffsetMinutes=9*60;
-        credited.accounts[0].resetCreditCount=3;
-        credited.accounts[0].resetCredits[0]={1,soon,"UTC"};
-        credited.accounts[0].resetCredits[1]={1,later,""};
-        credited.accounts[0].resetCredits[2]={1,static_cast<double>(now)+200*3600,""};
-        credited.accounts[1].resetCreditCount=2;
-        credited.accounts[1].resetCredits[0]={1,static_cast<double>(now)+2*3600+9*60+50,""};
-        credited.accounts[1].resetCredits[1]={1,static_cast<double>(now)+52*3600,""};
-        credited.accounts[2].resetCreditCount=2;
-        credited.accounts[2].resetCredits[0]={1,static_cast<double>(now)+7*3600+44*60+50,""};
-        credited.accounts[2].resetCredits[1]={1,static_cast<double>(now)+74*3600,""};
+
+        credited.accounts[0].resetCredits.push_back({1,soon,"UTC"});
+        credited.accounts[0].resetCredits.push_back({1,later,""});
+        credited.accounts[0].resetCredits.push_back({1,static_cast<double>(now)+200*3600,""});
+
+        credited.accounts[1].resetCredits.push_back({1,static_cast<double>(now)+2*3600+9*60+50,""});
+        credited.accounts[1].resetCredits.push_back({1,static_cast<double>(now)+52*3600,""});
+
+        credited.accounts[2].resetCredits.push_back({1,static_cast<double>(now)+7*3600+44*60+50,""});
+        credited.accounts[2].resetCredits.push_back({1,static_cast<double>(now)+74*3600,""});
         auto display=monitor::settings(); display.language="ko"; monitor::setSettings(display);
         monitor::apply(credited); advance();
         lv_area_t cardTop,control;
@@ -694,35 +731,26 @@ void renderLocales(const std::filesystem::path& folder) {
             require(cardTop.y1-control.y2-1>=16,"Home button is too close to the first card");
         }
         for(int slot=0;slot<5;slot++) require(findLabel(monitor::cardObject(slot),"리셋권")==nullptr,"Home card still displays the redundant reset-credit badge");
-        const char* creditTimes[]={"14h 20m","2h 10m","7h 45m"};
-        const char* secondCreditTimes[]={"1d 6h 5m","2d 4h","3d 2h"};
+        const char* ticketTimes[]={"Ticket1 14h+","Ticket1 2h+","Ticket1 8h+"};
+        const char* nextTimes[]={"Next 1d+","Next 2d+","Next 3d+"};
         for(int slot=0;slot<3;slot++) {
             auto* card=monitor::cardObject(slot);
-            auto* expiry=findLabel(card,creditTimes[slot]);
-            require(expiry!=nullptr,"A Codex card omitted its reset-credit expiry on the five-account home screen");
-            require(std::string(lv_label_get_text(expiry)).find("R.T.1 ")==0,"First credit is not labelled R.T.1");
-            require(!lv_obj_has_flag(expiry,LV_OBJ_FLAG_HIDDEN),"A Codex card hid its reset-credit expiry");
-            lv_area_t cardBounds,expiryBounds,imageBounds;
-            lv_obj_get_coords(card,&cardBounds);lv_obj_get_coords(expiry,&expiryBounds);
-            lv_obj_get_coords(findImage(card),&imageBounds);
-            require(expiryBounds.y1>imageBounds.y2&&expiryBounds.y2<cardBounds.y2,"Codex reset credit overlaps primary content or leaves its card");
-            auto* secondExpiry=findLabel(card,secondCreditTimes[slot]);
-            auto* planReset=findLabel(card,"Plan 5h :");
-            require(secondExpiry!=nullptr,"A Codex card omitted its second reset-credit expiry");
-            require(std::string(lv_label_get_text(secondExpiry)).find("R.T.2 ")==0,"Second credit is not labelled R.T.2");
-            require(findLabel(card,"UTC")==nullptr,"Home still displays reset-credit timezones");
-            require(planReset!=nullptr,"Showing Codex reset credits removed the plan reset schedule");
-            lv_area_t secondBounds,planBounds;
-            lv_obj_get_coords(secondExpiry,&secondBounds);lv_obj_get_coords(planReset,&planBounds);
-            require(secondBounds.y1>expiryBounds.y2&&secondBounds.y2<planBounds.y1,"Codex credit rows overlap one another or the plan reset");
-            require(secondBounds.x1>=cardBounds.x1&&secondBounds.x2<=cardBounds.x2&&planBounds.y2<=cardBounds.y2,"Codex credit or plan reset leaves its card");
+            auto* heading=findLabel(card,"Reset Tickets ");
+            auto* expiry=findLabel(card,ticketTimes[slot]);
+            auto* planReset=findLabel(card,"5H ");
+            require(heading&&expiry&&findLabel(card,nextTimes[slot])==expiry,"Ticket count or combined expiry line is missing");
+            require(planReset,"Showing reset tickets removed the plan reset bar");
+            lv_area_t headingBounds,expiryBounds,planBounds,imageBounds;
+            lv_obj_get_coords(heading,&headingBounds);lv_obj_get_coords(expiry,&expiryBounds);
+            lv_obj_get_coords(planReset,&planBounds);lv_obj_get_coords(findImage(card),&imageBounds);
+            require(headingBounds.y2<expiryBounds.y1&&expiryBounds.y2<planBounds.y1&&expiryBounds.y1>imageBounds.y2,
+                "Reset ticket rows overlap the plan or character");
         }
         capture(folder/"credits-home-5-codex.ppm");
         for(int count=1;count<=5;count++) {
             auto layout=credited;
             layout.accounts.resize(count);
             for(auto& account:layout.accounts) {
-                account.resetCreditCount=credited.accounts[0].resetCreditCount;
                 account.resetCredits=credited.accounts[0].resetCredits;
             }
             monitor::apply(layout); advance();
@@ -731,8 +759,8 @@ void renderLocales(const std::filesystem::path& folder) {
                 require(lv_img_get_zoom(findImage(card))==256,"Credits changed a home character scale");
                 lv_area_t cardBounds,firstBounds,secondBounds;
                 lv_obj_get_coords(card,&cardBounds);
-                auto* firstExpiry=findLabel(card,"R.T.1 ");
-                auto* secondExpiry=findLabel(card,"R.T.2 ");
+                auto* firstExpiry=findLabel(card,"Reset Tickets ");
+                auto* secondExpiry=findLabel(card,"Ticket1 ");
                 require(firstExpiry&&secondExpiry,"Changing the account count hid reset-credit expiries");
                 lv_obj_get_coords(firstExpiry,&firstBounds);lv_obj_get_coords(secondExpiry,&secondBounds);
                 for(const auto& bounds:{firstBounds,secondBounds})
@@ -751,24 +779,26 @@ void renderLocales(const std::filesystem::path& folder) {
         }
         auto roomy=credited; roomy.accounts.resize(3);
         monitor::apply(roomy); advance();
-        auto* remain=findLabel(monitor::cardObject(0),"14h 20m");
-        auto* second=findLabel(monitor::cardObject(0),"1d 6h 5m");
-        require(remain!=nullptr,"Reset credit remaining time missing on the home card");
-        require(lv_obj_get_style_text_font(remain,0)->line_height>=27,"First reset credit remaining time is not enlarged");
-        require(second!=nullptr,"Second reset credit missing on the home card");
-        require(lv_obj_get_style_text_font(second,0)->line_height<lv_obj_get_style_text_font(remain,0)->line_height,"Second reset credit is not smaller than the first");
-        require(findLabel(monitor::cardObject(0),"UTC")==nullptr,"Home still displays reset-credit timezones");
-        require(findLabel(monitor::cardObject(0),"8d 8h")==nullptr,"Third reset credit was drawn on the home card");
-        require(findLabel(monitor::cardObject(0),"개")==nullptr,"Reset credit count prefix was drawn");
-        lv_area_t cardArea, textArea; lv_obj_get_coords(monitor::cardObject(0),&cardArea); lv_obj_get_coords(remain,&textArea);
-        require(textArea.x1>=cardArea.x1&&textArea.y1>=cardArea.y1&&textArea.x2<=cardArea.x2&&textArea.y2<=cardArea.y2,"Reset credit text escaped its card");
-        lv_area_t firstArea; lv_obj_get_coords(remain,&firstArea); lv_obj_get_coords(second,&textArea);
-        require(textArea.y1>=cardArea.y1&&textArea.y2<=cardArea.y2,"Second reset credit escaped its card");
-        require(textArea.y1>firstArea.y1,"Second reset credit is not below the first");
+        auto* remain=findLabel(monitor::cardObject(0),"Ticket1 14h+");
+        require(remain&&findLabel(monitor::cardObject(0),"Next 1d+")==remain,"Home reset tickets should share a line");
+        require(findLabel(monitor::cardObject(0),"Next 8d+")==nullptr,"Third expiry was drawn on the home card");
         capture(folder/"19-reset-credits.ppm");
         monitor::apply(credited); advance();
-        auto* plan=findLabel(monitor::cardObject(3),"Plan Reset M :");
-        require(plan!=nullptr&&lv_obj_get_style_text_font(plan,0)->line_height>=22,"Plan reset stayed at the old size");
+        auto* plan=findLabel(monitor::cardObject(3),"M 17d");
+        require(plan!=nullptr,"Monthly plan reset bar is missing");
+        auto* monthlyQuota=findLabel(monitor::cardObject(3),"Cursor Models");
+        require(monthlyQuota,"Expected the Cursor quota meter");
+        lv_area_t lowerCard,planArea;
+        lv_obj_get_coords(monitor::cardObject(3),&lowerCard);
+        lv_obj_get_coords(lv_obj_get_parent(plan),&planArea);
+        require(lowerCard.y2>=451&&planArea.x1==lowerCard.x1+109,"Lower card height or monthly plan alignment is incorrect");
+        auto* left=findLabel(monitor::cardObject(0),"5H 2h 18m");
+        auto* right=findLabel(monitor::cardObject(0),"W 3d 4h");
+        require(left&&right,"Paired plan bars are missing");
+        lv_area_t leftArea,rightArea;
+        lv_obj_get_coords(lv_obj_get_parent(left),&leftArea);
+        lv_obj_get_coords(lv_obj_get_parent(right),&rightArea);
+        require(rightArea.x1-leftArea.x2-1==4&&leftArea.y1==rightArea.y1,"Plan bar gap differs from the quota meter gap");
         monitor::showDetail(0); advance();
         require(lv_img_get_zoom(findImage(lv_scr_act()))==512,"Reset credits shrank the detail character");
         auto* detailValue=findLabel(lv_scr_act(),"72%");
@@ -776,27 +806,31 @@ void renderLocales(const std::filesystem::path& folder) {
         lv_area_t meterBounds,valueBounds;
         lv_obj_get_coords(lv_obj_get_parent(detailValue),&meterBounds);lv_obj_get_coords(detailValue,&valueBounds);
         require(valueBounds.y1>=meterBounds.y1&&valueBounds.y2<=meterBounds.y2,"Detail percentage is clipped vertically");
-        require(findLabel(lv_scr_act(),"14h 20m")!=nullptr,"Detail reset-credit remaining time missing");
-        auto* detailRemain=findLabel(lv_scr_act(),"14h 20m");
-        auto* detailSecond=findLabel(lv_scr_act(),"1d 6h 5m");
-        require(detailRemain!=nullptr&&lv_obj_get_style_text_font(detailRemain,0)->line_height>=27,"Detail remaining time was not enlarged");
-        require(detailSecond!=nullptr&&lv_obj_get_style_text_font(detailSecond,0)->line_height<lv_obj_get_style_text_font(detailRemain,0)->line_height,"Detail second reset credit is not smaller");
-        require(findLabel(lv_scr_act(),"8d 8h")==nullptr,"Third reset credit was drawn on the detail screen");
-        require(findLabel(lv_scr_act(),"1개  ")==nullptr,"Detail reset credit count prefix was drawn");
+        auto* detailRemain=findLabel(lv_scr_act(),"0d 14h 20m");
+        require(detailRemain&&findLabel(lv_scr_act(),"1d 6h 5m")&&findLabel(lv_scr_act(),"8d 8h"),"Detail must show full times for all three tickets");
+        require(findLabel(lv_scr_act(),"Reset Tickets 3 ea"),"Detail reset ticket count is missing");
+        auto* limits=lv_obj_get_parent(detailRemain);
+        lv_area_t viewport,creditBounds;
+        lv_obj_get_coords(limits,&viewport);lv_obj_get_coords(detailRemain,&creditBounds);
+        require(creditBounds.y1>=viewport.y1&&creditBounds.y2<=viewport.y2,"First ticket is below the fold");
         require(findLabel(lv_scr_act(),"UTC")==nullptr,"Detail still displays reset-credit timezones");
         const time_t local=static_cast<time_t>(soon+9*3600);
         std::tm parts{}; require(gmtime_s(&parts,&local)==0,"Could not format the expected expiry");
         char when[24]; std::snprintf(when,sizeof(when),"%d/%d %02d:%02d",parts.tm_mon+1,parts.tm_mday,parts.tm_hour,parts.tm_min);
         require(findLabel(lv_scr_act(),when)==nullptr,"Detail still displays the absolute credit expiry");
-        auto* detailPlan=findLabel(lv_scr_act(),"Plan 5h : 2h 18m");
-        require(detailPlan!=nullptr&&lv_obj_get_style_text_font(detailPlan,0)->line_height>=22,"Detail plan reset was not enlarged");
+        auto* detailPlan=findLabel(lv_scr_act(),"5H 2h 18m");
+        require(detailPlan!=nullptr,"Detail plan reset bar is missing");
         capture(folder/"20-reset-credit-detail.ppm");
-        auto* limits=lv_obj_get_parent(detailRemain);
+        auto extended=credited;
+        for(int k=0;k<7;k++) extended.accounts[0].resetCredits.push_back({1,static_cast<double>(now)+240*3600+k*86400,""});
+        monitor::apply(extended); advance();
+        auto* lastTicket=findLabel(lv_scr_act(),"Ticket 10");
+        require(lastTicket,"Detail capped the number of tickets");
+        limits=lv_obj_get_parent(lastTicket);
         require(lv_obj_has_flag(limits,LV_OBJ_FLAG_SCROLLABLE),"Detail credits are not reachable by scrolling");
         lv_obj_scroll_to_y(limits,LV_COORD_MAX,LV_ANIM_OFF); advance();
-        lv_area_t viewport, creditBounds;
-        lv_obj_get_coords(limits,&viewport);lv_obj_get_coords(detailSecond,&creditBounds);
-        require(creditBounds.y1>=viewport.y1&&creditBounds.y2<=viewport.y2,"Scrolled detail credit is outside the viewport");
+        lv_obj_get_coords(limits,&viewport);lv_obj_get_coords(lastTicket,&creditBounds);
+        require(creditBounds.y1>=viewport.y1&&creditBounds.y2<=viewport.y2,"Last detail ticket is unreachable");
         capture(folder/"21-reset-credit-detail-scrolled.ppm");
         monitor::showHome(); advance();
     }

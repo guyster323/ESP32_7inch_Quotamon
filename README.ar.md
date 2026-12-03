@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [افتح بلغة المتصفح](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [البدء](#quick-start) · [الجديد](#whats-new) · [السجل](#changelog) · [النسخة المحمولة](docs/PORTABLE_BRIDGE.md) · [البرنامج الثابت](docs/UPLOAD.md) · [البنية](docs/ARCHITECTURE.md)
 
-[![الصفحة الرئيسية بالعربية](visuals/locales/lcd-ar-home.png)](visuals/locales/lcd-ar-home.png)
+<a href="assets/readme/ar/quotamon-demo.mp4">
+  <img src="assets/readme/ar/quotamon-demo.gif" width="1000" alt="Quotamon · العربية">
+</a>
+
+<sub><a href="assets/readme/ar/quotamon-demo.mp4">فتح MP4</a> · <a href="assets/readme/ar/quotamon-display.png">صورة ثابتة</a></sub>
 
 </div>
 
@@ -45,7 +49,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![الصفحة الرئيسية بالعربية](visuals/locales/lcd-ar-home.png)](visuals/locales/lcd-ar-home.png)
 
-يعرض Codex أقرب رصيدَي إعادة تعيين فقط. `R.T.1` أكبر و`R.T.2` أصغر. لا يظهر ثالث ولا عدد ولا تاريخ ولا منطقة زمنية. الوقت بصيغة `d / h / m`. خطة Codex هي `Plan 5h` و`W`، وCursor وCopilot يستخدمان `Plan Reset M`. كلما قل الوقت اقترب اللون من الأحمر.
+يعرض `Reset Tickets n ea` إجمالي تذاكر إعادة الضبط في الشاشة الرئيسية لـ Codex ولوحة الويب. تظهر أقرب تذكرتين إلى الانتهاء باسم `Ticket1` و`Next`. مرر قائمة التفاصيل على شاشة LCD لعرض الأيام والساعات والدقائق المتبقية لكل تذكرة. توضح أشرطة `5H` و`W` و`M` الوقت المتبقي لإعادة الضبط بعد خمس ساعات أو أسبوع أو شهر.
 
 ## طريقة الاتصال
 
@@ -98,9 +102,9 @@ flowchart LR
 
 ارتفاع التحديث والإعدادات 36px وتبعدان 16px على الأقل عن أول بطاقة. اختيار اللغة في الشاشة الأولى يُحفظ فورًا. هذه الصفحة الدليل العربي.
 
-### 2026-11-17 — أرصدة إعادة تعيين Codex ووقت الخطة
+### 2026-11-18 — عدد تذاكر إعادة الضبط وقائمة الصلاحية وأشرطة الخطة
 
-تعرض كل بطاقة Codex أقرب رصيدين فقط بصيغة `R.T.1` / `R.T.2` و`d/h/m`. يتغيّر لون وقت الخطة. لوحة الحاسوب تطابق LCD.
+[عدد تذاكر إعادة الضبط وقائمة الصلاحية وأشرطة الخطة](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/ar/quotamon-demo.mp4) · [PNG](assets/readme/ar/quotamon-display.png)
 
 ## السجل
 

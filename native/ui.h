@@ -32,9 +32,8 @@ struct Account {
     bool hasAmounts = false;
     bool hasSession = false;
     std::string sourceNote;
-    std::array<ResetCredit, 8> resetCredits{};
-    int resetCreditCount = 0;
-    int resetCreditOverflow = 0;
+    std::vector<ResetCredit> resetCredits;
+    bool resetCreditsKnown = false;
 };
 struct Snapshot {
     bool connected = true;

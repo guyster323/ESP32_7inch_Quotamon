@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [ব্রাউজারের ভাষায় খুলুন](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [দ্রুত শুরু](#quick-start) · [নতুন](#whats-new) · [পরিবর্তন](#changelog) · [পোর্টেবল](docs/PORTABLE_BRIDGE.md) · [ফার্মওয়্যার](docs/UPLOAD.md) · [গঠন](docs/ARCHITECTURE.md)
 
-[![বাংলা হোম](visuals/locales/lcd-bn-home.png)](visuals/locales/lcd-bn-home.png)
+<a href="assets/readme/bn/quotamon-demo.mp4">
+  <img src="assets/readme/bn/quotamon-demo.gif" width="1000" alt="Quotamon · বাংলা">
+</a>
+
+<sub><a href="assets/readme/bn/quotamon-demo.mp4">MP4 খুলুন</a> · <a href="assets/readme/bn/quotamon-display.png">স্থির ছবি</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![বাংলা হোম](visuals/locales/lcd-bn-home.png)](visuals/locales/lcd-bn-home.png)
 
-Codex শুধু দুটি নিকটতম রিসেট ক্রেডিট দেখায়। `R.T.1` বড়, `R.T.2` ছোট। তৃতীয়টি, সংখ্যা, তারিখ ও সময় অঞ্চল নেই। সময় `d / h / m`। Codex পরিকল্পনা `Plan 5h` ও `W`; Cursor ও Copilot `Plan Reset M`। সময় যত কম, রং তত লাল।
+Codex হোম ও ওয়েব ড্যাশবোর্ডে `Reset Tickets n ea`-তে মোট টিকিটের সংখ্যা দেখা যায়। নিচে আগে মেয়াদ শেষ হবে এমন দুটি টিকিট `Ticket1` ও `Next` নামে দেখা যায়। LCD-র বিস্তারিত তালিকা স্ক্রল করলে সব টিকিটের বাকি দিন, ঘণ্টা ও মিনিট দেখা যায়। `5H`, `W` ও `M` বারে পাঁচ ঘণ্টা, সাপ্তাহিক ও মাসিক রিসেটের বাকি সময় দেখা যায়।
 
 ## সংযোগ
 
@@ -96,9 +100,9 @@ Windows 10 2004 বা নতুন / Windows 11, x64 ও Bluetooth LE লাগ
 
 রিফ্রেশ ও সেটিং ৩৬px উঁচু এবং প্রথম কার্ড থেকে অন্তত ১৬px দূরে। প্রথম পর্দায় ভাষা বেছে নিলেই সংরক্ষিত হয়। এই পাতা বাংলা নির্দেশিকা।
 
-### 2026-11-17 — Codex রিসেট ক্রেডিট ও পরিকল্পনার বাকি সময়
+### 2026-11-18 — টিকিটের সংখ্যা, মেয়াদের তালিকা ও রিসেট বার
 
-প্রতিটি Codex কার্ড শুধু দুটি নিকটতম ক্রেডিট `R.T.1` / `R.T.2` ও `d/h/m`-এ দেখায়। পরিকল্পনার সময় রং বদলায়। PC ড্যাশবোর্ড LCD-এর মতো।
+[টিকিটের সংখ্যা, মেয়াদের তালিকা ও রিসেট বার](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/bn/quotamon-demo.mp4) · [PNG](assets/readme/bn/quotamon-display.png)
 
 ## পরিবর্তন
 

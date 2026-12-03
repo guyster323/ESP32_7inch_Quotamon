@@ -23,7 +23,11 @@ Um monitor de 7 polegadas com companheiros em pixel e barras de restante
 
 [Abrir no idioma do navegador](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Início rápido](#quick-start) · [Novidades](#whats-new) · [Mudanças](#changelog) · [Portátil](docs/PORTABLE_BRIDGE.md) · [Firmware](docs/UPLOAD.md) · [Arquitetura](docs/ARCHITECTURE.md)
 
-[![Início em português](visuals/locales/lcd-pt-home.png)](visuals/locales/lcd-pt-home.png)
+<a href="assets/readme/pt/quotamon-demo.mp4">
+  <img src="assets/readme/pt/quotamon-demo.gif" width="1000" alt="Quotamon · Português">
+</a>
+
+<sub><a href="assets/readme/pt/quotamon-demo.mp4">Abrir MP4</a> · <a href="assets/readme/pt/quotamon-display.png">Imagem estática</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ A imagem e o movimento usam o **código LVGL compartilhado com a placa**. Os nú
 
 [![Início em português](visuals/locales/lcd-pt-home.png)](visuals/locales/lcd-pt-home.png)
 
-O Codex mostra só os dois créditos de reinício mais próximos. `R.T.1` é maior e `R.T.2` é menor. Não há terceiro crédito, quantidade, data nem fuso. O tempo usa `d / h / m`. O plano do Codex é `Plan 5h` e `W`; Cursor e Copilot usam `Plan Reset M`. Quanto menos tempo resta, mais vermelho fica o texto.
+Na tela inicial do Codex e no painel web, `Reset Tickets n ea` mostra o total de tickets. Os dois que vencem primeiro aparecem como `Ticket1` e `Next`. Role a lista no LCD para conferir os dias, horas e minutos restantes de cada ticket. As barras `5H`, `W` e `M` mostram a fração de tempo restante para a redefinição de cinco horas, semanal ou mensal.
 
 ## Como se conecta
 
@@ -96,9 +100,9 @@ Piscam, respiram e mudam o gesto conforme o restante e o estado da fonte. Vária
 
 Atualizar e Configurações têm 36px de altura e ficam a pelo menos 16px do primeiro cartão. O idioma escolhido na tela inicial é salvo na hora. Esta página é o guia em português.
 
-### 2026-11-17 — Créditos de reinício do Codex e tempo do plano
+### 2026-11-18 — Total de tickets, vencimentos e barras de redefinição
 
-Cada cartão Codex mostra só os dois créditos mais próximos, como `R.T.1` / `R.T.2` em `d/h/m`. O tempo do plano muda de cor. O painel do PC mostra as mesmas informações da LCD.
+[Total de tickets, vencimentos e barras de redefinição](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/pt/quotamon-demo.mp4) · [PNG](assets/readme/pt/quotamon-display.png)
 
 ## Mudanças
 

@@ -40,7 +40,7 @@ uint32_t feedbackAt=0;
 PairingCallback onPairingConfirm=nullptr;
 std::vector<bool> accountDraft;
 std::vector<std::string> accountDraftIds;
-lv_obj_t* detailLimits=nullptr;
+lv_obj_t *detailLimits=nullptr, *detailTickets=nullptr;
 std::array<int,5> visible{{-1,-1,-1,-1,-1}};
 lv_obj_t *root=nullptr, *back=nullptr, *save=nullptr, *cancel=nullptr, *footer=nullptr;
 lv_obj_t *intervalLabel=nullptr, *brightnessLabel=nullptr;
@@ -52,12 +52,14 @@ struct Meter { lv_obj_t *outer=nullptr, *fill=nullptr, *dark=nullptr, *light=nul
 struct Card {
     lv_obj_t* obj=nullptr; lv_obj_t* image=nullptr; lv_obj_t* note=nullptr; lv_obj_t* extra=nullptr;
     std::array<Meter,2> bars;
-    std::array<lv_obj_t*,2> creditRemain{};
+    std::array<lv_obj_t*,2> creditRows{};
+    std::array<Meter,2> planBars;
 };
 std::array<Card,5> cards;
 struct AnimatedCharacter {
     lv_obj_t* image=nullptr;
     int account=0, x=0, y=0;
+    int offsetX=0, offsetY=0;
     uint32_t seed=0;
     bool blink=false;
 };
@@ -221,19 +223,22 @@ void animateCharacters() {
         if(lv_img_get_src(actor.image)!=frame) lv_img_set_src(actor.image,frame);
         // Quantized screen pixels keep pixel art crisp at both display sizes.
         const int scale=lv_img_get_zoom(actor.image)>=512?2:1;
-        const auto x=static_cast<lv_coord_t>(actor.x+pose.x*scale);
-        const auto y=static_cast<lv_coord_t>(actor.y+pose.y*scale);
-        if(lv_obj_get_x(actor.image)!=x||lv_obj_get_y(actor.image)!=y) lv_obj_set_pos(actor.image,x,y);
+        const int offsetX=pose.x*scale,offsetY=pose.y*scale;
+        if(offsetX!=actor.offsetX||offsetY!=actor.offsetY) {
+            actor.offsetX=offsetX;
+            actor.offsetY=offsetY;
+            lv_obj_set_pos(actor.image,static_cast<lv_coord_t>(actor.x+offsetX),
+                static_cast<lv_coord_t>(actor.y+offsetY));
+        }
         const bool blink=account.provider==Provider::Copilot&&state==CharacterState::Idle&&pose.expression;
         if(actor.blink!=blink) { actor.blink=blink; lv_obj_invalidate(actor.image); }
     }
 }
-void trackCharacter(lv_obj_t* image,int account) {
+void trackCharacter(lv_obj_t* image,int account,int x,int y) {
     if(characterCount>=characters.size()) return;
-    // set_pos writes styles; coordinates are not committed until layout runs.
-    lv_obj_update_layout(image);
     auto& actor=characters[characterCount++]; actor={};
-    actor.image=image; actor.account=account; actor.x=lv_obj_get_x(image); actor.y=lv_obj_get_y(image);
+    actor.image=image; actor.account=account; actor.x=x; actor.y=y;
+    lv_obj_set_pos(image,static_cast<lv_coord_t>(x),static_cast<lv_coord_t>(y));
     // Stable across snapshots, detail navigation and account reordering.
     actor.seed=2166136261u;
     for(unsigned char c:current.accounts[account].id) { actor.seed^=c; actor.seed*=16777619u; }
@@ -244,7 +249,7 @@ void trackCharacter(lv_obj_t* image,int account) {
     if(characterTimer&&displayAwake) lv_timer_resume(characterTimer);
 }
 std::string resetName(const std::string& name) {
-    return name=="5H"?"5h":name=="WEEKLY"?"W":name;
+    return name=="WEEKLY"?"W":name=="MONTHLY"?"M":name;
 }
 // Compact provider countdowns use d/h/m; unknown and pending text stays neutral.
 double resetMinutes(const std::string& text) {
@@ -257,10 +262,10 @@ double resetMinutes(const std::string& text) {
     }
     return found&&!digits?total:-1;
 }
-unsigned countdownColor(double minutes,double maximum,bool credit=false) {
+unsigned countdownColor(double minutes,double maximum) {
     if(!std::isfinite(minutes)||minutes<0) return MUTED;
     double red=std::clamp(minutes/maximum,0.0,1.0);
-    if(credit) red=1-red;
+    red=1-red;
     unsigned ink=0;
     for(int shift:{16,8,0}) {
         const double start=(GREEN>>shift)&255, end=(RED>>shift)&255;
@@ -268,35 +273,78 @@ unsigned countdownColor(double minutes,double maximum,bool credit=false) {
     }
     return ink;
 }
-double planMaximum(const Account& a,const Pool& p) {
-    return a.provider==Provider::Cursor||a.provider==Provider::Copilot?30*1440:p.name=="5H"?300:7*1440;
-}
-std::string planPrefix(const Account& a,const Pool& p) {
-    return a.provider==Provider::Cursor||a.provider==Provider::Copilot?"Plan Reset M : ":"Plan "+resetName(p.name)+" : ";
-}
-std::string planPart(const Account& a,const Pool& p,const std::string& prefix) {
-    char ink[10]; std::snprintf(ink,sizeof(ink),"#%06x ",countdownColor(resetMinutes(p.reset),planMaximum(a,p)));
-    return std::string(ink)+prefix+(resetMinutes(p.reset)==0?"0m":(p.reset.empty()?tr("미확인"):translated(p.reset)))+"#";
-}
-std::string resetSchedule(const Account& a) {
-    if(a.provider==Provider::Cursor) {
-        for(int j=0;j<a.poolCount;j++) if(!a.pools[j].reset.empty()&&a.pools[j].reset!="시각 미확인")
-            return planPart(a,a.pools[j],"Plan Reset M : ");
-        return "Plan Reset M : "+std::string(tr("미확인"));
+struct PlanWindow {
+    const Pool* pool=nullptr;
+    std::string name;
+    int minutes=0;
+};
+std::array<PlanWindow,2> planWindows(const Account& a) {
+    if(a.provider==Provider::Cursor||a.provider==Provider::Copilot) {
+        for(int j=0;j<a.poolCount;j++)
+            if(!a.pools[j].reset.empty()&&a.pools[j].reset!="시각 미확인")
+                return {PlanWindow{&a.pools[j],"M",30*1440},PlanWindow{}};
+        return {PlanWindow{nullptr,"M",30*1440},PlanWindow{}};
     }
-    const Pool *five=nullptr,*weekly=nullptr;
+    std::array<PlanWindow,2> windows{};
     for(int j=0;j<a.poolCount;j++) {
-        if(a.pools[j].name=="5H") five=&a.pools[j];
-        if(a.pools[j].name=="WEEKLY") weekly=&a.pools[j];
+        const auto& p=a.pools[j];
+        if(p.name=="5H") windows[0]={&p,"5H",300};
+        if(p.name=="WEEKLY") windows[1]={&p,"W",7*1440};
+        if(p.name=="MONTHLY"&&!windows[1].minutes) windows[1]={&p,"M",30*1440};
     }
-    if(five) return planPart(a,*five,"Plan 5h : ")+(weekly?" | "+planPart(a,*weekly,"W "):"");
-    if(weekly) return planPart(a,*weekly,"Plan W : ");
-    int selected=0;
-    for(int j=0;j<a.poolCount;j++) if(a.pools[j].remaining>=0&&(a.pools[selected].remaining<0||a.pools[j].remaining<a.pools[selected].remaining)) selected=j;
-    const auto& p=a.pools[selected];
-    if(p.remaining==-1) return tr("일부 잔여량 미확인");
-    if(p.remaining==-2) return tr("무제한 · 제공된 정책 기준");
-    return planPart(a,p,planPrefix(a,p));
+    if(!windows[0].minutes) std::swap(windows[0],windows[1]);
+    return windows;
+}
+constexpr int PLAN_HEIGHT=20;
+constexpr int METER_GAP=4;
+constexpr int CARD_METER_X=108;
+Meter planBar(lv_obj_t* parent) {
+    Meter bar;
+    bar.outer=box(parent,0,0,1,PLAN_HEIGHT,0x223949,0,3);
+    lv_obj_set_style_clip_corner(bar.outer,true,0);
+    bar.light=label(bar.outer,0,0,1,"",&font_ko14,TEXT);
+    bar.fill=box(bar.outer,0,0,1,PLAN_HEIGHT,TRACK);
+    bar.dark=label(bar.fill,0,0,1,"",&font_ko14,0x081010);
+    for(auto* item:{bar.light,bar.dark}) {
+        lv_obj_set_y(item,(PLAN_HEIGHT-font_ko14.line_height)/2);
+        lv_obj_set_style_text_align(item,LV_TEXT_ALIGN_CENTER,0);
+    }
+    lv_obj_add_flag(bar.outer,LV_OBJ_FLAG_HIDDEN);
+    return bar;
+}
+bool updatePlanBars(std::array<Meter,2>& bars,const Account& account,int x,int y,int width,int quotaX) {
+    const auto windows=planWindows(account);
+    const bool show=committed.showReset&&current.connected&&account.state==SourceState::Ready&&windows[0].minutes;
+    const bool paired=windows[1].minutes>0;
+    if(!paired&&(windows[0].name=="M"||windows[0].name=="W")) {
+        width-=quotaX-x;
+        x=quotaX;
+    }
+    const int firstWidth=paired?(width-METER_GAP)/2:width;
+    for(int k=0;k<2;k++) {
+        auto& bar=bars[k];
+        const auto& window=windows[k];
+        if(!show||!window.minutes) {
+            lv_obj_add_flag(bar.outer,LV_OBJ_FLAG_HIDDEN);
+            continue;
+        }
+        const int w=k?width-firstWidth-METER_GAP:firstWidth;
+        const auto reset=window.pool?window.pool->reset:"";
+        const auto minutes=resetMinutes(reset);
+        const int fill=static_cast<int>(std::lround(w*std::clamp(minutes/window.minutes,0.0,1.0)));
+        const auto caption=window.name+" "+(minutes==0?"0m":reset.empty()?tr("미확인"):translated(reset));
+        lv_obj_set_pos(bar.outer,static_cast<lv_coord_t>(k?x+firstWidth+METER_GAP:x),static_cast<lv_coord_t>(y));
+        lv_obj_set_width(bar.outer,static_cast<lv_coord_t>(w));
+        for(auto* item:{bar.light,bar.dark}) {
+            lv_obj_set_width(item,static_cast<lv_coord_t>(w));
+            lv_label_set_text(item,caption.c_str());
+        }
+        lv_obj_set_width(bar.fill,static_cast<lv_coord_t>(std::max(1,fill)));
+        if(fill) lv_obj_clear_flag(bar.fill,LV_OBJ_FLAG_HIDDEN);
+        else lv_obj_add_flag(bar.fill,LV_OBJ_FLAG_HIDDEN);
+        lv_obj_clear_flag(bar.outer,LV_OBJ_FLAG_HIDDEN);
+    }
+    return show;
 }
 std::string note(int index) {
     const auto& a=current.accounts[index];
@@ -304,123 +352,89 @@ std::string note(int index) {
     if(a.state==SourceState::Unknown) return a.sourceNote.empty()?tr("확인 불가 · 수집 상태 확인"):translated(a.sourceNote);
     if(a.state==SourceState::Stale) return tr("오래된 정보 · 마지막 수집 확인");
     if(!committed.showReset) return translated(a.plan);
-    return resetSchedule(a);
+    if(!a.poolCount) return translated(a.plan);
+    const auto& p=a.pools[0];
+    if(p.remaining==-1) return tr("일부 잔여량 미확인");
+    if(p.remaining==-2) return tr("무제한 · 제공된 정책 기준");
+    return resetName(p.name)+" "+(p.reset.empty()?tr("미확인"):translated(p.reset));
 }
 void footerText() {
     if(!footer) return;
     std::string text=current.connected?formatted("Orca · BLE 연결 · %d초 갱신",committed.pollSeconds):tr("Orca 연결 대기 · 표시 데이터 삭제됨");
     if(current.mock) text=std::string(tr("예시 데이터"))+" · "+text;
-    int enabled=0; for(const auto& a:current.accounts) if(a.enabled) ++enabled;
-    if(enabled>5) text+="   |   "+std::to_string(homePage+1)+" / "+std::to_string((enabled+4)/5);
     if(!feedback.empty()&&lv_tick_get()-feedbackAt<8000) text=feedback;
-    if(current.connected&&committed.showUpdated) {
-        text+="\n"+std::string(tr("최근 갱신"))+" "+translated(current.refreshed);
-        int source=page>=0?page:visible[0]>=0?visible[0]:-1;
-        if(source>=0&&static_cast<size_t>(source)<current.accounts.size())
-            text+="   |   "+std::string(tr(page>=0?"계정 수집":"첫 카드 수집"))+" "+translated(current.accounts[source].updated);
-    }
+    if(current.connected&&committed.showUpdated)
+        text+=" | "+std::string(tr("최근 갱신"))+" "+translated(current.refreshed);
+    int enabled=0; for(const auto& a:current.accounts) if(a.enabled) ++enabled;
+    if(enabled>5) text+=" | "+std::to_string(homePage+1)+" / "+std::to_string((enabled+4)/5);
     lv_label_set_text(footer,text.c_str());
 }
 void createFooter() {
-    footer=label(root,20,436,760,"",&font_ko14,MUTED);
-    lv_obj_set_height(footer,40);
-    lv_obj_set_style_text_line_space(footer,0,0);
-    lv_label_set_long_mode(footer,LV_LABEL_LONG_CLIP);
+    footer=label(root,20,456,760,"",&font_ko14,MUTED);
 }
-const lv_font_t* creditFont(int index) { return index==0?&font_ko20:&font_ko14; }
-void nearestCredits(const Account& account,int (&picked)[2],int& shown) {
-    int order[8];
-    const int n=std::min(account.resetCreditCount,8);
-    for(int i=0;i<n;i++) order[i]=i;
-    std::stable_sort(order,order+n,[&](int a,int b) {
-        const double left=account.resetCredits[a].expiresAt,right=account.resetCredits[b].expiresAt;
-        const bool missingLeft=left<0,missingRight=right<0;
-        if(missingLeft!=missingRight) return !missingLeft;
-        return left<right;
+bool hasCreditInfo(const Account& account) {
+    return account.resetCreditsKnown||!account.resetCredits.empty();
+}
+std::vector<ResetCredit> orderedCredits(const Account& account) {
+    auto credits=account.resetCredits;
+    std::stable_sort(credits.begin(),credits.end(),[](const ResetCredit& a,const ResetCredit& b) {
+        if((a.expiresAt<0)!=(b.expiresAt<0)) return a.expiresAt>=0;
+        return a.expiresAt<b.expiresAt;
     });
-    shown=std::min(n,2);
-    for(int i=0;i<shown;i++) picked[i]=order[i];
+    return credits;
 }
-std::string creditRemain(const ResetCredit& credit) {
-    if(credit.expiresAt<0) return tr("만료 시각 없음");
-    const double left=credit.expiresAt-static_cast<double>(std::time(nullptr));
-    if(left<=0) return "0m";
-    const int total=static_cast<int>(std::ceil(left/60.0));
-    const int days=total/1440, hours=(total%1440)/60, mins=total%60;
-    std::string text;
-    auto add=[&](int value,const char* unit) {
-        if(value<=0) return;
-        if(!text.empty()) text.push_back(' ');
-        text+=std::to_string(value);
-        text+=unit;
-    };
-    add(days,"d"); add(hours,"h"); add(mins,"m");
-    return text.empty()?"1m":text;
+double creditSeconds(const ResetCredit& credit,std::time_t now) {
+    return credit.expiresAt<0?-1:std::max(0.0,credit.expiresAt-now);
 }
-std::string creditLabel(const ResetCredit& credit,int index,bool compact=false) {
-    auto remaining=creditRemain(credit);
-    if(compact&&credit.expiresAt>=0)
-        remaining.erase(std::remove(remaining.begin(),remaining.end(),' '),remaining.end());
-    return "R.T."+std::to_string(index+1)+" "+remaining;
+std::string creditRemain(double seconds) {
+    if(seconds<0) return "--";
+    if(seconds>=86400) return std::to_string(static_cast<int>(std::lround(seconds/86400)))+"d+";
+    if(seconds>=3600) return std::to_string(static_cast<int>(std::lround(seconds/3600)))+"h+";
+    return std::to_string(static_cast<int>(seconds/60))+"m";
+}
+std::string creditHeading(const Account& account) {
+    long long total=0;
+    for(const auto& credit:account.resetCredits) total+=credit.count;
+    return "Reset Tickets "+std::to_string(total)+" ea";
+}
+std::string creditDetails(const Account& account) {
+    const auto credits=orderedCredits(account);
+    const auto now=std::time(nullptr);
+    std::string result;
+    for(size_t k=0;k<std::min<size_t>(credits.size(),2);k++) {
+        const auto seconds=creditSeconds(credits[k],now);
+        char ink[10];
+        std::snprintf(ink,sizeof(ink),"#%06x ",countdownColor(seconds/60,14*1440));
+        if(k) result+=" | ";
+        result+=std::string(ink)+(k?"Next ":"Ticket1 ")+creditRemain(seconds)+"#";
+    }
+    return result;
 }
 void updateNote(Card& c,int account) {
-    auto text=note(account);
-    const int width=lv_obj_get_width(c.obj)-20,height=lv_obj_get_height(c.obj);
-    const auto* noteFont=height==184?&font_ko14:&font_ko16;
-    const int line=noteFont->line_height;
-    const bool twoLines=height>=300&&lv_txt_get_width(text.c_str(),static_cast<uint32_t>(text.size()),&font_ko16,0,LV_TEXT_FLAG_RECOLOR)>width;
-    if(twoLines) {
-        const auto divider=text.find(" | ");
-        if(divider!=std::string::npos) text.replace(divider,3,"\n");
-    }
-    const int noteH=twoLines?line*2:line;
-    const int noteY=height-noteH-2;
-    lv_obj_set_style_text_font(c.note,noteFont,0);
-    lv_obj_set_y(c.note,static_cast<lv_coord_t>(noteY));
-    lv_obj_set_height(c.note,static_cast<lv_coord_t>(noteH));
-    if(twoLines) lv_label_set_long_mode(c.note,LV_LABEL_LONG_WRAP);
-    else lv_label_set_long_mode(c.note,LV_LABEL_LONG_DOT);
-    lv_label_set_text(c.note,text.c_str());
     const auto& owned=current.accounts[account];
-    int picked[2]={-1,-1}, shown=0;
-    if(owned.resetCreditCount>0&&c.creditRemain[0]) nearestCredits(owned,picked,shown);
-    const bool inlineCredits=height<200;
-    const lv_font_t* fonts[2]={inlineCredits?&font_ko14:height<300?&font_ko16:&font_ko20,&font_ko14};
-    std::string remains[2];
-    int widths[2]={0,0};
-    for(int k=0;k<shown;k++) remains[k]=creditLabel(owned.resetCredits[picked[k]],k,inlineCredits);
-    auto measure=[&]() {
-        for(int k=0;k<shown;k++) widths[k]=static_cast<int>(lv_txt_get_width(remains[k].c_str(),static_cast<uint32_t>(remains[k].size()),fonts[k],0,LV_TEXT_FLAG_NONE));
-    };
-    measure();
-    if(inlineCredits&&shown==2&&widths[0]+widths[1]+12>width) { fonts[0]=&font_ko14; measure(); }
-    int span=0;
-    for(int k=0;k<shown;k++) span=inlineCredits?std::max(span,static_cast<int>(fonts[k]->line_height)):span+fonts[k]->line_height;
-    const int creditY=noteY-span-2;
-    int rowY=creditY;
-    for(int k=0;k<2;k++) if(c.creditRemain[k]) {
-        if(k>=shown) {
-            lv_obj_add_flag(c.creditRemain[k],LV_OBJ_FLAG_HIDDEN);
-            continue;
-        }
-        const auto* font=fonts[k];
-        const auto& remain=remains[k];
-        const int rowX=inlineCredits&&k==1?10+widths[0]+12:10;
-        const int remainW=std::min(10+width-rowX,widths[k]);
-        lv_obj_set_style_text_font(c.creditRemain[k],font,0);
-        const auto& credit=owned.resetCredits[picked[k]];
-        lv_obj_set_style_text_color(c.creditRemain[k],color(countdownColor(credit.expiresAt<0?-1:std::max(0.0,(credit.expiresAt-std::time(nullptr))/60.0),14*1440,true)),0);
-        lv_obj_set_height(c.creditRemain[k],static_cast<lv_coord_t>(font->line_height));
-        lv_obj_clear_flag(c.creditRemain[k],LV_OBJ_FLAG_HIDDEN);
-        lv_label_set_text(c.creditRemain[k],remain.c_str());
-        lv_obj_set_width(c.creditRemain[k],static_cast<lv_coord_t>(std::max(1,remainW)));
-        const int y=inlineCredits?creditY+span-font->line_height:rowY;
-        lv_obj_set_pos(c.creditRemain[k],static_cast<lv_coord_t>(rowX),static_cast<lv_coord_t>(y));
-        rowY+=font->line_height;
+    const int width=lv_obj_get_width(c.obj)-20,height=lv_obj_get_height(c.obj);
+    const int noteY=height-PLAN_HEIGHT-2;
+    const bool showPlan=updatePlanBars(c.planBars,owned,10,noteY,width,CARD_METER_X);
+    if(showPlan) {
+        lv_obj_add_flag(c.note,LV_OBJ_FLAG_HIDDEN);
+        lv_label_set_text(c.note,"");
+    } else {
+        lv_obj_clear_flag(c.note,LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_y(c.note,static_cast<lv_coord_t>(noteY));
+        lv_label_set_text(c.note,note(account).c_str());
     }
-    if(c.extra) lv_obj_set_y(c.extra,static_cast<lv_coord_t>((shown?creditY:noteY)-21));
-    // Primary content has fixed geometry. Metadata never rescales pixel art
-    // or replaces the numeric font. Every home card keeps its credit expiries.
+    int creditY=noteY-METER_GAP;
+    if(c.creditRows[0]) {
+        const int line=lv_font_montserrat_14.line_height;
+        creditY-=c.creditRows[1]?2*line:line;
+        lv_obj_set_y(c.creditRows[0],static_cast<lv_coord_t>(creditY));
+        lv_label_set_text(c.creditRows[0],creditHeading(owned).c_str());
+        if(c.creditRows[1]) {
+            lv_obj_set_y(c.creditRows[1],static_cast<lv_coord_t>(creditY+line));
+            lv_label_set_text(c.creditRows[1],creditDetails(owned).c_str());
+        }
+    }
+    if(c.extra) lv_obj_set_y(c.extra,static_cast<lv_coord_t>(creditY-21));
 }
 void updateCards() {
     lv_obj_update_layout(root);
@@ -444,7 +458,7 @@ void newPage() {
     lv_obj_set_style_bg_color(root,color(BG),0); lv_obj_set_style_bg_opa(root,LV_OPA_COVER,0);
     lv_obj_clear_flag(root,LV_OBJ_FLAG_SCROLLABLE); lv_scr_load(root);
     if(old) lv_obj_del(old);
-    cards={}; back=save=cancel=footer=nullptr; detailLimits=nullptr;
+    cards={}; back=save=cancel=footer=nullptr; detailLimits=detailTickets=nullptr;
     timeInput=timeInputValue=nullptr;
     pairedTrialLabel=pairedPresenceCheck=nullptr;
 }
@@ -461,25 +475,23 @@ void card(int slot,int i,int x,int y,int w,int h) {
         auto* badge=label(c.obj,w-10-badgeW,5,badgeW,badgeText.c_str(),&font_ko14,ZONE);
         lv_obj_set_style_text_align(badge,LV_TEXT_ALIGN_RIGHT,0);
     }
-    int bodyY=h<210?28:std::max(34,(h-108)/2);
-    c.image=lv_img_create(c.obj); lv_obj_set_pos(c.image,10,static_cast<lv_coord_t>(bodyY)); lv_img_set_pivot(c.image,0,0); lv_img_set_src(c.image,sprite(i,a,current.connected));
-    trackCharacter(c.image,i);
-    const int mx=108,mw=w-118;
-    for(int j=0;j<std::min(a.poolCount,2);j++) c.bars[j]=meter(c.obj,mx,bodyY+j*55,mw,51,a.pools[j],i);
+    int bodyY=h<210?(hasCreditInfo(a)&&h<=188?23:28):std::max(34,(h-108)/2);
+    c.image=lv_img_create(c.obj); lv_img_set_pivot(c.image,0,0); lv_img_set_src(c.image,sprite(i,a,current.connected));
+    trackCharacter(c.image,i,10,bodyY);
+    const int mx=CARD_METER_X,mw=w-mx-10;
+    for(int j=0;j<std::min(a.poolCount,2);j++) c.bars[j]=meter(c.obj,mx,bodyY+j*(51+METER_GAP),mw,51,a.pools[j],i);
     if(a.poolCount==1) {
         label(c.obj,mx,bodyY+62,mw,tr(a.plan.c_str()),&font_ko14,MUTED);
         label(c.obj,mx,bodyY+85,mw,tr("터치해서 상세 확인"),&font_ko14,MUTED);
     } else if(a.poolCount>2&&h>=300) {
         c.extra=label(c.obj,10,h-44,w-20,formatted("추가 %d개 한도 · 상세에서 확인",a.poolCount-2).c_str(),&font_ko14,MUTED);
     }
-    c.note=label(c.obj,10,h-23,w-20,"",&font_ko16,RESET);
-    lv_label_set_recolor(c.note,true);
-    lv_label_set_long_mode(c.note,LV_LABEL_LONG_WRAP);
-    lv_obj_set_style_text_line_space(c.note,0,0);
-    const int slots=std::min(a.resetCreditCount,2);
-    for(int k=0;k<slots;k++) {
-        c.creditRemain[k]=label(c.obj,10,0,w-20,"",creditFont(k),TEXT);
-    }
+    c.note=label(c.obj,10,h-22,w-20,"",&font_ko14,RESET);
+    for(auto& bar:c.planBars) bar=planBar(c.obj);
+    if(hasCreditInfo(a))
+        c.creditRows[0]=label(c.obj,h<=188?mx:10,0,h<=188?mw:w-20,"",&lv_font_montserrat_14,TEXT);
+    if(!a.resetCredits.empty())
+        c.creditRows[1]=label(c.obj,10,0,w-20,"",&lv_font_montserrat_14,TEXT,true);
 }
 void settingsLabels() {
     lv_label_set_text_fmt(intervalLabel,tr("%d초"),draft.pollSeconds);
@@ -614,7 +626,7 @@ void apply(const Snapshot& data) {
     bool shapeChanged=data.accounts.size()!=current.accounts.size();
     for(size_t i=0;!shapeChanged&&i<data.accounts.size();i++) {
         const auto& a=data.accounts[i]; const auto& b=current.accounts[i];
-        shapeChanged=a.id!=b.id||a.title!=b.title||a.enabled!=b.enabled||a.provider!=b.provider||a.poolCount!=b.poolCount||a.resetCreditCount!=b.resetCreditCount;
+        shapeChanged=a.id!=b.id||a.title!=b.title||a.enabled!=b.enabled||a.provider!=b.provider||a.poolCount!=b.poolCount||a.resetCredits.empty()!=b.resetCredits.empty()||hasCreditInfo(a)!=hasCreditInfo(b);
         for(int j=0;!shapeChanged&&j<std::clamp(a.poolCount,0,8);j++) shapeChanged=a.pools[j].name!=b.pools[j].name;
     }
     current=data;
@@ -641,7 +653,7 @@ void showHome() {
     if(selected.size()>5) { button(root,466,10,42,"<",15,36); button(root,514,10,42,">",16,36); }
     int count=std::min(5,static_cast<int>(selected.size())-homePage*5);
     bool homeCredits=false,lowerCredits=false;
-    for(int slot=0;slot<count;slot++) if(current.accounts[selected[homePage*5+slot]].resetCreditCount>0) {
+    for(int slot=0;slot<count;slot++) if(hasCreditInfo(current.accounts[selected[homePage*5+slot]])) {
         homeCredits=true;
         if(slot>=3) lowerCredits=true;
     }
@@ -660,68 +672,87 @@ void showHome() {
             if(homeCredits) {
                 // Reserve expiry rows while preserving 108px characters and
                 // 51px meters. Header and footer retain their own hit areas.
-                const int topH=lowerCredits?184:206,lowerY=lowerCredits?250:276,lowerH=lowerCredits?184:158;
+                const int topH=lowerCredits?188:206,lowerY=lowerCredits?254:276,lowerH=454-lowerY;
                 if(slot<3) card(slot,i,20+slot*257,62,slot==2?246:245,topH);
                 else card(slot,i,20+(slot-3)*386,lowerY,374,lowerH);
             } else if(slot<3) card(slot,i,20+slot*257,72,slot==2?246:245,170);
-            else card(slot,i,20+(slot-3)*386,254,374,178);
+            else card(slot,i,20+(slot-3)*386,254,374,200);
         } else if(count==4) {
-            if(homeCredits) card(slot,i,20+(slot%2)*386,62+(slot/2)*188,374,184);
-            else card(slot,i,20+(slot%2)*386,72+(slot/2)*182,374,slot<2?170:178);
+            const int y=slot<2?(homeCredits?62:72):254;
+            card(slot,i,20+(slot%2)*386,y,374,slot<2?(homeCredits?188:170):200);
         }
         else { int w=(760-(count-1)*12)/count; card(slot,i,20+slot*(w+12),72,w,360); }
     }
     createFooter(); updateCards();
 }
-void paintDetailCredits(lv_obj_t* parent,int x,int y,int w,int maxH,const Account& account) {
-    if(account.resetCreditCount<=0||maxH<font_ko14.line_height) return;
-    int picked[2]={-1,-1}, shown=0;
-    nearestCredits(account,picked,shown);
+static void enableDetailScroll(lv_obj_t* viewport) {
+    lv_obj_add_flag(viewport,LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scroll_dir(viewport,LV_DIR_VER);
+    lv_obj_set_scrollbar_mode(viewport,LV_SCROLLBAR_MODE_AUTO);
+    lv_obj_set_style_bg_color(viewport,color(MUTED),LV_PART_SCROLLBAR);
+    lv_obj_set_style_bg_opa(viewport,LV_OPA_70,LV_PART_SCROLLBAR);
+    lv_obj_set_style_width(viewport,4,LV_PART_SCROLLBAR);
+}
+static void showTicketList(lv_obj_t* panel,const Account& account,int scroll) {
+    label(panel,260,220,465,creditHeading(account).c_str(),&font_ko16);
+    if(account.resetCredits.empty()) return;
+    detailTickets=box(panel,260,246,474,88,PANEL);
+    enableDetailScroll(detailTickets);
+    const auto now=std::time(nullptr);
+    const auto credits=orderedCredits(account);
     int row=0;
-    for(int k=0;k<shown;k++) {
-        const auto* remainFont=creditFont(k);
-        const auto& credit=account.resetCredits[picked[k]];
-        if(row&&row+remainFont->line_height>maxH) break;
-        if(!row&&remainFont->line_height>maxH) break;
-        label(parent,x,y+row,w,creditLabel(credit,k).c_str(),remainFont,countdownColor(credit.expiresAt<0?-1:std::max(0.0,(credit.expiresAt-std::time(nullptr))/60.0),14*1440,true));
-        row+=remainFont->line_height;
+    for(const auto& credit:credits) {
+        const double seconds=creditSeconds(credit,now);
+        const int minutes=seconds<0?0:static_cast<int>(seconds/60);
+        const auto remaining=seconds<0?std::string(tr("만료 시각 없음")):
+            std::to_string(minutes/1440)+"d "+std::to_string(minutes/60%24)+"h "+std::to_string(minutes%60)+"m";
+        const auto title=credit.count==1?"Ticket "+std::to_string(row+1):std::to_string(credit.count)+" ea · Next";
+        label(detailTickets,0,row*28,148,title.c_str(),&font_ko16);
+        label(detailTickets,154,row*28,302,remaining.c_str(),&font_ko16,countdownColor(seconds/60,14*1440));
+        ++row;
     }
+    lv_obj_update_layout(detailTickets);
+    if(scroll>0) lv_obj_scroll_to_y(detailTickets,static_cast<lv_coord_t>(scroll),LV_ANIM_OFF);
 }
 void showDetail(int i) {
     if(i<0||static_cast<size_t>(i)>=current.accounts.size()) return;
-    int scroll=(page==i&&detailLimits)?lv_obj_get_scroll_y(detailLimits):0;
+    const int limitsScroll=(page==i&&detailLimits)?lv_obj_get_scroll_y(detailLimits):0;
+    const int ticketsScroll=(page==i&&detailTickets)?lv_obj_get_scroll_y(detailTickets):0;
     page=i; newPage(); const auto& a=current.accounts[i];
     back=button(root,20,12,100,tr("뒤로"),1); label(root,140,22,500,a.title.c_str(),&font_ko20);
     button(root,680,12,100,tr("새로고침"),2);
-    auto* panel=box(root,20,80,760,350,PANEL,BORDER,8);
+    auto* panel=box(root,20,80,760,374,PANEL,BORDER,8);
     label(panel,20,17,720,a.profile.c_str(),&font_ko20);
-    label(panel,20,51,a.poolCount>2||a.resetCreditCount>0?230:720,tr(a.plan.c_str()),&font_ko14,MUTED);
-    auto* img=lv_img_create(panel); lv_img_set_src(img,sprite(i,a,current.connected)); lv_img_set_antialias(img,false);
-    lv_img_set_zoom(img,512); lv_obj_set_pos(img,64,124);
-    trackCharacter(img,i); animateCharacters();
-    auto* limits=box(panel,258,92,480,207,PANEL);
-    detailLimits=limits;
-    if(a.poolCount>2||a.resetCreditCount>0) {
-        lv_obj_add_flag(limits,LV_OBJ_FLAG_SCROLLABLE); lv_obj_set_scroll_dir(limits,LV_DIR_VER);
-        lv_obj_set_scrollbar_mode(limits,LV_SCROLLBAR_MODE_AUTO);
-        lv_obj_set_style_bg_color(limits,color(MUTED),LV_PART_SCROLLBAR);
-        lv_obj_set_style_bg_opa(limits,LV_OPA_70,LV_PART_SCROLLBAR);
-        lv_obj_set_style_width(limits,4,LV_PART_SCROLLBAR);
-        label(panel,260,51,475,formatted("%d개 한도 · 막대 영역을 위아래로 스크롤",a.poolCount).c_str(),&font_ko14,MUTED);
-    }
+    label(panel,20,51,230,tr(a.plan.c_str()),&font_ko14,MUTED);
+    auto* img=lv_img_create(panel); lv_img_set_src(img,sprite(i,a,current.connected));
+    lv_img_set_zoom(img,512);
+    trackCharacter(img,i,54,112); animateCharacters();
+    const bool showTickets=hasCreditInfo(a)||(a.provider==Provider::Codex&&current.connected);
+    const int limitsHeight=showTickets?141:249;
+    detailLimits=box(panel,260,74,474,limitsHeight,PANEL);
+    int y=0;
     for(int j=0;j<a.poolCount;j++) {
-        auto m=meter(limits,2,j*98,465,66,a.pools[j],i);
+        auto m=meter(detailLimits,0,y,465,66,a.pools[j],i);
         setMeter(m,a.pools[j],i,current.connected&&a.state!=SourceState::Unknown);
-        const std::string reset=!current.connected?tr("연결 대기"):a.state==SourceState::Unknown?tr("확인 불가"):a.pools[j].remaining==-2?tr("무제한 · 비율 계산 없음"):a.pools[j].remaining==-1?tr("잔여량 확인 불가"):committed.showReset&&a.provider!=Provider::Cursor?planPart(a,a.pools[j],planPrefix(a,a.pools[j])):"";
-        label(limits,8,67+j*98,450,reset.c_str(),&font_ko16,RESET,true);
+        y+=66+METER_GAP;
+        const char* status=!current.connected?tr("연결 대기"):a.state==SourceState::Unknown?tr("확인 불가"):
+            a.pools[j].remaining==-2?tr("무제한 · 비율 계산 없음"):a.pools[j].remaining==-1?tr("잔여량 확인 불가"):nullptr;
+        if(status) {
+            label(detailLimits,6,y,450,status,&font_ko14,RESET);
+            y+=font_ko14.line_height+METER_GAP;
+        }
     }
-    if(a.resetCreditCount>0) {
-        const int creditY=a.poolCount*98+8;
-        label(limits,8,creditY,450,tr("리셋권"),&font_ko16,ZONE);
-        paintDetailCredits(limits,8,creditY+font_ko16.line_height+4,450,140,a);
+    if(y-METER_GAP>limitsHeight) {
+        enableDetailScroll(detailLimits);
+        label(panel,260,51,465,formatted("%d개 한도 · 막대 영역을 위아래로 스크롤",a.poolCount).c_str(),&font_ko14,MUTED);
     }
-    label(panel,260,300,474,note(i).c_str(),&font_ko16,RESET,true);
-    lv_obj_update_layout(limits); if(scroll>0) lv_obj_scroll_to_y(limits,static_cast<lv_coord_t>(scroll),LV_ANIM_OFF);
+    if(hasCreditInfo(a)) showTicketList(panel,a,ticketsScroll);
+    else if(showTickets)
+        label(panel,260,220,465,("Reset Tickets · "+std::string(tr("미확인"))).c_str(),&font_ko16);
+    std::array<Meter,2> plan{planBar(panel),planBar(panel)};
+    if(!updatePlanBars(plan,a,20,342,705,260)) label(panel,260,342,465,note(i).c_str(),&font_ko16,RESET);
+    lv_obj_update_layout(detailLimits);
+    if(limitsScroll>0) lv_obj_scroll_to_y(detailLimits,static_cast<lv_coord_t>(limitsScroll),LV_ANIM_OFF);
     createFooter(); footerText();
 }
 void showSettings(bool keepDraft) {

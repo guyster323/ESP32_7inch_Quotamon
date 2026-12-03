@@ -1,5 +1,7 @@
 """Exercise shared LVGL animations, export real-renderer GIFs and record evidence."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import argparse
 import json
 import subprocess
 import hashlib
@@ -7,8 +9,10 @@ import re
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-frames = ROOT / '.local/animation-frames'
-out = ROOT / 'visuals/native'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, default=ROOT / 'visuals/native')
+out = parser.parse_args().output.resolve()
+out.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((ROOT / 'native/generated/asset-manifest.json').read_text(encoding='utf-8'))
 for sprite in manifest['sprites']:
     source = ROOT / sprite['source']
@@ -28,15 +32,9 @@ for sprite in manifest['sprites']:
             rgb = (r >> 3) << 11 | (g >> 2) << 5 | b >> 3
             expected.extend((rgb & 255, rgb >> 8, a))
     assert decoded == expected, f'Lossless RGB565 verification failed: {source}'
-result = subprocess.run([str(ROOT / 'build/native/espmonitor_sim.exe'), '--render-animation', str(frames)],
-                        cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
-assert result.returncode == 0, f'Animation renderer exited {result.returncode}: {result.stdout}{result.stderr}'
-assert '[Warn]' not in result.stdout + result.stderr, result.stdout + result.stderr
-report = json.loads((frames / 'animation-checks.json').read_text(encoding='utf-8'))
-report['lossless_palette_assets_checked'] = len(manifest['sprites'])
 
 
-def export(pattern, filename, expected):
+def export(frames, pattern, filename, expected):
     sources = sorted(frames.glob(pattern))
     assert len(sources) == expected, (pattern, len(sources))
     images = []
@@ -44,15 +42,24 @@ def export(pattern, filename, expected):
         with Image.open(source) as image:
             assert image.size == (800, 480)
             images.append(image.convert('RGB').quantize(colors=128))
-    images[0].save(out / filename, save_all=True, append_images=images[1:], duration=100,
+    preview = out / filename
+    images[0].save(preview, save_all=True, append_images=images[1:], duration=100,
                    loop=0, optimize=True, disposal=1)
-    return {'path': str((out / filename).relative_to(ROOT)).replace('\\', '/'),
-            'frames': expected, 'duration_ms': expected * 100}
+    path = preview.relative_to(ROOT) if preview.is_relative_to(ROOT) else preview
+    return {'path': path.as_posix(), 'frames': expected, 'duration_ms': expected * 100}
 
 
-report['previews'] = [export('home-*.ppm', 'character-animation.gif', 100),
-                      export('detail-*.ppm', 'character-detail-animation.gif', 80),
-                      export('state-*.ppm', 'character-states-animation.gif', 200)]
+with TemporaryDirectory(prefix='quotamon-animation-') as temporary:
+    frames = Path(temporary)
+    result = subprocess.run([str(ROOT / 'build/native/espmonitor_sim.exe'), '--render-animation', str(frames)],
+                            cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    assert result.returncode == 0, f'Animation renderer exited {result.returncode}: {result.stdout}{result.stderr}'
+    assert '[Warn]' not in result.stdout + result.stderr, result.stdout + result.stderr
+    report = json.loads((frames / 'animation-checks.json').read_text(encoding='utf-8'))
+    report['lossless_palette_assets_checked'] = len(manifest['sprites'])
+    report['previews'] = [export(frames, 'home-*.ppm', 'character-animation.gif', 100),
+                          export(frames, 'detail-*.ppm', 'character-detail-animation.gif', 80),
+                          export(frames, 'state-*.ppm', 'character-states-animation.gif', 200)]
 report['renderer'] = 'Shared LVGL 8.4 native UI, synthetic usage only'
 (out / 'animation-checks.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(result.stdout.strip())

@@ -3,8 +3,11 @@
 Requires Pillow, imageio-ffmpeg and build/native/espmonitor_sim.exe. Reads no running apps, accounts,
 or device data. The bezel, highlights and transitions are presentation graphics.
 """
+from base64 import b64decode, b64encode
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import hashlib
+import io
 import json
 import subprocess
 import argparse
@@ -13,7 +16,8 @@ import sys
 import shutil
 import urllib.request
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/readme'
@@ -25,35 +29,15 @@ WHITE = '#eef7fb'
 FRAME_MS = 100
 FRAME_COUNT = 240
 LOCALES = json.loads((ROOT / 'tools/readme_media_locales.json').read_text(encoding='utf-8'))
-LANGUAGE = 'ko'
+FONT_FOLDER = ROOT / '.tools/fonts'
+SCRIPT_FONTS = {
+    'zh-CN': 'NotoSansSC-Medium.ttf', 'ja': 'NotoSansJP-Medium.ttf',
+    'hi': 'NotoSansDevanagari.ttf', 'bn': 'NotoSansBengali.ttf',
+    **dict.fromkeys(('ar', 'ar-EG', 'ur'), 'NotoSansArabic.ttf'),
+}
 
 
-def font(size, bold=False):
-    # Noto Sans KR is already used by the device; keep the same OFL font source.
-    name='NotoSansSC-Medium.ttf' if LANGUAGE=='zh-CN' else 'NotoSansJP-Medium.ttf' if LANGUAGE=='ja' else 'NotoSansKR-Medium.ttf'
-    path = ROOT / '.tools/fonts' / name
-    if not path.exists():
-        raise RuntimeError(f'Missing reviewed OFL font: {path}')
-    return ImageFont.truetype(str(path), size)
-
-
-FONTS = {}
-
-
-def text(draw, xy, value, size=18, fill=WHITE, anchor=None):
-    width = draw.textlength(value, font=FONTS[size])
-    assert width <= 1072, (LANGUAGE, value, width)
-    draw.text(xy, value, font=FONTS[size], fill=fill, anchor=anchor, stroke_width=0)
-
-
-def ease(value):
-    value = max(0, min(1, value))
-    return value * value * (3 - 2 * value)
-
-
-def native_render(language):
-    folder = WORK / language
-    folder.mkdir(parents=True, exist_ok=True)
+def native_render(language, folder):
     result = subprocess.run([str(ROOT / 'build/native/espmonitor_sim.exe'),
         '--render-readme', language, str(folder)], cwd=ROOT,
         capture_output=True, text=True, encoding='utf-8', errors='replace', check=True)
@@ -76,49 +60,68 @@ def background():
     for x in range(0, SIZE[0], 40):
         for y in range(0, SIZE[1], 40):
             draw.point((x, y), fill='#1b2934')
-    copy = LOCALES[LANGUAGE]
-    text(draw, (64, 34), 'Q U O T A M O N   /   ' + copy['name'], 14, MINT)
-    text(draw, (61, 67), copy['headline'], 52)
-    text(draw, (65, 143), 'Codex × 3   /   Cursor   /   Copilot', 18, MUTED)
     draw.rounded_rectangle((970, 43, 1136, 75), radius=16, fill='#142820', outline='#285444')
     draw.ellipse((985, 55, 992, 62), fill=MINT)
-    text(draw, (1003, 47), '7-inch · 800 × 480', 14, MINT)
-    text(draw, (65, 864), copy['disclaimer'], 12, MUTED)
-    text(draw, (1135, 864), 'ESP32-S3  /  BLE', 12, MUTED, 'ra')
-    return image
-
-
-BACKGROUND = None
-
-
-def compose(screen, chapter, t, highlights=(), tap=None):
-    image = BACKGROUND.copy()
-    draw = ImageDraw.Draw(image)
-    for i, label in enumerate(LOCALES[LANGUAGE]['steps']):
-        x = 64 + i * 217
-        active = i == chapter
-        draw.rounded_rectangle((x, 193, x + 204, 231), radius=10,
-            fill='#173a31' if active else '#111e2a', outline='#3c8e74' if active else '#263543')
-        value=f'{i + 1:02}  {label}'
-        size=14 if draw.textlength(value,font=FONTS[14])<=186 else 12
-        assert draw.textlength(value,font=FONTS[size])<=186,(LANGUAGE,value)
-        text(draw, (x + 9, 200), value, size, MINT if active else MUTED)
-
-    # The display pixels are pasted at their native 800×480 resolution.
     shadow = Image.new('RGBA', SIZE)
     ImageDraw.Draw(shadow).rounded_rectangle((170, 271, 1030, 801), radius=35, fill=(0, 0, 0, 160))
     image = Image.alpha_composite(image.convert('RGBA'), shadow.filter(ImageFilter.GaussianBlur(20)))
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((173, 249, 1027, 781), radius=28, fill='#0d1721', outline='#344852', width=2)
     draw.rounded_rectangle((181, 257, 1019, 773), radius=22, fill='#0a1018', outline='#1a2a35')
-    image.paste(screen, (200, 276))
-    draw = ImageDraw.Draw(image)
-    text(draw, (193, 758), 'QUOTAMON', 12, '#69848f')
     draw.ellipse((999, 764, 1004, 769), fill=MINT)
-    for bounds, color in highlights:
-        x1, y1, x2, y2 = bounds
-        draw.rounded_rectangle((200 + x1, 276 + y1, 200 + x2, 276 + y2), radius=5,
-            outline=color, width=2)
+    draw.rounded_rectangle((64, 886, 1136, 889), radius=2, fill='#22313e')
+    return image
+
+
+def chapter_backgrounds(page, code):
+    # Chromium shapes Arabic and Indic captions consistently on Windows and Linux.
+    layers = page.evaluate('''({code, copy, font, colors}) => {
+        const [mint, muted, white] = colors;
+        const rtl = ['ar', 'ar-EG', 'ur'].includes(code);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200; canvas.height = 900; canvas.lang = code;
+        const ctx = canvas.getContext('2d');
+        function text(value, x, y, size, color, {width = 1072, align = 'left', localized = true} = {}) {
+            ctx.font = `500 ${size}px ${font}, latin`;
+            while (ctx.measureText(value).width > width && size > 11) {
+                ctx.font = `500 ${--size}px ${font}, latin`;
+            }
+            if (ctx.measureText(value).width > width) throw new Error(`${code}: caption too wide: ${value}`);
+            ctx.direction = rtl && localized ? 'rtl' : 'ltr';
+            ctx.textAlign = align;
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = color;
+            ctx.fillText(value, x, y);
+        }
+        return copy.captions.map(([title, subtitle], chapter) => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            text('QUOTAMON', 64, 47, 14, mint, {localized: false});
+            text(copy.headline, 62, 103, 50, white);
+            text('Codex × 3   /   Cursor   /   Copilot', 64, 154, 18, muted, {localized: false});
+            text('7-inch · 800 × 480', 1002, 60, 14, mint, {width: 122, localized: false});
+            text(copy.disclaimer, 64, 872, 12, muted, {width: 900});
+            text('ESP32-S3  /  BLE', 1136, 872, 12, muted, {align: 'right', localized: false});
+            text('QUOTAMON', 193, 769, 12, '#69848f', {localized: false});
+            copy.steps.forEach((value, i) => {
+                const x = 64 + i * 217;
+                ctx.beginPath(); ctx.roundRect(x, 193, 204, 38, 10);
+                ctx.fillStyle = i === chapter ? '#173a31' : '#111e2a'; ctx.fill();
+                ctx.strokeStyle = i === chapter ? '#3c8e74' : '#263543'; ctx.stroke();
+                text(value, x + 102, 213, 14, i === chapter ? mint : muted, {width: 188, align: 'center'});
+            });
+            text(title, 600, 822, 26, white, {align: 'center'});
+            text(subtitle, 600, 853, 14, muted, {align: 'center'});
+            return canvas.toDataURL().split(',')[1];
+        });
+    }''', {'code': code, 'copy': LOCALES[code], 'font': code.replace('-', '') if code in SCRIPT_FONTS else 'latin',
+           'colors': [MINT, MUTED, WHITE]})
+    base = background()
+    return [Image.alpha_composite(base, Image.open(io.BytesIO(b64decode(layer)))) for layer in layers]
+
+
+def compose(base, screen, index, tap=None):
+    image = base.copy()
+    image.paste(screen, (200, 276))
     if tap:
         x, y, progress = tap
         r = 7 + int(progress * 17)
@@ -128,17 +131,11 @@ def compose(screen, chapter, t, highlights=(), tap=None):
         image = Image.alpha_composite(image, ring)
 
     draw = ImageDraw.Draw(image)
-    title, subtitle = LOCALES[LANGUAGE]['captions'][chapter]
-    text(draw, (600, 807), title, 26, WHITE, 'mt')
-    text(draw, (600, 846), subtitle, 14, MUTED, 'mt')
-    # A thin progress rail makes the looping storyboard easy to follow.
-    draw.rounded_rectangle((64, 886, 1136, 889), radius=2, fill='#22313e')
-    draw.rounded_rectangle((64, 886, 65 + int(1070 * t / 24), 889), radius=2, fill=MINT)
+    draw.rounded_rectangle((64, 886, 65 + 1070 * index // FRAME_COUNT, 889), radius=2, fill=MINT)
     return image.convert('RGB')
 
 
 def main(languages):
-    global BACKGROUND, LANGUAGE, FONTS
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     native = ROOT / 'build/native/espmonitor_sim.exe'
@@ -159,12 +156,14 @@ def main(languages):
     if not jp_license.exists():
         with urllib.request.urlopen(f'https://raw.githubusercontent.com/google/fonts/{pin}/ofl/notosansjp/OFL.txt',timeout=60) as response:jp_license.write_bytes(response.read())
     shutil.copyfile(jp_license,OUT/'NotoSansJP-OFL.txt')
+    latin = FONT_FOLDER / 'NotoSansKR-Medium.ttf'
     for code in languages:
-        filename='NotoSansSC-Medium.ttf' if code=='zh-CN' else 'NotoSansJP-Medium.ttf' if code=='ja' else 'NotoSansKR-Medium.ttf'
-        available=TTFont(ROOT/'.tools/fonts'/filename).getBestCmap()
-        values=json.dumps(LOCALES[code],ensure_ascii=False)
-        missing=sorted({c for c in values if ord(c)>127 and ord(c) not in available})
-        assert not missing,(code,'Missing caption glyphs',missing)
+        path = FONT_FOLDER / SCRIPT_FONTS[code] if code in SCRIPT_FONTS else latin
+        available = TTFont(latin).getBestCmap() | TTFont(path).getBestCmap()
+        copy = LOCALES[code]
+        values = ''.join([copy['headline'], copy['disclaimer'], *copy['steps'], *sum(copy['captions'], [])])
+        missing = sorted({char for char in values if ord(char) not in available})
+        assert not missing, (code, 'Missing caption glyphs', missing)
     metadata = dict(size=list(SIZE), duration_ms=24000, loop=True,
         native_screen_size=[800, 480], illustrative_data=True, live_account_data_used=False,
         native_ui_source='native/ui.cpp', native_renderer='native/simulator_win32.cpp --render-readme',
@@ -172,22 +171,44 @@ def main(languages):
         regeneration='python tools/generate_readme_media.py', languages={}, files={})
     metadata['japanese_caption_font']={'name':'Noto Sans JP Medium','source':f'https://github.com/google/fonts/tree/{pin}/ofl/notosansjp',
         'variable_font_sha256':jp_expected,'license':'NotoSansJP-OFL.txt'}
-    taps={50:(150,165),80:(730,35),90:(655,135),110:(665,185),120:(65,118),130:(440,176),
+    with sync_playwright() as playwright:
+        edge = Path('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
+        browser = playwright.chromium.launch(**({'executable_path': str(edge)} if edge.exists() else {}), headless=True)
+        page = browser.new_page()
+        font_paths = {'latin': latin, **{code.replace('-', ''): FONT_FOLDER / SCRIPT_FONTS[code]
+                                       for code in languages if code in SCRIPT_FONTS}}
+        for name, path in font_paths.items():
+            page.evaluate('''async ({name, data}) => {
+                const face = new FontFace(name, `url(data:font/ttf;base64,${data})`, {weight: '500'});
+                document.fonts.add(await face.load());
+            }''', {'name': name, 'data': b64encode(path.read_bytes()).decode('ascii')})
+        for code in languages:
+            backgrounds = chapter_backgrounds(page, code)
+            render_media(code, backgrounds, metadata)
+        browser.close()
+    metadata['video_mime']='video/mp4;codecs=avc1'
+    metadata['captions_source']='tools/readme_media_locales.json'
+    if set(languages)==set(LOCALES):
+        (OUT / 'media.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+        template=(ROOT/'tools/readme_player.html').read_text(encoding='utf8')
+        (OUT/'index.html').write_text(template.replace('__DEMO_LOCALES__',json.dumps(LOCALES,ensure_ascii=False)),encoding='utf8')
+
+
+def render_media(code, backgrounds, metadata):
+    taps={50:(150,165),80:(70,35),105:(730,35),110:(665,185),120:(65,118),130:(440,176),
           140:(400,140),146:(520,140),152:(520,140),158:(400,338),166:(520,338),180:(735,432),220:(400,240)}
-    for code in languages:
-        print(f'Rendering {code}: native UI, animation and touch sequence...',flush=True)
-        LANGUAGE=code
-        FONTS={size:font(size) for size in [12,14,16,18,22,26,52]}
-        folder,checks=native_render(code)
+    print(f'Rendering {code}: native UI, animation and touch sequence...',flush=True)
+    with TemporaryDirectory(prefix=f'quotamon-readme-{code}-') as temporary:
+        folder,checks=native_render(code, Path(temporary))
         target_folder=OUT if code=='ko' else OUT/code
         target_folder.mkdir(exist_ok=True)
-        BACKGROUND=background();frames=[]
+        frames=[]
         for index in range(FRAME_COUNT):
             chapter=0 if index<50 else 1 if index<80 else 2 if index<110 else 3 if index<180 else 4
             active=[(n,xy) for n,xy in taps.items() if 0<=index-n<4]
             tap=(*active[-1][1],(index-active[-1][0])/4) if active else None
             with Image.open(folder/f'frame-{index:03}.ppm') as screen:
-                frames.append(compose(screen,chapter,index/10,tap=tap))
+                frames.append(compose(backgrounds[chapter],screen,index,tap=tap))
         frames[0].save(target_folder/'quotamon-display.png',optimize=True)
         swatches=Image.new('RGB',(1200,900*6))
         for i,n in enumerate([0,55,95,145,175,210]):swatches.paste(frames[n],(0,i*900))
@@ -199,7 +220,8 @@ def main(languages):
         export_video(target_folder)
         metadata['languages'][code]={'name':LOCALES[code]['name'],'base_path':'' if code=='ko' else code+'/',
             'native_checks':checks,'native_frames_sha256':hashlib.sha256(b''.join(hashlib.sha256((folder/f'frame-{n:03}.ppm').read_bytes()).digest() for n in range(FRAME_COUNT))).hexdigest()}
-        for path in target_folder.glob('quotamon-*'):
+        for filename in ('quotamon-display.png', 'quotamon-demo.gif', 'quotamon-demo.mp4'):
+            path = target_folder / filename
             metadata['files'][path.relative_to(OUT).as_posix()]={'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         sheet=Image.new('RGB',(1200,900))
         for i,n in enumerate([20,95,150,210]):sheet.paste(frames[n].resize((600,450),Image.Resampling.LANCZOS),((i%2)*600,(i//2)*450))
@@ -207,12 +229,6 @@ def main(languages):
         print(f'{code}: 24s / 240 animated native frames / GIF {target.stat().st_size:,} bytes + H.264 MP4',flush=True)
         del frames,indexed,swatches,palette,sheet
         gc.collect()
-    metadata['video_mime']='video/mp4;codecs=avc1'
-    metadata['captions_source']='tools/readme_media_locales.json'
-    if set(languages)==set(LOCALES):
-        (OUT / 'media.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
-        template=(ROOT/'tools/readme_player.html').read_text(encoding='utf8')
-        (OUT/'index.html').write_text(template.replace('__DEMO_LOCALES__',json.dumps(LOCALES,ensure_ascii=False)),encoding='utf8')
 
 
 def export_video(folder):
@@ -230,6 +246,6 @@ def export_video(folder):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language',choices=list(LOCALES),action='append',help='Preview a subset; default regenerates all five languages')
+    parser.add_argument('--language',choices=list(LOCALES),action='append',help='Preview a subset; default regenerates all languages')
     args=parser.parse_args()
     main(args.language or list(LOCALES))

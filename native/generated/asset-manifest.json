@@ -611,7 +611,7 @@
       "size": 16,
       "bpp": 2,
       "compressed": true,
-      "shaped_words": 1012,
+      "shaped_words": 1002,
       "sources": {
         "NotoSansDevanagari": {
           "source": "https://github.com/google/fonts/tree/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosansdevanagari",

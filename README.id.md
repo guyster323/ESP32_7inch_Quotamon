@@ -23,7 +23,11 @@ Monitor 7 inci dengan teman piksel dan batang sisa kuota
 
 [Buka dalam bahasa peramban](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [Mulai cepat](#quick-start) · [Yang baru](#whats-new) · [Perubahan](#changelog) · [Portabel](docs/PORTABLE_BRIDGE.md) · [Firmware](docs/UPLOAD.md) · [Arsitektur](docs/ARCHITECTURE.md)
 
-[![Beranda Bahasa Indonesia](visuals/locales/lcd-id-home.png)](visuals/locales/lcd-id-home.png)
+<a href="assets/readme/id/quotamon-demo.mp4">
+  <img src="assets/readme/id/quotamon-demo.gif" width="1000" alt="Quotamon · Bahasa Indonesia">
+</a>
+
+<sub><a href="assets/readme/id/quotamon-demo.mp4">Buka MP4</a> · <a href="assets/readme/id/quotamon-display.png">Gambar diam</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ Gambar dan gerak memakai **kode LVGL yang sama dengan papan**. Angka hanya conto
 
 [![Beranda Bahasa Indonesia](visuals/locales/lcd-id-home.png)](visuals/locales/lcd-id-home.png)
 
-Codex hanya menampilkan dua kredit reset terdekat. `R.T.1` lebih besar, `R.T.2` lebih kecil. Kredit ketiga, jumlah, tanggal, dan zona waktu tidak ditampilkan. Waktu memakai `d / h / m`. Paket Codex ditulis `Plan 5h` dan `W`; Cursor serta Copilot memakai `Plan Reset M`. Semakin sedikit waktu tersisa, teks semakin merah.
+Di halaman utama Codex dan dasbor web, `Reset Tickets n ea` menunjukkan jumlah tiket. Dua tiket yang paling cepat kedaluwarsa tampil sebagai `Ticket1` dan `Next`. Gulir daftar detail pada LCD untuk melihat sisa hari, jam, dan menit setiap tiket. Bilah `5H`, `W`, dan `M` menunjukkan sisa waktu untuk reset lima jam, mingguan, atau bulanan.
 
 ## Cara terhubung
 
@@ -96,9 +100,9 @@ Mereka berkedip, bernapas, dan mengubah gerak sesuai sisa kuota serta keadaan su
 
 Segarkan dan Pengaturan setinggi 36px dan berjarak sedikitnya 16px dari kartu pertama. Bahasa yang dipilih di layar pertama langsung disimpan. Halaman ini adalah panduan Bahasa Indonesia.
 
-### 2026-11-17 — Kredit reset Codex dan sisa waktu paket
+### 2026-11-18 — Jumlah tiket, daftar kedaluwarsa, dan bilah reset
 
-Setiap kartu Codex hanya menampilkan dua kredit terdekat sebagai `R.T.1` / `R.T.2` dalam `d/h/m`. Sisa waktu paket berubah warna. Dasbor PC menampilkan informasi yang sama dengan LCD.
+[Jumlah tiket, daftar kedaluwarsa, dan bilah reset](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/id/quotamon-demo.mp4) · [PNG](assets/readme/id/quotamon-display.png)
 
 ## Perubahan
 

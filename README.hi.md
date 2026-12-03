@@ -23,7 +23,11 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [ब्राउज़र की भाषा में खोलें](https://cdn.jsdelivr.net/gh/guyster323/ESP32_7inch_Quotamon@main/assets/readme/language.html) · [जल्दी शुरू](#quick-start) · [नया](#whats-new) · [परिवर्तन](#changelog) · [पोर्टेबल](docs/PORTABLE_BRIDGE.md) · [फ़र्मवेयर](docs/UPLOAD.md) · [संरचना](docs/ARCHITECTURE.md)
 
-[![हिन्दी होम](visuals/locales/lcd-hi-home.png)](visuals/locales/lcd-hi-home.png)
+<a href="assets/readme/hi/quotamon-demo.mp4">
+  <img src="assets/readme/hi/quotamon-demo.gif" width="1000" alt="Quotamon · हिन्दी">
+</a>
+
+<sub><a href="assets/readme/hi/quotamon-demo.mp4">MP4 खोलें</a> · <a href="assets/readme/hi/quotamon-display.png">स्थिर चित्र</a></sub>
 
 </div>
 
@@ -43,7 +47,7 @@ Codex · Cursor · Copilot · Claude · Grok<br>
 
 [![हिन्दी होम](visuals/locales/lcd-hi-home.png)](visuals/locales/lcd-hi-home.png)
 
-Codex केवल दो निकटतम रीसेट क्रेडिट दिखाता है। `R.T.1` बड़ा है, `R.T.2` छोटा। तीसरा क्रेडिट, संख्या, तिथि और समय क्षेत्र नहीं दिखते। समय `d / h / m` में है। Codex योजना `Plan 5h` और `W` है; Cursor और Copilot `Plan Reset M` लिखते हैं। समय जितना कम, रंग उतना लाल।
+Codex होम स्क्रीन और वेब डैशबोर्ड पर `Reset Tickets n ea` टिकटों की कुल संख्या दिखाता है। नीचे सबसे पहले समाप्त होने वाले दो टिकट `Ticket1` और `Next` के रूप में दिखते हैं। LCD की विस्तृत सूची को स्क्रॉल करके सभी टिकटों के बचे हुए दिन, घंटे और मिनट देख सकते हैं। `5H`, `W` और `M` बार पाँच घंटे, साप्ताहिक और मासिक रीसेट का शेष समय दिखाती हैं।
 
 ## कनेक्शन
 
@@ -96,9 +100,9 @@ Windows 10 2004 या नया / Windows 11, x64 और Bluetooth LE चाह
 
 रीफ़्रेश और सेटिंग 36px ऊँचे हैं और पहले कार्ड से कम से कम 16px दूर। पहली स्क्रीन पर चुनी भाषा तुरंत सहेजती है। यह पृष्ठ हिन्दी मार्गदर्शिका है।
 
-### 2026-11-17 — Codex रीसेट क्रेडिट और योजना का शेष समय
+### 2026-11-18 — रीसेट टिकटों की संख्या, समाप्ति सूची और प्लान बार
 
-हर Codex कार्ड केवल दो निकटतम क्रेडिट `R.T.1` / `R.T.2` और `d/h/m` में दिखाता है। योजना का समय रंग बदलता है। PC डैशबोर्ड LCD जैसा ही है।
+[रीसेट टिकटों की संख्या, समाप्ति सूची और प्लान बार](docs/UI_CONSISTENCY.md) · [MP4](assets/readme/hi/quotamon-demo.mp4) · [PNG](assets/readme/hi/quotamon-display.png)
 
 ## परिवर्तन
 

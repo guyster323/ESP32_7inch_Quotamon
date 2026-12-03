@@ -47,7 +47,6 @@ def generate(sprites_only=False):
                 'license': 'MIT', 'format': 'QPA1 lossless indexed RGB565+alpha, LVGL 8 custom decoder', 'sprites': []}
     states = ['idle', 'caution', 'critical', 'exhausted', 'offline', 'stale']
     for provider in ['codex', 'cursor', 'claude', 'grok', 'copilot']:
-        names = []
         pairs = []
         for state in states:
             pair = []
@@ -82,11 +81,10 @@ def generate(sprites_only=False):
                 manifest['sprites'].append({'provider': provider, 'state': state, 'frame': frame, 'source': str(path.relative_to(ROOT)).replace('\\','/'),
                                             'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'bytes': len(data),
                                             'palette_colors': len(palette), 'decoded_bytes': len(pixels)*3})
-            names.append(pair[0])
             pairs.append('{' + ','.join(pair if len(pair) == 2 else pair * 2) + '}')
-        declarations.append(f'extern const lv_img_dsc_t* const {provider}_sprites[6];')
         declarations.append(f'extern const lv_img_dsc_t* const {provider}_animation[6][2];')
-        (OUT / f'{provider}_sprites.c').write_text('#include "assets.h"\n'+f'const lv_img_dsc_t* const {provider}_sprites[6] = {{'+','.join(names)+'};\n'+f'const lv_img_dsc_t* const {provider}_animation[6][2] = {{'+','.join(pairs)+'};\n', encoding='utf-8')
+        table = f'const lv_img_dsc_t* const {provider}_animation[6][2] = {{' + ','.join(pairs) + '};\n'
+        (OUT / f'{provider}_sprites.c').write_text('#include "assets.h"\n' + table, encoding='utf-8')
     declarations.extend(['#ifdef __cplusplus', '}', '#endif'])
     (OUT / 'assets.h').write_text('\n'.join(declarations)+'\n', encoding='utf-8')
     manifest['animation'] = {'tick_ms': 100, 'raster_bytes': sum(s['bytes'] for s in manifest['sprites']),

@@ -24,35 +24,36 @@ try:
         expect(cursor.locator('.bar')).to_have_count(2)
         expect(cursor).not_to_contain_text('MONTHLY')
         codex=page.locator('.quota-card').filter(has=page.locator('.provider',has_text='codex'))
-        expect(codex.locator('.reset-label')).to_have_text(['R.T.1','R.T.2'])
-        expect(codex.locator('.reset-credit')).not_to_contain_text(['UTC','UTC'])
-        expect(codex.locator('.reset-credit .reset-absolute')).to_have_count(0)
+        expect(codex.locator('.reset-credits strong')).to_have_text('Reset Tickets 2 ea')
+        expect(codex.locator('.reset-credit')).to_contain_text('Ticket1 ')
+        expect(codex.locator('.reset-credit')).to_contain_text(' | Next ')
+        expect(codex.locator('.reset-credit')).not_to_contain_text('UTC')
         copilot=page.locator('.quota-card').filter(has=page.locator('.provider',has_text='copilot'))
-        expect(copilot.locator('.card-note')).to_contain_text('Plan Reset')
+        expect(copilot.locator('.plan-reset-bar')).to_have_count(1)
         expect(copilot).not_to_contain_text('AIC')
-        expect(cursor.locator('.card-note')).to_have_count(1)
-        expect(cursor.locator('.card-note')).to_contain_text('Plan Reset M : ')
-        expect(copilot.locator('.card-note')).to_contain_text('Plan Reset M : ')
-        assert page.evaluate('''() => {
-          const max = { ...state.accounts.find(a => a.provider === 'codex'), enabled: true,
-            pools: [{ name: '5H', reset: '5h' }, { name: 'WEEKLY', reset: '7d' }] }
-          const row = planSchedule(max, max.pools[0])
-          if (row.textContent !== 'Plan 5h : 5h | W 7d') return false
-          if (![...row.querySelectorAll('span')].every(s => s.style.color === 'rgb(255, 129, 127)')) return false
-          max.pools[0].reset = '0m'
-          max.pools[1].reset = '3d 12h'
-          const mixed = planSchedule(max, max.pools[0]).querySelectorAll('span')
-          if (mixed[0].style.color !== 'rgb(25, 215, 156)' || mixed[1].style.color !== 'rgb(140, 172, 142)') return false
+        expect(cursor.locator('.plan-reset-bar')).to_have_count(1)
+        expect(cursor.locator('.plan-reset-bar')).to_contain_text('M ')
+        expect(copilot.locator('.plan-reset-bar')).to_contain_text('M ')
+        assert page.evaluate("""() => {
+          const account = { provider: 'codex', pools: [
+            { name: 'WEEKLY', reset: '3d 12h' }, { name: '5H', reset: '5h' }
+          ] }
+          const bars = [...planSchedule(account).children]
+          if (bars.map(bar => bar.textContent).join('|') !== '5H 5h|W 3d 12h') return false
+          if (bars.map(bar => bar.style.getPropertyValue('--remaining')).join('|') !== '100%|50%') return false
+          account.pools[1].reset = '0m'
+          if (planSchedule(account).firstChild.style.getPropertyValue('--remaining') !== '0%') return false
           for (const provider of ['cursor', 'copilot']) {
-            for (const [reset, colour] of [['30d', 'rgb(255, 129, 127)'], ['0m', 'rgb(25, 215, 156)']]) {
-              const part = planSchedule({ provider, pools: [], enabled: true }, { reset }).firstChild
-              if (part.textContent !== 'Plan Reset M : ' + reset || part.style.color !== colour) return false
-            }
+            const bar = planSchedule({ provider, pools: [{ reset: '15d' }] }).firstChild
+            if (bar.textContent !== 'M 15d' || bar.style.getPropertyValue('--remaining') !== '50%') return false
           }
-          if (creditLine({expires_at: Date.now()/1000 - 60}, true).style.color !== 'rgb(255, 129, 127)') return false
-          if (creditLine({expires_at: Date.now()/1000 + 15*86400}, false).style.color !== 'rgb(25, 215, 156)') return false
-          return countdownColor(-1, 300) === '#8ea8a8'
-        }'''), 'Countdown labels, ranges or individual segment colours differ from the device'
+          const empty = resetCredits({ reset_credits: [] })
+          return empty.textContent === 'Reset Tickets 0 ea'
+            && resetCredits({ reset_credits: null }) === null
+            && creditRemain(12 * 86400 + 12 * 3600 + 58 * 60) === '13d+'
+            && creditRemain(10 * 3600 + 30 * 60) === '11h+'
+            && creditRemain(58 * 60 + 59) === '58m'
+        }"""), 'Plan bar widths or reset ticket rounding are incorrect'
         idle_requests=len(state_requests)
         page.wait_for_timeout(2300)
         assert len(state_requests)==idle_requests,'Idle UI must not poll every two seconds'
@@ -108,7 +109,8 @@ try:
         assert not errors,errors
         browser.close()
     checks=dict(passed=True,actual_product_ui=True,mock_source=True,mock_ble=True,hardware_verified=False,
-        checks=['five-provider assets','Cursor shows both model budgets without Monthly','no two-second idle polling','selection and aliases survive polling','settings save',
+        checks=['five-provider assets','Cursor shows both model budgets without Monthly','Codex ticket count and nearest expiries',
+        'plan bar widths and ticket rounding','no two-second idle polling','selection and aliases survive polling','settings save',
         'numeric pairing approval/rejection while connect pending','page refresh keeps local UI access',
         '760/430px no overflow','Orca loss removes cards','no browser/CSP errors'])
     (out/'checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
